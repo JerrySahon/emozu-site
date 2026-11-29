@@ -317,8 +317,8 @@ def render_essay():
 
 
 import hashlib
-CSS_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8]
-         for n in ('style.css', 'op.css', 'campaign.css', 'campaign-entry.css')}
+ASSET_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8]
+         for n in ('style.css', 'op.css', 'campaign.css', 'campaign-entry.css', 'campaign.js')}
 
 
 def render(lang, tpl=tpl, depth=0, page=''):
@@ -331,8 +331,8 @@ def render(lang, tpl=tpl, depth=0, page=''):
     for k, v in COMMON.items():
         s = s.replace(k, v)
     s = s.replace('rel="noopener"', 'target="_blank" rel="noopener"')
-    for n, v in CSS_V.items():
-        s = s.replace(n + '">', n + '?v=' + v + '">')
+    for n, v in ASSET_V.items():
+        s = s.replace(n + '"', n + '?v=' + v + '"')
     up = '../' * (depth + (0 if lang == 'en' else 1))
     if '@BLOG_LINKS@' in s:
         s = s.replace('@BLOG_LINKS@', blog_links('en'))
@@ -379,7 +379,7 @@ if checkout and not re.fullmatch(r'https://[a-z0-9][a-z0-9-]*\.gumroad\.com/coff
     raise ValueError('Expected the verified Emozu Gumroad Coffee HTTPS URL')
 digital_widgets = []
 for setting, label in (
-    ('field_notes_url', 'Get Field Notes for $10'),
+    ('field_notes_url', 'Get home pilot findings from $10'),
     ('pilot_kit_url', 'Get the Home Pilot Kit from $100'),
 ):
     product_url = crowdfunding_config.get(setting)
@@ -390,44 +390,49 @@ for setting, label in (
             '<div class="gumroad-product-embed">'
             f'<a class="secondary" href="{product_url}">{label}</a></div>'
         )
-backer_heading = 'Back us from $10'
-if digital_widgets and not crowdfunding_config.get('field_notes_url'):
-    backer_heading = 'Back us'
-goal_cents = 100 * sum(item['amount'] for item in pilot['budget'])
-goal_label = f'${goal_cents // 100:,}'
-budget_rows = ''.join(
-    f'<tr><th scope="row">{escape(item["title"])}</th>'
-    f'<td class="budget-amount">${item["amount"]:,}</td>'
-    f'<td>{escape(item["detail"])}</td></tr>'
-    for item in pilot['budget']
-)
+goal_cents = 100 * pilot['goal_usd']
+if type(goal_cents) is not int or goal_cents <= 0:
+    raise ValueError('Expected a positive USD crowdfunding goal')
 
 
-def render_pilot_items(items):
-    return ''.join(
-        f'<li><h3>{escape(item["title"])}</h3><p>{escape(item["detail"])}</p></li>'
-        for item in items
-    )
+def funding_amount(cents):
+    dollars, fraction = divmod(cents, 100)
+    return f'${dollars:,}' + (f'.{fraction:02d}' if fraction else '')
 
 
+goal_label = funding_amount(goal_cents)
 raised = crowdfunding_config.get('raised_cents')
 reconciled = crowdfunding_config.get('reconciled_on')
 if raised is None and reconciled is None:
-    funding_progress = '<p class="funding-note">We’ll share confirmed sales totals after launch.</p>'
+    posted = 0
+    status = 'We’ll post the first confirmed total after launch.'
 else:
     if type(raised) is not int or raised < 0 or not isinstance(reconciled, str):
         raise ValueError('Funding progress requires nonnegative integer cents and a reconciliation date')
     stamp = date.fromisoformat(reconciled)
     if stamp.isoformat() != reconciled:
         raise ValueError('Expected an ISO reconciliation date')
-    amount = f'${raised // 100:,}' + (f'.{raised % 100:02d}' if raised % 100 else '')
-    funding_progress = (
-        f'<p class="funding-total">{amount} of {goal_label}</p>'
-        f'<progress aria-label="Campaign sales toward the funding goal" max="{goal_cents}" '
-        f'value="{min(raised, goal_cents)}"></progress>'
-        f'<p class="funding-note">Gumroad sales after refunds, before fees · Updated '
-        f'<time datetime="{stamp.isoformat()}">{stamp.strftime("%b")} {stamp.day}, {stamp.year}</time></p>'
+    posted = raised
+    status = (
+        'Gumroad sales after refunds, before fees · Updated '
+        f'<time datetime="{stamp.isoformat()}">{stamp.strftime("%b")} {stamp.day}, {stamp.year}</time>'
     )
+
+percent = posted * 100 // goal_cents
+milestones = ''.join(
+    f'<li{" class=achieved" if percent >= mark else ""}>'
+    f'<span>{mark}%</span><strong>{funding_amount(goal_cents * mark // 100)}</strong></li>'
+    for mark in (25, 50, 75, 100)
+)
+funding_progress = (
+    '<div class="funding-status">'
+    f'<p class="funding-total"><strong>{funding_amount(posted)}</strong> '
+    f'<span>of {goal_label} recorded</span><b>{percent}%</b></p>'
+    f'<progress aria-label="Confirmed contributions toward the crowdfunding goal" max="{goal_cents}" '
+    f'value="{min(posted, goal_cents)}"></progress>'
+    f'<ol class="funding-milestones" aria-label="Funding milestones">{milestones}</ol>'
+    f'<p class="funding-note">{status}</p></div>'
+)
 tpl_crowdfunding = open(os.path.join(HERE, 'crowdfunding.html'), encoding='utf8').read()
 tpl_crowdfunding = (
     tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout)
@@ -437,15 +442,11 @@ tpl_crowdfunding = (
         '<script src="https://gumroad.com/js/gumroad-embed.js" defer></script>' if digital_widgets else ''
     ))
     .replace('@BACKER_LAUNCH_HIDDEN@', ' hidden' if digital_widgets else '')
-    .replace('@BACKER_HEADING@', backer_heading)
     .replace('@PILOT_GOAL@', goal_label)
     .replace('@PILOT_FAMILIES@', str(pilot['families']))
     .replace('@PILOT_DAYS@', str(pilot['days']))
     .replace('@PILOT_FAMILY_DAYS@', str(pilot['families'] * pilot['days']))
-    .replace('@PILOT_BUDGET_ROWS@', budget_rows)
-    .replace('@PILOT_STAGES@', render_pilot_items(pilot['stages']))
-    .replace('@PILOT_METRICS@', render_pilot_items(pilot['metrics']))
-    .replace('@PILOT_REPORT@', escape(pilot['report']))
+    .replace('@PILOT_ANALYSIS_HOURS@', str(pilot['analysis_hours']))
 )
 write('crowdfunding/index.html', render('en', tpl_crowdfunding, 1, 'crowdfunding/'))
 for page, t in (('privacy/', tpl_privacy), ('research/', tpl_research), ('brief/', tpl_brief)):

@@ -37,13 +37,13 @@
       if (data.get('company')) return;
       const waitlist = form.dataset.emozuIntent === 'waitlist';
       const amount = String(data.get('amount'));
-      if (!waitlist && !['10', '25', '50'].includes(amount)) return;
+      if (!waitlist && !['10', '25', '50', '100'].includes(amount)) return;
       const status = form.querySelector('.form-status');
       const original = button.textContent;
       status.textContent = '';
       button.disabled = true;
       button.textContent = 'Sending…';
-      const intent = waitlist ? 'Parent waitlist' : 'Founding backer launch interest · USD ' + amount;
+      const intent = waitlist ? 'Parent waitlist' : 'Founding backer launch interest · USD ' + amount + (amount === '100' ? '+' : '');
       const tracking = attribution.size ? ' [' + attribution.toString() + ']' : '';
       try {
         const response = await fetch(endpoint, {

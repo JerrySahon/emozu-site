@@ -122,18 +122,33 @@ h3 {
   color:var(--muted);
   font-size:14px;
 }
-.device-concept {
-  display:grid;
-  grid-template-columns:minmax(0, 340px) minmax(0,1fr);
-  align-items:center;
-  gap:clamp(22px,5vw,74px);
+.device-concept > p {
+  margin-top:12px;
+  max-width:57ch;
+  color:var(--muted);
 }
-.device-concept img {
+.device-gallery {
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:16px;
+  margin-top:24px;
+}
+.device-gallery img {
   display:block;
   width:100%;
+  height:clamp(300px,34vw,440px);
+  object-fit:cover;
   border-radius:var(--radius);
 }
-.device-concept p { margin-top:12px; max-width:50ch; }
+.device-gallery figure + figure img {
+  background:#383d40;
+  object-fit:contain;
+}
+.device-gallery figcaption,.parent-log figcaption {
+  margin-top:8px;
+  color:var(--muted);
+  font-size:13px;
+}
 .pilot-stats {
   display:flex;
   flex-wrap:wrap;
@@ -143,47 +158,176 @@ h3 {
 .pilot-stats div { display:flex; flex-direction:column-reverse; }
 .pilot-stats dd { margin:0; font-size:clamp(23px,4vw,44px); font-weight:760; letter-spacing:-.045em; line-height:1.12; }
 .pilot-stats dt { color:var(--muted); font-size:13px; }
-.pilot-budget { width:100%; margin-top:18px; border-collapse:collapse; font-size:clamp(14px,1.6vw,16px); }
-.pilot-budget caption { text-align:left; color:var(--muted); margin-bottom:10px; }
-.pilot-budget th,.pilot-budget td { padding:13px 10px; vertical-align:top; text-align:left; border-bottom:1px solid var(--line); }
-.pilot-budget th:first-child { padding-left:0; }
-.pilot-budget tfoot { font-weight:750; }
-.budget-amount { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:750; }
-.pilot-steps,.pilot-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
-.pilot-steps { padding-left:24px; gap:28px; }
-.pilot-steps li { padding:0 8px 7px 0; }
-.pilot-metrics { padding:0; list-style:none; }
-.pilot-metrics li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:15px; }
-.pilot-steps p,.pilot-metrics p,.pilot-report { margin-top:7px; }
-@media(max-width:730px) {
-  .pilot-steps,.pilot-metrics { grid-template-columns:1fr; gap:11px; }
-  .pilot-budget th,.pilot-budget td { padding:9px 6px; }
+.pilot-plan {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(235px,340px);
+  align-items:start;
+  gap:clamp(24px,6vw,88px);
+}
+.plan-explanation {
+  max-width:62ch;
+  margin-top:18px;
+  color:var(--muted);
+}
+.plan-explanation strong {
+  color:var(--green);
+  font-weight:800;
+}
+.question-heading {
+  margin-top:26px;
+}
+.pilot-questions {
+  max-width:62ch;
+  margin:12px 0 0;
+  padding-left:22px;
+  color:var(--muted);
+}
+.pilot-questions li + li {
+  margin-top:10px;
+}
+.pilot-questions strong {
+  color:var(--ink);
+}
+.parent-log {
+  width:100%;
+  max-width:340px;
+  margin-inline:auto;
+}
+.parent-log img {
+  display:block;
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 12px 35px #382b2215;
 }
 .funding-goal {
-  display:grid;
-  grid-template-columns:1.45fr 1fr;
-  gap:clamp(20px,4vw,54px);
-  padding:clamp(22px,4vw,46px);
+  margin-bottom:clamp(22px,4vw,50px);
+  padding:clamp(20px,4vw,46px);
   background:#e7eee4;
   border:1px solid #cddacb;
   border-radius:var(--radius);
 }
-.funding-goal h2 {
-  max-width:18ch;
-  margin-bottom:12px;
-  font-size:clamp(28px,4.2vw,51px);
+.funding-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:13px;
 }
-.funding-goal p { max-width:50ch; }
-.funding-status { align-self:center; }
-.funding-note { color:var(--muted); font-size:14px; }
-.funding-status .secondary { margin-top:12px; }
-.funding-total { font-size:22px; font-weight:740; }
-.funding-status progress { width:100%; height:13px; accent-color:var(--green); }
-.funding-widgets { display:grid; gap:16px; margin-block:16px; }
-.funding-widgets:empty { display:none; }
-.funding-widgets > * { min-width:0; }
+.funding-header h2 {
+  font-size:clamp(29px,4.5vw,52px);
+}
+.funding-header p {
+  margin-top:7px;
+  color:var(--muted);
+}
+.funding-status {
+  margin-top:clamp(18px,3.4vw,32px);
+}
+.funding-total {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:5px 9px;
+  margin-bottom:9px;
+  color:var(--green);
+}
+.funding-total strong {
+  font-size:clamp(31px,5vw,54px);
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  letter-spacing:-.063em;
+}
+.funding-total b {
+  margin-left:auto;
+  padding:3px 11px;
+  background:#cfdfcc;
+  border-radius:99px;
+  font-size:14px;
+}
+.funding-status progress {
+  display:block;
+  appearance:none;
+  width:100%;
+  height:20px;
+  border:0;
+  overflow:hidden;
+  border-radius:99px;
+  background:#cfdece;
+  box-shadow:inset 0 2px 3px #23483224;
+  accent-color:var(--green);
+}
+.funding-status progress::-webkit-progress-bar {
+  border-radius:99px;
+  background:#cfdece;
+  box-shadow:inset 0 2px 3px #23483224;
+}
+.funding-status progress::-webkit-progress-value {
+  border-radius:99px;
+  background:linear-gradient(180deg,#60a46f 0%,#3b8660 48%,#2b684b 100%);
+}
+.funding-status progress::-moz-progress-bar {
+  border-radius:99px;
+  background:linear-gradient(180deg,#60a46f 0%,#3b8660 48%,#2b684b 100%);
+}
+.funding-milestones {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.funding-milestones li {
+  justify-self:end;
+  min-width:0;
+  color:var(--muted);
+  text-align:right;
+  font-size:clamp(11px,1.5vw,14px);
+  font-variant-numeric:tabular-nums;
+}
+.funding-milestones li::before {
+  content:"";
+  display:block;
+  width:1px;
+  height:8px;
+  margin:3px 1px 4px auto;
+  background:#819785;
+}
+.funding-milestones strong {
+  display:block;
+  color:var(--green);
+}
+.funding-milestones .achieved {
+  color:var(--green);
+}
+.funding-milestones .achieved::before {
+  width:3px;
+  background:var(--green);
+}
+.funding-note {
+  margin-top:15px;
+  color:var(--muted);
+  font-size:13px;
+}
+.funding-widgets {
+  display:grid;
+  gap:16px;
+  margin-block:16px;
+}
+.funding-widgets:empty {
+  display:none;
+}
+.funding-widgets > * {
+  min-width:0;
+}
 @media(max-width:730px) {
-  .funding-goal { grid-template-columns:1fr; }
+  .pilot-plan,.device-gallery {
+    grid-template-columns:1fr;
+  }
+  .device-gallery img {
+    height:auto;
+    aspect-ratio:4/3;
+  }
 }
 .pilot-photo figcaption {
   position:absolute;
@@ -253,53 +397,23 @@ h3 {
   padding:clamp(30px,6vw,84px) 0;
   border-top:1px solid var(--line);
 }
-.evidence-grid,.intentions {
+.intentions {
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:16px;
 }
-.evidence-grid {
-  margin-top:24px;
-}
-.evidence-card,.intentions article {
+.intentions article {
   padding:clamp(19px,3.3vw,44px);
   border:1px solid var(--line);
   border-radius:var(--radius);
   background:var(--card);
 }
-.evidence-card b {
-  display:block;
-  color:var(--clay);
-  font-size:clamp(30px,5vw,67px);
-  line-height:1.04;
-  letter-spacing:-.056em;
-}
-.evidence-card p,.intentions article>p {
+.intentions article > p {
   margin:11px 0 13px;
   color:var(--muted);
 }
-.evidence-card a,.fine-print {
+.fine-print {
   font-size:13px;
-}
-.expert-quote {
-  margin:18px 0 0;
-  padding:22px clamp(23px,5vw,70px);
-  border-left:5px solid #a5ae96;
-  background:#e8eddf;
-  border-radius:0 17px 17px 0;
-}
-.expert-quote blockquote {
-  margin:0 0 11px;
-  font:500 clamp(20px,2.75vw,36px)/1.23 Georgia,serif;
-  max-width:42ch;
-}
-.expert-quote figcaption {
-  display:flex;
-  gap:6px 11px;
-  flex-wrap:wrap;
-  align-items:baseline;
-  font-size:13px;
-  color:var(--muted);
 }
 .intentions article {
   scroll-margin-top:22px;
@@ -338,6 +452,7 @@ h3 {
 }
 .amounts {
   display:flex;
+  flex-wrap:wrap;
   gap:7px;
   margin-top:7px;
 }
@@ -379,11 +494,6 @@ h3 {
   height:1px;
   opacity:0;
   pointer-events:none;
-}
-.vision-card>p:not(.kicker) {
-  max-width:55ch;
-  margin-top:14px;
-  color:var(--muted);
 }
 .faq details {
   max-width:740px;
@@ -428,8 +538,8 @@ h3 {
   .campaign-header {
     height:64px;
   }
-  .campaign-hero,.device-concept,.evidence-grid,.intentions {
-    grid-template-columns:1fr;
+  .campaign-hero,.intentions {
+    grid-template-columns:minmax(0,1fr);
   }
   .campaign-hero {
     padding-top:36px;
@@ -440,7 +550,7 @@ h3 {
   .pilot-photo img {
     min-height:205px;
   }
-  .evidence-card,.intentions article {
+  .intentions article {
     padding:22px;
   }
 }

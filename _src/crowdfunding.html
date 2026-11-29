@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help build Emozu</title>
+<title>Back Us · Emozu</title>
 <meta name="description" content="Help fund Emozu’s @PILOT_GOAL@ home pilot with @PILOT_FAMILIES@ families, @PILOT_DAYS@ days of observation and research into raw wearable signals.">
 <link rel="canonical" href="@SITE@/crowdfunding/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Help fund the first Emozu home pilot">
+<meta property="og:title" content="Back Us · Emozu">
 <meta property="og:description" content="Emozu is raising @PILOT_GOAL@ for a @PILOT_DAYS@-day home study with @PILOT_FAMILIES@ families.">
 <meta property="og:url" content="@SITE@/crowdfunding/">
 <meta property="og:image" content="@SITE@/assets/og.jpg">
@@ -22,13 +22,14 @@
 <main id="main" class="wrap">
   <section class="campaign-hero">
     <div>
-      <p class="kicker">The first Emozu home study</p>
+      <p class="kicker">Back Us</p>
       <h1>@PILOT_HEADLINE@</h1>
-      <p class="lead">@PILOT_INTRO@</p>
+      <p class="lead">We’ll test with six families whether a watch can spot early signs of a meltdown at home, giving parents more time to respond and kids more time to use what helps them feel calmer.</p>
       <dl class="pilot-stats" aria-label="Pilot targets">
+        <div><dt>Protocol</dt><dd>1</dd></div>
         <div><dt>Families</dt><dd>@PILOT_FAMILIES@</dd></div>
         <div><dt>Days per family</dt><dd>@PILOT_DAYS@</dd></div>
-        <div><dt>Funding goal</dt><dd>@PILOT_GOAL@</dd></div>
+        <div><dt>Crowdfunding Goal</dt><dd>@PILOT_GOAL@</dd></div>
       </dl>
       <div class="actions"><a class="primary" href="#back">Back the pilot</a><a class="secondary" href="#waitlist">Join the parent waitlist</a></div>
       <figure class="founder-note">
@@ -40,57 +41,43 @@
   </section>
 
   <section class="funding-goal" aria-labelledby="funding-title">
+    <div class="funding-header">
+      <div><h2 id="funding-title">Crowdfunding Goal</h2><p>Help six families run the first Emozu home study.</p></div>
+      <a class="primary" href="#back">Back Us</a>
+    </div>
+    @FUNDING_PROGRESS@
+  </section>
+
+  <section class="campaign-section pilot-plan" aria-labelledby="pilot-plan">
     <div>
-      <h2 id="funding-title">@PILOT_GOAL@ for the first home pilot</h2>
-      <p>Fund the watches, pay families for their time and give signal specialists enough time to clean, compare and reanalyse the recordings.</p>
+      <h2 id="pilot-plan">What’s the plan?</h2>
+      <p class="plan-explanation">We’ll follow <strong>1 protocol</strong> with <strong>@PILOT_FAMILIES@ families</strong> over <strong>@PILOT_DAYS@ days</strong>, for up to <strong>@PILOT_FAMILY_DAYS@ family-days</strong>. We’ll provide Galaxy Watch8s, pay families for their time and ask parents to log early signs, meltdowns and calm periods in Emozu Notes. We’ll check which raw signals we can reliably capture through Samsung’s sensor SDK, then spend about <strong>@PILOT_ANALYSIS_HOURS@ hours</strong> syncing the recordings, filtering noise and comparing logged episodes with everyday activity. If the signal is weak or the watch is hard to wear, we’ll adjust the setup and test again.</p>
+      <h3 class="question-heading">What we’ll learn</h3>
+      <ol class="pilot-questions">
+        <li><strong>Can an off-the-shelf watch give families a useful heads-up?</strong> We’ll measure how early it could flag an episode and how often it would get it wrong.</li>
+        <li><strong>What gets in the way of wearing it?</strong> We’ll track usable wear time and ask families about fit, comfort and when the watch comes off.</li>
+      </ol>
     </div>
-    <div class="funding-status">
-      @FUNDING_PROGRESS@
-      <a class="secondary" href="#back">See ways to back us</a>
-    </div>
-  </section>
-
-  <section class="campaign-section" aria-labelledby="budget">
-    <h2 id="budget">Where the money goes</h2>
-    <table class="pilot-budget">
-      <caption>Proposed budget in USD, including payment costs</caption>
-      <thead><tr><th scope="col">Work</th><th scope="col">Budget</th><th scope="col">What it covers</th></tr></thead>
-      <tbody>@PILOT_BUDGET_ROWS@</tbody>
-      <tfoot><tr><th scope="row">Total</th><td class="budget-amount">@PILOT_GOAL@</td><td></td></tr></tfoot>
-    </table>
-  </section>
-
-  <section class="campaign-section" aria-labelledby="pilot-plan">
-    <h2 id="pilot-plan">What we’ll run</h2>
-    <ol class="pilot-steps">@PILOT_STAGES@</ol>
-    <p><a href="https://developer.samsung.com/health/sensor/guide/data-specifications.html" rel="noopener">Samsung sensor data specifications</a></p><p class="pilot-report"><a href="@A@deck/#expert-questions">Read the questions experts asked and what we changed</a></p>
-  </section>
-
-  <section class="campaign-section" aria-labelledby="pilot-metrics">
-    <h2 id="pilot-metrics">What we’ll measure</h2>
-    <p class="pilot-report">We’re planning up to @PILOT_FAMILY_DAYS@ family-days of observation. We’ll report how much of that time yields usable data.</p>
-    <ul class="pilot-metrics">@PILOT_METRICS@</ul>
-    <p class="pilot-report">@PILOT_REPORT@</p>
+    <figure class="parent-log">
+      <img src="@A@assets/pilot-parent-log.webp" alt="English Emozu Notes demo, showing buttons to log early signs, a meltdown or a calm period, along with context and when the band comes off" width="390" height="625" loading="lazy">
+      <figcaption>Emozu Notes · English demo</figcaption>
+    </figure>
   </section>
 
   <section class="campaign-section device-concept" aria-labelledby="pilot-device">
-    <figure><img src="@A@assets/pilot-band-v5.webp" alt="Exploded rendering of the Emozu ladybug band with its battery, circuit board, sensor housing and strap" width="1440" height="1800" loading="lazy"></figure>
-    <div><h2 id="pilot-device">The Emozu band concept</h2><p>The home study starts on Galaxy Watch8. What families tell us about fit and comfort will guide the next version of our own band.</p></div>
-  </section>
-
-  <section aria-labelledby="evidence" class="campaign-section">
-    <h2 id="evidence">The pieces are already here</h2>
-    <div class="evidence-grid">
-      <article class="evidence-card"><b>3 minutes</b><p>In one hospital study with 70 autistic young people, a model using wrist sensors picked up signs before aggressive behavior. We’re testing whether a useful warning is possible at home.</p><a href="https://doi.org/10.1001/jamanetworkopen.2023.48898" rel="noopener">Imbiriba et al. · JAMA Network Open</a></article>
-      <article class="evidence-card"><b>25 of 36</b><p>In a small survey of parents of children with sensory over-responsivity, 25 reported meltdowns several times a week or more.</p><a href="https://doi.org/10.1111/fare.12843" rel="noopener">Ohanneson et al. · Family Relations</a></article>
+    <h2 id="pilot-device">Emozu Band Concept</h2>
+    <p>The study starts with Galaxy Watch8. What families tell us about wearing it will guide the fit and comfort of our own band.</p>
+    <div class="device-gallery">
+      <figure><img src="@A@assets/campaign-ladybug.jpg" alt="Close-up of Emozu’s textured red ladybug and blue woven strap" width="1500" height="1125" loading="lazy"><figcaption>Ladybug band · Close-up render</figcaption></figure>
+      <figure><img src="@A@assets/pilot-band-v5.webp" alt="Exploded render of the Emozu band with the battery, circuit board, sensor housing and strap" width="1440" height="1800" loading="lazy"><figcaption>Band concept · Exploded render</figcaption></figure>
     </div>
   </section>
 
   <section class="campaign-section intentions" aria-label="Join Emozu">
     <article id="waitlist">
       <p class="kicker">Parents and caregivers</p>
-      <h2>Join the family waitlist</h2>
-      <p>Leave your email for home study updates and invitations as places open up.</p>
+      <h2>Family Waitlist</h2>
+      <p>We’re looking for families with autistic children ages 5–8. The study involves wearing a watch during everyday routines and keeping a short parent log. Before you join, we’ll talk through what would feel comfortable and manageable for your child and family.</p>
       <form data-emozu-intent="waitlist">
         <label for="parent-email">Your email</label>
         <div class="form-line"><input id="parent-email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="primary" type="submit">Join waitlist</button></div>
@@ -100,9 +87,8 @@
       <p class="fine-print">An email is enough. <a href="@A@privacy/">Privacy</a></p>
     </article>
     <article id="back">
-      <p class="kicker">Founding backers</p>
-      <h2>@BACKER_HEADING@</h2>
-      <p>Help fund the first home study and pilot prototypes.</p>
+      <h2>Back Us from $10</h2>
+      <p><strong>$10+</strong> includes a plain-English summary of what we learn across the six families. We’ll share it after the study.</p>
       <div class="funding-widgets">@DIGITAL_BACKING_WIDGETS@</div>
       <div@BACKER_LAUNCH_HIDDEN@>
         <p class="launch-message" data-gumroad-checkout="@CROWDFUNDING_CHECKOUT@">Get the checkout link when payments open.</p>
@@ -113,6 +99,7 @@
               <label><input type="radio" name="amount" value="10" checked><span>$10</span></label>
               <label><input type="radio" name="amount" value="25"><span>$25</span></label>
               <label><input type="radio" name="amount" value="50"><span>$50</span></label>
+              <label><input type="radio" name="amount" value="100"><span>$100+</span></label>
             </div>
           </fieldset>
           <label for="backer-email">Your email</label>
@@ -122,20 +109,13 @@
         </form>
         <p class="fine-print" data-backing-note>We’ll send you an email when checkout is ready. No payment is taken now.</p>
       </div>
-      <p class="fine-print">For larger backing, <a href="@A@intro/">book a call with Yury</a> or <a href="mailto:@MAIL@?subject=Emozu%20founding%20backer">send him an email</a>.</p>
+      <p class="fine-print"><a href="@A@intro/">Book a call</a> or <a href="mailto:@MAIL@?subject=Emozu%20founding%20backer">send an email</a>.</p>
     </article>
   </section>
 
-  <section class="campaign-section vision-card" aria-labelledby="vision">
-    <p class="kicker">Fiction by a human + AI</p>
-    <h2 id="vision">Where this could go*</h2>
-    <p>From noticing their own signals to shaping how the room feels. Imagine a child asking for the lights to soften and the room to quiet down.</p>
-    <div class="actions"><a class="secondary" href="@A@room/">Try the adaptive room</a><a href="@A@vision/">Explore the animated vision</a></div>
-    <p class="fine-print">*An imagined future. Today we’re testing wearables and family logging at home.</p>
-  </section>
   <section class="campaign-section faq" aria-labelledby="questions">
     <h2 id="questions">A few practical questions</h2>
-    <details><summary>What will backing help pay for?</summary><p>Wearable pilot equipment, first prototype iterations and the work of running a home study.</p></details>
+    <details><summary>What will backing help pay for?</summary><p>You’ll help fund the home study, from outfitting families to checking the recordings and improving how the band fits.</p></details>
     <details><summary>What happens if the campaign raises less than @PILOT_GOAL@?</summary><p>We’ll prioritise sensor access and a smaller feasibility run, then decide whether the data justifies another round.</p></details>
     <details><summary>Does joining the waitlist enroll my child?</summary><p>Joining is a request for updates. We’ll explain the study and ask for consent separately if we can offer you a place.</p></details>
   </section>
