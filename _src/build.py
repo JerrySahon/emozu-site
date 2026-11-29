@@ -342,6 +342,12 @@ def write(rel, text):
 
 
 write('index.html', render('en'))
+crowdfunding_config = json.load(open(os.path.join(HERE, 'crowdfunding.json'), encoding='utf8'))
+checkout = crowdfunding_config.get('checkout_url') or ''
+if checkout and not re.fullmatch(r'https://[a-z0-9][a-z0-9-]*\.gumroad\.com/coffee/?', checkout, re.I):
+    raise ValueError('Expected the verified Emozu Gumroad Coffee HTTPS URL')
+tpl_crowdfunding = open(os.path.join(HERE, 'crowdfunding.html'), encoding='utf8').read()
+write('crowdfunding/index.html', render('en', tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout), 1, 'crowdfunding/'))
 for page, t in (('privacy/', tpl_privacy), ('research/', tpl_research), ('brief/', tpl_brief)):
     write(page + 'index.html', render('en', t, 1, page))
 # Booking pages. host = whose calendar and hours; win = Yerevan hours shown on that page ('' = all of the host's hours).
@@ -389,7 +395,7 @@ Key facts:
 """
 write('llms.txt', LLMS)
 write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /invest/\nDisallow: /v/\nDisallow: /intro/admin/\nDisallow: /intro/manage/\n\nSitemap: {SITE}/sitemap.xml\n')
-urls = ['/', '/research/', '/brief/', '/blog/'] + [f'/blog/{p["slug"]}/' for p in POSTS] + ['/privacy/']
+urls = ['/', '/research/', '/brief/', '/crowdfunding/', '/vision/', '/room/', '/blog/'] + [f'/blog/{p["slug"]}/' for p in POSTS] + ['/privacy/']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('404.html', f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help build Emozu</title>
+<meta name="description" content="Join the Emozu parent waitlist or help fund our first home study and pilot prototypes.">
+<link rel="canonical" href="@SITE@/crowdfunding/">
+<link rel="icon" href="@A@favicon.ico">
+<link rel="stylesheet" href="@A@campaign.css">
+<script src="@A@campaign.js" defer></script>
+</head>
+<body class="campaign">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="campaign-header wrap"><a href="@HOME@" aria-label="Emozu home"><img src="@A@assets/logo-sm.webp" width="132" height="38" alt="Emozu"></a><a href="#waitlist">Parent waitlist</a></header>
+<main id="main" class="wrap">
+  <section class="campaign-hero">
+    <div>
+      <p class="kicker">The first Emozu home study</p>
+      <h1>More time to help</h1>
+      <p class="lead">We’re connecting the sensors already in a watch with what families notice at home. We want parents to get a little more time to help and children to learn what helps them feel comfortable.</p>
+      <div class="actions"><a class="primary" href="#waitlist">Join the parent waitlist</a><a class="secondary" href="#back">Back us from $10</a></div>
+    </div>
+    <figure><img src="@A@assets/campaign-ladybug.jpg" alt="The Emozu ladybug concept with an irregular red silicone relief on a blue band" width="1200" height="900" fetchpriority="high"><figcaption>Emozu band concept</figcaption></figure>
+  </section>
+
+  <section aria-labelledby="evidence" class="campaign-section">
+    <h2 id="evidence">The pieces are already here</h2>
+    <div class="evidence-grid">
+      <article class="evidence-card"><b>3 minutes</b><p>In one hospital study with 70 autistic young people, a model using wrist sensors picked up signs before aggressive behavior. We’re testing whether a useful warning is possible at home.</p><a href="https://doi.org/10.1001/jamanetworkopen.2023.48898" rel="noopener">Imbiriba et al. · JAMA Network Open</a></article>
+      <article class="evidence-card"><b>25 of 36</b><p>In a small survey of parents of children with sensory over-responsivity, 25 reported meltdowns several times a week or more.</p><a href="https://doi.org/10.1111/fare.12843" rel="noopener">Ohanneson et al. · Family Relations</a></article>
+    </div>
+    <figure class="expert-quote">
+      <blockquote>“Behavior is best understood by combining multiple synchronized biosensor data sources rather than analyzing one signal in isolation.”</blockquote>
+      <figcaption><strong>iMotions</strong><span>Multimodal biosensor research platform</span><a href="https://imotions.com/about-us/" rel="noopener">Original statement</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="campaign-section intentions" aria-label="Join Emozu">
+    <article id="waitlist">
+      <p class="kicker">Parents and caregivers</p>
+      <h2>Join the family waitlist</h2>
+      <p>Leave your email for home study updates and invitations as places open up.</p>
+      <form data-emozu-intent="waitlist">
+        <label for="parent-email">Your email</label>
+        <div class="form-line"><input id="parent-email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="primary" type="submit">Join waitlist</button></div>
+        <input name="company" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-status" role="status"></p>
+      </form>
+      <p class="fine-print">An email is enough. <a href="@A@privacy/">Privacy</a></p>
+    </article>
+    <article id="back">
+      <p class="kicker">Founding backers</p>
+      <h2>Back us from $10</h2>
+      <p>Help fund the first home study and pilot prototypes.</p>
+      <p class="launch-message" data-gumroad-checkout="@CROWDFUNDING_CHECKOUT@">Get the checkout link when payments open.</p>
+      <form data-emozu-intent="backing_interest">
+        <fieldset>
+          <legend>How much would you like to back?</legend>
+          <div class="amounts">
+            <label><input type="radio" name="amount" value="10" checked><span>$10</span></label>
+            <label><input type="radio" name="amount" value="25"><span>$25</span></label>
+            <label><input type="radio" name="amount" value="50"><span>$50</span></label>
+          </div>
+        </fieldset>
+        <label for="backer-email">Your email</label>
+        <div class="form-line"><input id="backer-email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="secondary" type="submit">Get the launch link</button></div>
+        <input name="company" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-status" role="status"></p>
+      </form>
+      <p class="fine-print" data-backing-note>We’ll send you an email when checkout is ready. No payment is taken now.</p>
+      <p class="fine-print"><a href="mailto:@MAIL@?subject=Emozu%20founding%20backer">Want to back at a different amount?</a></p>
+    </article>
+  </section>
+
+  <section class="campaign-section vision-card" aria-labelledby="vision">
+    <p class="kicker">Fiction by a human + AI</p>
+    <h2 id="vision">Where this could go*</h2>
+    <p>From noticing their own signals to shaping how the room feels. Imagine a child asking for the lights to soften and the room to quiet down.</p>
+    <div class="actions"><a class="secondary" href="@A@room/">Try the adaptive room</a><a href="@A@vision/">Explore the animated vision</a></div>
+    <p class="fine-print">*An imagined future. Today we’re testing wearables and family logging at home.</p>
+  </section>
+  <section class="campaign-section faq" aria-labelledby="questions">
+    <h2 id="questions">A few practical questions</h2>
+    <details><summary>What will backing help pay for?</summary><p>Wearable pilot equipment, first prototype iterations and the work of running a home study.</p></details>
+    <details><summary>Will backing reserve a band or give me shares?</summary><p>Backing supports the research. It doesn’t reserve a product or give you equity.</p></details>
+    <details><summary>Does joining the waitlist enroll my child?</summary><p>Joining is a request for updates. We’ll explain the study and ask for consent separately if we can offer you a place.</p></details>
+  </section>
+</main>
+<footer class="wrap campaign-footer"><a href="@HOME@">Emozu</a><a href="mailto:@MAIL@">@MAIL@</a><a href="@A@privacy/">Privacy</a></footer>
+</body>
+</html>

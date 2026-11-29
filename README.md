@@ -8,3 +8,9 @@ Live: https://emozu.kids (EN) and https://emozu.kids/ru/ (RU).
 - Deploy: push to `main`. GitHub Pages serves the repo root.
 - Form: posts to the Apps Script web app "Emozu form" (`data-endpoint` in the template). Entries land in the Google Sheet "Emozu applications".
 - Product images are renders from the canon v1 set (emozu-kb, 02-zhelezo/renders, round 17). Swap them for the Blender studio renders when those are final.
+
+## Crowdfunding
+- The home CTAs point to `/crowdfunding/#waitlist` and `/crowdfunding/#back`.
+- The two forms use the existing Emozu applications endpoint. Parent rows start with `Parent waitlist`; support interest starts with `Founding backer launch interest`. Valid UTM values are captured in the message. Use the payment provider's payment records for confirmed backing.
+- `_src/crowdfunding.json` holds the public Gumroad Coffee URL. With no URL, the page collects launch interest. Set the URL after the Emozu merchant and payouts are verified, the Coffee product is available, and the published checkout has been checked at the advertised starting amount. Then run `python3 _src/build.py`.
+- `/room/` is a fictional interactive room. `/vision/` is the public 13-slide edition with the short trailer.

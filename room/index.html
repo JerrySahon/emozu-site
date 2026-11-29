@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emozu 2040 · Adaptive room</title>
+<meta name="description" content="An interactive future concept for a room that adapts to the child's preferences.">
+<link rel="stylesheet" href="../campaign.css"><link rel="stylesheet" href="./room.css">
+<script defer src="./room.js"></script>
+</head>
+<body>
+<header class="campaign-header wrap"><a href="../"><img src="../assets/logo-sm.webp" alt="Emozu" width="132" height="38"></a><a href="../crowdfunding/#vision">Back to the project</a></header>
+<main class="wrap">
+ <div class="room-intro"><p class="kicker">Fiction by a human + AI</p><h1>A room you can shape</h1><p class="lead">Try a future room that offers choices when a child wants less light, less noise, or simply a break.</p></div>
+ <div class="room-demo">
+  <section aria-label="Adaptive room visualization" class="room-view" id="room-view">
+    <div class="model-room" aria-hidden="true">
+      <div class="ceiling-light"></div>
+      <div class="window"><div class="blind"></div></div>
+      <div class="panel-wall"></div>
+      <div class="sofa"><i></i><i></i></div>
+      <div class="rug"></div>
+      <div class="table"></div>
+      <div class="cup"><i></i></div>
+    </div>
+    <div class="room-hud"><span>Room preview · simulated</span><output id="room-readout">Normal light · normal sound · room-temp water</output></div>
+  </section>
+  <section class="room-controls" aria-labelledby="control-heading">
+   <h2 id="control-heading">Make it yours</h2>
+   <p>Here the child asks or chooses before the room changes.</p>
+   <label for="lights">Light level <output id="light-value">65%</output></label>
+   <input type="range" id="lights" min="15" max="100" value="65">
+   <label for="sound">Room sound <output id="sound-value">Mixed</output></label>
+   <input type="range" id="sound" min="0" max="100" value="55">
+   <label for="water">Drinking water preference</label>
+   <select id="water"><option value="room">Room temperature</option><option value="cool">Cool</option><option value="warm">Lukewarm</option></select>
+   <div class="actions"><button class="primary" id="quiet" type="button">Try a quiet break</button><button class="secondary" id="reset" type="button">Reset</button></div>
+   <p class="fine-print">Water temperature is a comfort preference. The prototype changes no physical devices.</p>
+  </section>
+ </div>
+ <section class="campaign-section" aria-labelledby="sensors">
+  <h2 id="sensors">What the room could sense</h2>
+  <div class="evidence-grid sensor-grid">
+   <article class="evidence-card"><h3>Wearable, with permission</h3><p>Skin conductance, heart rate and motion could suggest a check-in. The child or caregiver chooses whether to act.</p></article>
+   <article class="evidence-card"><h3>Light and sound</h3><p>Light level, colour temperature, flicker and sound level. Sound monitoring would measure loudness without storing speech.</p></article>
+   <article class="evidence-card"><h3>Comfort and air</h3><p>Temperature, humidity, CO₂ and optional presence detection could inform ventilation and comfort settings.</p></article>
+   <article class="evidence-card"><h3>Local controls</h3><p>Dim lights, lower speaker volume, close a blind or select a preferred drink temperature. Physical controls stay available.</p></article>
+  </div>
+ </section>
+ <section class="campaign-section faq" aria-labelledby="evidence">
+  <h2 id="evidence">What the evidence covers</h2>
+  <details open><summary>Adjust light and noise for the individual</summary><p>NICE recommends considering each autistic child’s sensitivities to lighting and noise when adapting their surroundings. <a href="https://www.nice.org.uk/guidance/cg170/chapter/recommendations" rel="noopener">Read the guidance</a></p></details>
+  <details><summary>One trial measured distress during dental care</summary><p>In a randomized crossover study of 162 autistic children, a sensory-adapted dental setting reduced physiological and observed distress during cleanings. The trial studied dental visits. <a href="https://doi.org/10.1001/jamanetworkopen.2023.16346" rel="noopener">Read the study</a></p></details>
+  <details><summary>Room automation and drink temperature are design ideas</summary><p>The child can set preferences or decline suggestions. Clinical effectiveness during meltdowns or panic attacks would need to be tested.</p></details>
+  <p class="actions"><a class="secondary" href="../vision/#y2031">See the 2031 slide</a><a href="../crowdfunding/#waitlist">Join the parent waitlist</a></p>
+ </section>
+</main>
+<footer class="campaign-footer wrap"><a href="../crowdfunding/">Emozu home study</a><a href="../privacy/">Privacy</a></footer>
+</body>
+</html>
