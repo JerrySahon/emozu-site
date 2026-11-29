@@ -137,7 +137,7 @@
     });
 
     /* hero: floating cards drift apart a little */
-    if (document.querySelector('.hero-fig')) {
+    if (document.querySelector('.hero-fig .float')) {
     gsap.from('.float.phone', { y: 24, opacity: 0, duration: 1, delay: .5 });
     gsap.from('.float.zero', { y: -14, opacity: 0, duration: .9, delay: .85 });
     gsap.to('.float.phone', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero-fig', start: 'top 20%', end: 'bottom top', scrub: true } });

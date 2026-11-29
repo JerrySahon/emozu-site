@@ -1,0 +1,26 @@
+{
+  "families": 6,
+  "days": 14,
+  "title": "Help fund the first Emozu home pilot",
+  "headline": "A 10-minute heads-up before a meltdown?",
+  "intro": "We’ll test with six families whether a watch can spot early signs at home. More notice could give kids time to use what helps them feel calmer.",
+  "budget": [
+    {"group":"Research","amount":12000,"title":"Signal analysis","detail":"120 hours at an estimated $100/hour. 35 hours to align signals and clean recordings, 55 to look for patterns around episodes and compare them with ordinary periods, and 30 to review the results and rerun the analysis."},
+    {"group":"Run the pilot","amount":4500,"title":"Sensor integration and parent web app","detail":"$2,500 to test and build raw data capture through Samsung Health Sensor SDK. $2,000 to adapt the existing parent web app for timestamped labels, review and export."},
+    {"group":"Run the pilot","amount":3600,"title":"Compensate families","detail":"Six families at $600 each for their time setting up devices, keeping a log and giving feedback. Payment is for time and participation."},
+    {"group":"Run the pilot","amount":2400,"title":"Watches and accessories","detail":"Six Galaxy Watch8 units budgeted at $350 each, plus $300 for straps and charging accessories."},
+    {"group":"Follow-up and reserve","amount":2500,"title":"Refine the device","detail":"Small hardware iterations to improve fit and comfort based on what families report."},
+    {"group":"Follow-up and reserve","amount":5000,"title":"Payment costs and contingency","detail":"Payment processing, unexpected costs and any remaining reserve for a follow-up recording run. The mix of contribution sizes affects fees."}
+  ],
+  "stages": [
+    {"title":"Verify raw sensor capture","detail":"Bench-test raw electrodermal activity (EDA) and motion on Galaxy Watch8. Check timestamps, battery life and screen-off recording. Test optical pulse (PPG) where usable. Samsung partner approval is needed before distributing a watch app that uses the Sensor SDK."},
+    {"title":"Run two weeks at home","detail":"Equip six families and adapt the parent web app so they can time-stamp meltdowns, near misses and ordinary days. Participation is voluntary and families can pause. The initial study observes and logs; it does not send live predictions."},
+    {"title":"Clean the signals and look for patterns","detail":"Sync sensor streams with parent entries. Flag motion artefacts and gaps, compare episodes with ordinary periods, then see which patterns repeat within or across families. If the data is too sparse or noisy, adjust the setup and run another round."}
+  ],
+  "metrics": [
+    {"title":"Usable wear time","detail":"Hours of analysable sensor data and their share of total recorded wear time."},
+    {"title":"Events with usable recordings","detail":"The count and share of parent-logged episodes we can align with sensor data."},
+    {"title":"Early notice and false alerts","detail":"If there is a candidate signal, check it offline. Measure lead time in minutes and false alerts per hour of ordinary wear."}
+  ],
+  "report":"We’ll share a summary of what data we could collect, which patterns held up and what we’d change in the next study. This is a small feasibility pilot. Family recordings and individual logs stay private."
+}

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Builds the Emozu site (English only). Russian lives only in the private brother version of /invest/."""
 import math, os, random, re, sys
+from datetime import date
+from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
@@ -16,6 +18,7 @@ tpl_intro = open(os.path.join(HERE, 'intro.html'), encoding='utf8').read()
 tpl_admin = open(os.path.join(HERE, 'intro_admin.html'), encoding='utf8').read()
 tpl_manage = open(os.path.join(HERE, 'intro_manage.html'), encoding='utf8').read()
 import json
+pilot = json.load(open(os.path.join(HERE, 'pilot-plan.json'), encoding='utf8'))
 UPDATED = '2026-11-10'
 
 
@@ -84,6 +87,8 @@ G_CAL = '<i class="dim"></i>' * 2 + '<i class="cal"></i>' * 2 + '<i class="dim">
 G_AL = '<i class="dim"></i>' * 4 + '<i class="on"></i><i class="dim"></i><i class="on"></i><i class="dim"></i>'
 
 COMMON = {
+    '@PILOT_HEADLINE@': escape(pilot['headline']),
+    '@PILOT_INTRO@': escape(pilot['intro']),
     '@SIG_HR@': path(hr), '@SIG_HRV@': path(hrv), '@SIG_EDA@': path(eda, 2),
     '@D20@': dots(20), '@D70@': dots(70), '@D9@': dots(9),
     '@P071@': pct(.71), '@P084@': pct(.84), '@P080@': pct(.80), '@P087@': pct(.87), '@P078@': pct(.78),
@@ -106,9 +111,9 @@ COMMON['@QR_LI@'] = qr_svg('https://www.linkedin.com/company/emozu/')
 
 # FAQ: one source for the page and for FAQPage JSON-LD.
 FAQ = [
-    ('What is Emozu?', 'An early warning for parents. Emozu shows when a child\'s stress is building, minutes before a meltdown, at home. We test it now on a Galaxy Watch any family can buy, and in parallel find what young kids will keep on.'),
+    ('What is Emozu?', 'Emozu is planning a study with six families to see if a watch can spot signs of a meltdown at home. More notice could give children time to use what helps them feel calmer.'),
     ('Is it a medical device? Can I buy one?', 'No. Emozu is a wellness product: it shows stress signals and what helps a child calm down. It does not diagnose, treat or prevent any condition. It is in testing and not for sale yet.'),
-    ('How can a watch see stress building?', 'Published studies see the body change 1 to 10 minutes before an episode: motion, heart rate and skin conductance (EDA). A model learns that pattern for each child and sends a quiet message to the parent.'),
+    ('How can a watch see stress building?', 'A watch can record movement, heart activity and skin conductance. We will compare those signals with what families log at home to see whether meaningful changes appear before meltdowns.'),
     ('What do you measure?', 'Motion, heart rate and HRV, and skin conductance (EDA) where the device allows. There is no screen on the child and no alarm in the room.'),
     ('How accurate is it?', 'Published models reach AUROC 0.71 to 0.87, where 0.5 is a coin flip. The one study that reports alerts found about 2 of 3 were false. So we start silent: record, label, look back. Live alerts come only if the numbers hold.'),
     ('Why a little friend on top?', 'Many young children pull a watch or a sensor off. A friend they like is easier to keep on. The band is light, and the friend on top is removable and swappable, so it can be anything a child loves.'),
@@ -312,7 +317,8 @@ def render_essay():
 
 
 import hashlib
-CSS_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8] for n in ('style.css', 'op.css')}
+CSS_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8]
+         for n in ('style.css', 'op.css', 'campaign.css', 'campaign-entry.css')}
 
 
 def render(lang, tpl=tpl, depth=0, page=''):
@@ -371,8 +377,77 @@ crowdfunding_config = json.load(open(os.path.join(HERE, 'crowdfunding.json'), en
 checkout = crowdfunding_config.get('checkout_url') or ''
 if checkout and not re.fullmatch(r'https://[a-z0-9][a-z0-9-]*\.gumroad\.com/coffee/?', checkout, re.I):
     raise ValueError('Expected the verified Emozu Gumroad Coffee HTTPS URL')
+digital_widgets = []
+for setting, label in (
+    ('field_notes_url', 'Get Field Notes for $10'),
+    ('pilot_kit_url', 'Get the Home Pilot Kit from $100'),
+):
+    product_url = crowdfunding_config.get(setting)
+    if product_url:
+        if not re.fullmatch(r'https://[a-z0-9][a-z0-9-]*\.gumroad\.com/l/[a-z0-9-]+/?', product_url, re.I):
+            raise ValueError(f'Expected a verified Gumroad product HTTPS URL for {setting}')
+        digital_widgets.append(
+            '<div class="gumroad-product-embed">'
+            f'<a class="secondary" href="{product_url}">{label}</a></div>'
+        )
+backer_heading = 'Back us from $10'
+if digital_widgets and not crowdfunding_config.get('field_notes_url'):
+    backer_heading = 'Back us'
+goal_cents = 100 * sum(item['amount'] for item in pilot['budget'])
+goal_label = f'${goal_cents // 100:,}'
+budget_rows = ''.join(
+    f'<tr><th scope="row">{escape(item["title"])}</th>'
+    f'<td class="budget-amount">${item["amount"]:,}</td>'
+    f'<td>{escape(item["detail"])}</td></tr>'
+    for item in pilot['budget']
+)
+
+
+def render_pilot_items(items):
+    return ''.join(
+        f'<li><h3>{escape(item["title"])}</h3><p>{escape(item["detail"])}</p></li>'
+        for item in items
+    )
+
+
+raised = crowdfunding_config.get('raised_cents')
+reconciled = crowdfunding_config.get('reconciled_on')
+if raised is None and reconciled is None:
+    funding_progress = '<p class="funding-note">We’ll share confirmed sales totals after launch.</p>'
+else:
+    if type(raised) is not int or raised < 0 or not isinstance(reconciled, str):
+        raise ValueError('Funding progress requires nonnegative integer cents and a reconciliation date')
+    stamp = date.fromisoformat(reconciled)
+    if stamp.isoformat() != reconciled:
+        raise ValueError('Expected an ISO reconciliation date')
+    amount = f'${raised // 100:,}' + (f'.{raised % 100:02d}' if raised % 100 else '')
+    funding_progress = (
+        f'<p class="funding-total">{amount} of {goal_label}</p>'
+        f'<progress aria-label="Campaign sales toward the funding goal" max="{goal_cents}" '
+        f'value="{min(raised, goal_cents)}"></progress>'
+        f'<p class="funding-note">Gumroad sales after refunds, before fees · Updated '
+        f'<time datetime="{stamp.isoformat()}">{stamp.strftime("%b")} {stamp.day}, {stamp.year}</time></p>'
+    )
 tpl_crowdfunding = open(os.path.join(HERE, 'crowdfunding.html'), encoding='utf8').read()
-write('crowdfunding/index.html', render('en', tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout), 1, 'crowdfunding/'))
+tpl_crowdfunding = (
+    tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout)
+    .replace('@FUNDING_PROGRESS@', funding_progress)
+    .replace('@DIGITAL_BACKING_WIDGETS@', ''.join(digital_widgets))
+    .replace('@GUMROAD_EMBED_SCRIPT@', (
+        '<script src="https://gumroad.com/js/gumroad-embed.js" defer></script>' if digital_widgets else ''
+    ))
+    .replace('@BACKER_LAUNCH_HIDDEN@', ' hidden' if digital_widgets else '')
+    .replace('@BACKER_HEADING@', backer_heading)
+    .replace('@PILOT_GOAL@', goal_label)
+    .replace('@PILOT_FAMILIES@', str(pilot['families']))
+    .replace('@PILOT_DAYS@', str(pilot['days']))
+    .replace('@PILOT_FAMILY_DAYS@', str(pilot['families'] * pilot['days']))
+    .replace('@PILOT_BUDGET_ROWS@', budget_rows)
+    .replace('@PILOT_STAGES@', render_pilot_items(pilot['stages']))
+    .replace('@PILOT_METRICS@', render_pilot_items(pilot['metrics']))
+    .replace('@PILOT_REPORT@', escape(pilot['report']))
+)
+write('crowdfunding/index.html', render('en', tpl_crowdfunding, 1, 'crowdfunding/'))
 for page, t in (('privacy/', tpl_privacy), ('research/', tpl_research), ('brief/', tpl_brief)):
     write(page + 'index.html', render('en', t, 1, page))
 # Booking pages. host = whose calendar and hours; win = Yerevan hours shown on that page ('' = all of the host's hours).
