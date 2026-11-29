@@ -13,16 +13,11 @@
  <div class="room-intro"><p class="kicker">Fiction by a human + AI</p><h1>A room you can shape</h1><p class="lead">Try a future room that offers choices when a child wants less light, less noise, or simply a break.</p></div>
  <div class="room-demo">
   <section aria-label="Adaptive room visualization" class="room-view" id="room-view">
-    <div class="model-room" aria-hidden="true">
-      <div class="ceiling-light"></div>
-      <div class="window"><div class="blind"></div></div>
-      <div class="panel-wall"></div>
-      <div class="sofa"><i></i><i></i></div>
-      <div class="rug"></div>
-      <div class="table"></div>
-      <div class="cup"><i></i></div>
-    </div>
-    <div class="room-hud"><span>Room preview · simulated</span><output id="room-readout">Normal light · normal sound · room-temp water</output></div>
+    <figure class="room-figure">
+      <img src="./interior.jpg" alt="A quiet room with a deep oak window, linen seating, soft light and a glass of water" width="1500" height="1000" fetchpriority="high" draggable="false">
+      <img class="room-quiet-image" src="./interior-quiet.jpg" alt="" aria-hidden="true" width="1500" height="1000" draggable="false">
+    </figure>
+    <div class="room-hud"><span>Fictional room · live preview</span><output id="room-readout">Normal light · normal sound · room-temp water</output></div>
   </section>
   <section class="room-controls" aria-labelledby="control-heading">
    <h2 id="control-heading">Make it yours</h2>
@@ -31,6 +26,7 @@
    <input type="range" id="lights" min="15" max="100" value="65">
    <label for="sound">Room sound <output id="sound-value">Mixed</output></label>
    <input type="range" id="sound" min="0" max="100" value="55">
+   <button class="sound-preview" id="sound-preview" type="button" aria-pressed="false">Preview room tone</button>
    <label for="water">Drinking water preference</label>
    <select id="water"><option value="room">Room temperature</option><option value="cool">Cool</option><option value="warm">Lukewarm</option></select>
    <div class="actions"><button class="primary" id="quiet" type="button">Try a quiet break</button><button class="secondary" id="reset" type="button">Reset</button></div>
