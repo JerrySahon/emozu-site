@@ -286,6 +286,31 @@ def blog_links(lang):
     return '\n'.join(f'      <li><a href="@HOME@blog/{p["slug"]}/">{p[lang + "_title"]}</a></li>' for p in POSTS)
 
 
+ESSAY_DATE = '2026-11-29'
+
+
+def render_essay():
+    title = "The old world wasn't ready for autistic minds. The AI world is."
+    description = 'Emozu founder Yury Sakhonchyk on autistic communication, AI as a thinking partner and why noticing what others miss matters.'
+    with open(os.path.join(HERE, 'essay.md'), encoding='utf8') as source:
+        body = md_html(source.read())
+    metadata = ld({
+        '@context': 'https://schema.org', '@type': 'Article', 'headline': title,
+        'description': description, 'inLanguage': 'en', 'datePublished': ESSAY_DATE,
+        'mainEntityOfPage': SITE + '/essay/', 'image': SITE + '/assets/og.jpg',
+        'author': {'@type': 'Person', 'name': 'Yury Sakhonchyk', 'url': 'https://yury.digital/'},
+        'publisher': {'@type': 'Organization', 'name': 'Emozu', 'url': SITE},
+    })
+    with open(os.path.join(HERE, 'essay.html'), encoding='utf8') as source:
+        template = source.read()
+    for placeholder, value in {
+        '@ESSAY_TITLE@': title, '@ESSAY_DESCRIPTION@': description, '@ESSAY_DATE@': ESSAY_DATE,
+        '@ESSAY_DATE_LABEL@': human_date(ESSAY_DATE, 'en'), '@ESSAY_JSONLD@': metadata, '@ESSAY_BODY@': body,
+    }.items():
+        template = template.replace(placeholder, value)
+    return render('en', template, 1, 'essay/')
+
+
 import hashlib
 CSS_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8] for n in ('style.css', 'op.css')}
 
@@ -367,6 +392,7 @@ write('intro/manage/index.html', render('en', tpl_manage.replace('@BOOK_EP@', BO
 write('blog/index.html', render_blog_index('en'))
 for p in POSTS:
     write(f'blog/{p["slug"]}/index.html', render_post(p, 'en'))
+write('essay/index.html', render_essay())
 build_invest()
 write('CNAME', DOMAIN + '\n')
 LLMS = f"""# Emozu
@@ -395,9 +421,10 @@ Key facts:
 """
 write('llms.txt', LLMS)
 write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /invest/\nDisallow: /v/\nDisallow: /intro/admin/\nDisallow: /intro/manage/\n\nSitemap: {SITE}/sitemap.xml\n')
-urls = ['/', '/research/', '/brief/', '/crowdfunding/', '/vision/', '/room/', '/blog/'] + [f'/blog/{p["slug"]}/' for p in POSTS] + ['/privacy/']
+urls = ['/', '/research/', '/brief/', '/crowdfunding/', '/essay/', '/vision/', '/room/', '/blog/'] + [f'/blog/{p["slug"]}/' for p in POSTS] + ['/privacy/']
+updated_pages = dict.fromkeys(('/', '/blog/', '/crowdfunding/', '/essay/'), ESSAY_DATE)
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+      + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{updated_pages.get(u, UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('404.html', f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Not found · Emozu</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="/style.css"></head>
 <body><main class="sec"><div class="wrap" style="display:grid;gap:18px;max-width:620px">

@@ -172,39 +172,27 @@ h3 {
   border-radius:var(--radius);
   background:var(--card);
 }
-.evidence-card b {
-  display:block;
-  color:var(--clay);
-  font-size:clamp(30px,5vw,67px);
-  line-height:1.04;
-  letter-spacing:-.056em;
+.evidence-card h3 {
+  font-size:clamp(20px,3vw,28px);
+  line-height:1.12;
 }
 .evidence-card p,.intentions article>p {
   margin:11px 0 13px;
   color:var(--muted);
 }
-.evidence-card a,.fine-print {
+.fine-print {
   font-size:13px;
 }
-.expert-quote {
-  margin:18px 0 0;
-  padding:22px clamp(23px,5vw,70px);
-  border-left:5px solid #a5ae96;
-  background:#e8eddf;
-  border-radius:0 17px 17px 0;
-}
-.expert-quote blockquote {
-  margin:0 0 11px;
-  font:500 clamp(20px,2.75vw,36px)/1.23 Georgia,serif;
-  max-width:42ch;
-}
-.expert-quote figcaption {
-  display:flex;
-  gap:6px 11px;
-  flex-wrap:wrap;
-  align-items:baseline;
-  font-size:13px;
+.pilot-lead,.pilot-investors>p {
+  max-width:66ch;
+  margin-top:14px;
   color:var(--muted);
+}
+.pilot-deck {
+  margin-top:18px;
+}
+.pilot-byline {
+  font-size:13px;
 }
 .intentions article {
   scroll-margin-top:22px;
@@ -284,11 +272,6 @@ h3 {
   height:1px;
   opacity:0;
   pointer-events:none;
-}
-.vision-card>p:not(.kicker) {
-  max-width:55ch;
-  margin-top:14px;
-  color:var(--muted);
 }
 .faq details {
   max-width:740px;

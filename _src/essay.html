@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@ESSAY_TITLE@ · Emozu</title>
+<meta name="description" content="@ESSAY_DESCRIPTION@">
+<link rel="canonical" href="@SITE@/essay/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Emozu">
+<meta property="og:title" content="@ESSAY_TITLE@">
+<meta property="og:description" content="@ESSAY_DESCRIPTION@">
+<meta property="og:url" content="@SITE@/essay/">
+<meta property="og:image" content="@SITE@/assets/og.jpg">
+<meta property="article:published_time" content="@ESSAY_DATE@">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="@A@favicon.ico">
+<link rel="stylesheet" href="@A@style.css">
+@ESSAY_JSONLD@
+<style>
+  .essay article { max-width: 67ch; }
+  .essay h1 { max-width: 19ch; font-family: Georgia, serif; font-weight: 500; }
+  .essay .ar-body { font-size: clamp(17px, 2vw, 19px); line-height: 1.72; }
+  .essay .ar-body h2 { margin-top: 2em; }
+  .essay .ar-body a { text-underline-offset: .18em; }
+</style>
+</head>
+<body class="bp">
+<header class="bp-top">
+  <a href="@HOME@" class="bp-logo"><img src="@A@assets/logo-sm.webp" alt="Emozu" width="101" height="30"></a>
+  <a class="bp-tag" href="@HOME@blog/">For parents</a>
+</header>
+<main class="ar essay" id="main">
+  <article aria-labelledby="essay-title">
+    <h1 id="essay-title">@ESSAY_TITLE@</h1>
+    <p class="ar-lead">@ESSAY_DESCRIPTION@</p>
+    <p class="ar-meta">Yury Sakhonchyk, founder of Emozu · <time datetime="@ESSAY_DATE@">@ESSAY_DATE_LABEL@</time></p>
+    <div class="ar-body">@ESSAY_BODY@</div>
+  </article>
+</main>
+<footer class="bp-foot">
+  <a href="@HOME@research/">Research and sources</a>
+  <a href="@HOME@crowdfunding/">The home pilot</a>
+  <a href="@HOME@blog/">For parents</a>
+  <a href="@HOME@privacy/">Privacy</a>
+</footer>
+</body>
+</html>

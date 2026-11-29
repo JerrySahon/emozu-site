@@ -52,6 +52,12 @@ main{max-width:1240px;margin:0 auto;padding:28px var(--gut) 40px}
 .who span{display:block;color:var(--ink2);font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .note{font-size:13px;color:var(--ink3)}
+.expert-questions{scroll-margin-top:6rem;background:var(--card,#fff);padding:clamp(22px,4vw,42px);border-radius:18px}
+.expert-questions h2{margin:0 0 .6em;font-size:clamp(24px,4vw,38px);line-height:1.12}
+.expert-questions p{max-width:67ch;color:var(--ink2)}
+.expert-questions dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 28px;margin:24px 0 0}
+.expert-questions dt{font-weight:760}
+.expert-questions dd{margin:6px 0 0;color:var(--ink2)}
 @media (max-width:640px){.bar-t{display:none}.logo{margin-right:auto}.btn{min-height:40px;padding:0 14px;font-size:14px}.bar .btn-l{display:none}}
 @media print{.bar,.contact .links{display:none}.slides li{box-shadow:none;break-inside:avoid}}
 </style>
@@ -69,6 +75,7 @@ main{max-width:1240px;margin:0 auto;padding:28px var(--gut) 40px}
 <div class="head">
 <h1>A meltdown should never be the first sign</h1>
 <p>Emozu shows a parent when a child's stress is building, minutes before a meltdown. At home. 14 slides, about 3 minutes to read.</p>
+<p><a href="#expert-questions">Jump to the expert questions and our answers</a></p>
 </div>
 <ol class="slides">
 <li><img src="01.webp" width="1920" height="1080" alt="1. A meltdown should never be the first sign. Emozu shows a parent when a child's stress is building, minutes before a meltdown. At home, starting on a watch any family can buy today."></li>
@@ -80,6 +87,16 @@ main{max-width:1240px;margin:0 auto;padding:28px var(--gut) 40px}
 <li><img src="07.webp" width="1920" height="1080" loading="lazy" alt="7. A friend for the child, a heads-up for the parent. Today our app on Galaxy Watch 8, a watch any family can buy. If a watch won't stay on, a light band with a swappable friend. Wellness, not a medical device."></li>
 <li><img src="08.webp" width="1920" height="1080" loading="lazy" alt="8. Two tracks in parallel. Signal track: each child's pattern at home, episodes logged in a few taps, a general model then a personal one, a warning minutes ahead with few false alarms. Form-factor track: the form factor that bothers kids least, off-the-shelf devices first, toy prototypes if needed, target 80% of kids 6+ hours a day."></li>
 <li><img src="09.webp" width="1920" height="1080" loading="lazy" alt="9. Where we are: pilot on Galaxy Watch 8, 6 families approved, 135 in reach, 19 expert calls since 12 Nov, warm VC intros, applications in, parent crowdfunding and grants in preparation."></li>
+<li id="expert-questions" class="expert-questions">
+<h2>What experts asked and how we answered</h2>
+<p>Questions from our November calls, paraphrased. The two slides below show the full set.</p>
+<dl>
+  <div><dt>Will children actually wear it?</dt><dd>Wear time is a pilot metric. Start with a watch families can buy. If fit or feel gets in the way, try a lighter band with a swappable sensory friend.</dd></div>
+  <div><dt>Which signals can we use at home?</dt><dd>Read sensor-level data from Galaxy Watch 8 through the Samsung Health Sensor SDK. Match it to episodes parents log in the Emozu web app.</dd></div>
+  <div><dt>How will we prove families want this?</dt><dd>Build a family waitlist, run the parent crowdfunding campaign and sign five clinics for a pilot. Those are targets we can measure.</dd></div>
+  <div><dt>What do we build alongside other teams?</dt><dd>Focus on the early warning. Teams doing assessment, skills practice and calming can each help with a different part of a family’s day.</dd></div>
+</dl>
+</li>
 <li><img src="10.webp" width="1920" height="1080" loading="lazy" alt="10. What experts told us, and our answer, 1 of 2."></li>
 <li><img src="11.webp" width="1920" height="1080" loading="lazy" alt="11. What experts told us, and our answer, 2 of 2."></li>
 <li><img src="12.webp" width="1920" height="1080" loading="lazy" alt="12. Who pays: parents first, with crowdfunding for the first study and pilot prototypes, then clinics and schools through pilot agreements, partners, and insurers after clinical data."></li>
