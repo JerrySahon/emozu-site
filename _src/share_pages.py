@@ -272,6 +272,13 @@ JS_JOIN = r"""
 
 
 def investors_page(head, body, pdf_no):
+    # Since 3 Dec 2026 /investors/ is edited by hand (new one-pager, extra styles in investors/op2.css).
+    # While its <html> tag carries data-hand-edited, leave the page and its PDF alone.
+    # To build it from /invest/ again: port the new copy to _src/private/invest.html, then remove the attribute.
+    cur = os.path.join(OUT, 'investors', 'index.html')
+    if os.path.exists(cur) and 'data-hand-edited' in open(cur, encoding='utf8').read(400):
+        print('kept /investors/: hand-edited page, not rebuilt from /invest/')
+        return
     body = strip_scripts(body)
     body = re.sub(r'<span class="op-money">.*?</span>', '', body, flags=re.S)
     body = re.sub(r'\s*<section class="op-ask op-money">.*?</section>', '', body, flags=re.S)
@@ -289,6 +296,7 @@ def investors_page(head, body, pdf_no):
     html = head + '<body class="opb nomoney">\n' + body + '\n<script>' + JS_COMMON + '\nmotion();fab("#join");\n' + JS_JOIN + '</script>\n</body>\n</html>\n'
     write('investors/index.html', html)
     write('investors/emozu-one-pager.pdf', pdf_no)
+    print('built /investors/')
 
 
 SHELL = """<body class="opb">
@@ -367,7 +375,6 @@ def main():
         print('skip share pages: _src/private/code.txt not here'); return
     head, body, pdf = read_invest()
     investors_page(head, body, pdf['op-no.bin'])
-    print('built /investors/')
     pp = os.path.join(PRIV, 'people.json')
     if os.path.exists(pp):
         for person in json.load(open(pp, encoding='utf8')):

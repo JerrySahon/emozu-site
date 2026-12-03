@@ -6,6 +6,7 @@ Live: https://emozu.kids (EN) and https://emozu.kids/ru/ (RU).
 - Build: `python3 _src/build.py`. It writes both languages, privacy pages, 404, sitemap, robots and CNAME.
 - Domain and public email live in one place: `DOMAIN` in `_src/build.py`.
 - Deploy: push to `main`. GitHub Pages serves the repo root.
+- `/investors/` is edited by hand since 3 Dec 2026 (new one-pager, its extra styles are in `investors/op2.css`). `_src/share_pages.py` keeps the page and its PDF while the `<html>` tag carries `data-hand-edited`. To build it from `/invest/` again, port the new copy to `_src/private/invest.html` and remove the attribute. Until then the gated `/invest/` and the personal `/v/` pages still show the earlier copy.
 - Form: posts to the Apps Script web app "Emozu form" (`data-endpoint` in the template). Entries land in the Google Sheet "Emozu applications".
 - Product images are renders from the canon v1 set (emozu-kb, 02-zhelezo/renders, round 17). Swap them for the Blender studio renders when those are final.
 
