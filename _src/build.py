@@ -377,6 +377,13 @@ crowdfunding_config = json.load(open(os.path.join(HERE, 'crowdfunding.json'), en
 checkout = crowdfunding_config.get('checkout_url') or ''
 if checkout and not re.fullmatch(r'https://[a-z0-9][a-z0-9-]*\.gumroad\.com/coffee/?', checkout, re.I):
     raise ValueError('Expected the verified Emozu Gumroad Coffee HTTPS URL')
+back_us_url = crowdfunding_config.get('back_us_url') or ''
+if back_us_url and not re.fullmatch(r'https://[a-z0-9][a-z0-9-]*\.gumroad\.com/l/[a-z0-9-]+/?', back_us_url, re.I):
+    raise ValueError('Expected the verified Back Us Gumroad product HTTPS URL')
+back_us_button = (
+    f'<a class="primary" href="{back_us_url}">Back Us on Gumroad</a>'
+    if back_us_url else ''
+)
 digital_widgets = []
 for setting, label in (
     ('field_notes_url', 'Get home pilot findings from $10'),
@@ -405,7 +412,8 @@ raised = crowdfunding_config.get('raised_cents')
 reconciled = crowdfunding_config.get('reconciled_on')
 if raised is None and reconciled is None:
     posted = 0
-    status = 'We’ll post the first confirmed total after launch.'
+    status = ('We’ll update this total as payments are confirmed.' if back_us_url
+              else 'We’ll post the first confirmed total after launch.')
 else:
     if type(raised) is not int or raised < 0 or not isinstance(reconciled, str):
         raise ValueError('Funding progress requires nonnegative integer cents and a reconciliation date')
@@ -437,11 +445,14 @@ tpl_crowdfunding = open(os.path.join(HERE, 'crowdfunding.html'), encoding='utf8'
 tpl_crowdfunding = (
     tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout)
     .replace('@FUNDING_PROGRESS@', funding_progress)
-    .replace('@DIGITAL_BACKING_WIDGETS@', ''.join(digital_widgets))
+    .replace('@DIGITAL_BACKING_WIDGETS@', back_us_button + ''.join(digital_widgets))
+    .replace('@BACK_US_DELIVERY@', (
+        ' You’ll get the study brief right away on Gumroad.' if back_us_url else ''
+    ))
     .replace('@GUMROAD_EMBED_SCRIPT@', (
         '<script src="https://gumroad.com/js/gumroad-embed.js" defer></script>' if digital_widgets else ''
     ))
-    .replace('@BACKER_LAUNCH_HIDDEN@', ' hidden' if digital_widgets else '')
+    .replace('@BACKER_LAUNCH_HIDDEN@', ' hidden' if back_us_url or digital_widgets else '')
     .replace('@PILOT_GOAL@', goal_label)
     .replace('@PILOT_FAMILIES@', str(pilot['families']))
     .replace('@PILOT_DAYS@', str(pilot['days']))
