@@ -28,6 +28,32 @@
     document.querySelector('[data-backing-note]').textContent = 'Payment and receipts are handled by Gumroad.';
   }
 
+  const share = document.querySelector('.campaign-share');
+  if (share) {
+    const link = share.querySelector('[data-campaign-url]');
+    const status = share.querySelector('[role="status"]');
+    const copy = share.querySelector('[data-copy-campaign]');
+    const shareButton = share.querySelector('[data-share-campaign]');
+    const copyLink = async () => {
+      try {
+        await navigator.clipboard.writeText(link.href);
+        status.textContent = 'Link copied.';
+      } catch {
+        status.textContent = 'Open the campaign link above and copy it from your address bar.';
+      }
+    };
+    copy.hidden = !navigator.clipboard;
+    copy.addEventListener('click', copyLink);
+    shareButton.hidden = typeof navigator.share !== 'function';
+    shareButton.addEventListener('click', async () => {
+      try {
+        await navigator.share({ title: 'Back Us · Emozu', text: share.dataset.shareText, url: link.href });
+      } catch (error) {
+        if (error.name !== 'AbortError') await copyLink();
+      }
+    });
+  }
+
   for (const form of document.querySelectorAll('form[data-emozu-intent]')) {
     form.addEventListener('submit', async event => {
       event.preventDefault();

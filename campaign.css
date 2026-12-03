@@ -397,6 +397,22 @@ h3 {
   padding:clamp(30px,6vw,84px) 0;
   border-top:1px solid var(--line);
 }
+.campaign-share {
+  scroll-margin-top:22px;
+}
+.campaign-share h2 {
+  font-size:clamp(27px,3.8vw,44px);
+}
+.campaign-share p {
+  margin-top:12px;
+  color:var(--muted);
+}
+.campaign-share [hidden] {
+  display:none;
+}
+.campaign-share .share-status:empty {
+  margin:0;
+}
 .intentions {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);

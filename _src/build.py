@@ -3,6 +3,7 @@
 import math, os, random, re, sys
 from datetime import date
 from html import escape
+from urllib.parse import urlencode
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
@@ -442,6 +443,13 @@ funding_progress = (
     f'<p class="funding-note">{status}</p></div>'
 )
 tpl_crowdfunding = open(os.path.join(HERE, 'crowdfunding.html'), encoding='utf8').read()
+campaign_share_url = SITE + '/crowdfunding/?' + urlencode({
+    'utm_source': 'backer_share', 'utm_medium': 'referral', 'utm_campaign': 'home_study',
+})
+campaign_share_text = (
+    'Emozu is testing whether a watch can give families an earlier heads-up before a meltdown. '
+    'Here’s the home study.'
+)
 tpl_crowdfunding = (
     tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout)
     .replace('@FUNDING_PROGRESS@', funding_progress)
@@ -453,6 +461,14 @@ tpl_crowdfunding = (
         '<script src="https://gumroad.com/js/gumroad-embed.js" defer></script>' if digital_widgets else ''
     ))
     .replace('@BACKER_LAUNCH_HIDDEN@', ' hidden' if back_us_url or digital_widgets else '')
+    .replace('@CAMPAIGN_SHARE_URL@', escape(campaign_share_url, quote=True))
+    .replace('@CAMPAIGN_SHARE_TEXT@', escape(campaign_share_text, quote=True))
+    .replace('@CAMPAIGN_SHARE_WHATSAPP@', 'https://wa.me/?' + urlencode({
+        'text': f'{campaign_share_text}\n{campaign_share_url}',
+    }))
+    .replace('@CAMPAIGN_SHARE_THREADS@', 'https://www.threads.com/intent/post?' + urlencode({
+        'text': f'{campaign_share_text}\n{campaign_share_url}',
+    }))
     .replace('@PILOT_GOAL@', goal_label)
     .replace('@PILOT_FAMILIES@', str(pilot['families']))
     .replace('@PILOT_DAYS@', str(pilot['days']))
