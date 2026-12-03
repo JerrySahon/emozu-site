@@ -1,0 +1,187 @@
+.card-methods {
+  margin:10px 0 0;
+  color:var(--muted);
+  line-height:1.65;
+}
+.card-brands {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:6px;
+}
+.card-brands strong {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:2px 8px;
+  border:1px solid #ddd8cc;
+  border-radius:5px;
+  background:#fff;
+  color:#26303b;
+}
+.card-brands .card-visa {
+  color:#16317e;
+  font-style:italic;
+  text-transform:uppercase;
+}
+.card-mastercard::before {
+  content:"";
+  width:16px;
+  height:10px;
+  background:radial-gradient(circle at 5px 50%,#d61e2c 5px,transparent 5.25px),
+             radial-gradient(circle at 11px 50%,#ed901a 5px,transparent 5.25px);
+}
+.crypto[hidden], .crypto [hidden] {
+  display:none;
+}
+.crypto {
+  margin:18px 0 14px;
+  border:1px solid #aab9a7;
+  border-radius:15px;
+  background:#f2f5ec;
+}
+.crypto summary {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 13px;
+  min-height:48px;
+  cursor:pointer;
+  color:var(--green);
+  font-size:15px;
+  font-weight:750;
+  list-style:none;
+}
+.crypto summary::-webkit-details-marker {
+  display:none;
+}
+.crypto summary:hover {
+  background:#e5eddf;
+  border-radius:inherit;
+}
+.crypto summary small {
+  margin-left:auto;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:650;
+}
+.crypto summary::after {
+  content:"";
+  width:7px;
+  height:7px;
+  margin:0 3px 4px 2px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.crypto[open] summary::after {
+  margin-bottom:-4px;
+  transform:rotate(225deg);
+}
+.crypto-body {
+  display:grid;
+  gap:10px;
+  padding:0 13px 13px;
+}
+.crypto-fields {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(76px,28%);
+  gap:8px;
+}
+.crypto-fields label {
+  display:grid;
+  gap:4px;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:750;
+}
+.crypto-fields :is(input, select) {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:5px 8px;
+  border:1px solid #aab9a7;
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  font-size:16px;
+  font-weight:550;
+}
+.crypto-fields select:focus-visible {
+  outline:3px solid #b06637;
+  outline-offset:2px;
+}
+.crypto-fields [aria-invalid="true"] {
+  border-color:#ad5040;
+}
+.crypto-note,.crypto-copy-status {
+  color:var(--muted);
+  font-size:12px;
+}
+.crypto-recipient {
+  display:grid;
+  gap:10px;
+}
+.crypto-transfer {
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(68px,100px) minmax(0,1fr);
+  gap:12px;
+  min-width:0;
+  padding:9px;
+  border:1px solid #d4dfd0;
+  border-radius:12px;
+  background:#fff;
+}
+.crypto-qr svg {
+  display:block;
+  width:100%;
+}
+.crypto-send {
+  font-size:16px;
+  overflow-wrap:anywhere;
+}
+.crypto-network {
+  margin:2px 0;
+  color:var(--green);
+  font-size:13px;
+  font-weight:750;
+}
+.crypto-transfer code {
+  display:block;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  font-size:12px;
+  user-select:all;
+}
+.crypto-copy,.crypto-wallets,.crypto-footer {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
+.crypto :is(.primary,.secondary) {
+  padding:8px 11px;
+  font-size:13px;
+}
+.crypto-copy a,.crypto-footer a,.crypto-footer small {
+  font-size:12px;
+}
+.crypto-footer {
+  justify-content:space-between;
+  color:var(--muted);
+  padding-top:8px;
+  border-top:1px solid #d4dfd0;
+}
+.crypto-copy-status:empty {
+  display:none;
+}
+.crypto-retry {
+  justify-self:start;
+}
+@media(max-width:360px) {
+  .crypto-fields {
+    grid-template-columns:minmax(0,1fr);
+  }
+}

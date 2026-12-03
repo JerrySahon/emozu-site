@@ -13,7 +13,9 @@
 <meta property="og:image" content="@SITE@/assets/og.jpg">
 <link rel="icon" href="@A@favicon.ico">
 <link rel="stylesheet" href="@A@campaign.css">
+<link rel="stylesheet" href="@A@crowdfunding/payments.css">
 <script src="@A@campaign.js" defer></script>
+<script src="@A@crowdfunding/payments.js" defer></script>
 @GUMROAD_EMBED_SCRIPT@
 </head>
 <body class="campaign">
@@ -88,8 +90,58 @@
     </article>
     <article id="back">
       <h2>Back Us from $10</h2>
-      <p><strong>One-time support from $10.</strong> Your contribution will help fund the six-family study.@BACK_US_DELIVERY@ We’ll share a plain-English summary of what we learn with backers after the study.</p>
+      <p>Your contribution helps fund the six-family study.@BACK_US_DELIVERY@ We’ll share a plain-English summary of what we learn after the study.</p>
       <div class="funding-widgets">@DIGITAL_BACKING_WIDGETS@</div>
+      <details class="crypto" data-crypto hidden>
+        <summary><span>Or back us with crypto</span><small>From $10</small></summary>
+        <div class="crypto-body">
+          <div class="crypto-fields">
+            <label>Coin and network
+              <select data-crypto-network>
+                <option value="" selected disabled>Choose a coin</option>
+                <optgroup label="USDT · Tether">
+                  <option value="tron">USDT · Tron (TRC20)</option>
+                  <option value="ethereum">USDT · Ethereum (ERC20)</option>
+                </optgroup>
+                <option value="bitcoin">BTC · Bitcoin</option>
+              </select>
+            </label>
+            <label>USD amount
+              <input data-crypto-usd type="number" inputmode="decimal" min="10" step=".01" value="10" required aria-describedby="crypto-price-note">
+            </label>
+          </div>
+          <p class="crypto-note" id="crypto-price-note" role="status">Minimum $10 · Network fees are extra</p>
+          <button class="secondary crypto-retry" type="button" data-crypto-retry hidden>Refresh BTC price</button>
+          <div class="crypto-recipient" data-crypto-recipient hidden>
+            <div class="crypto-transfer">
+              <div class="crypto-qr" data-crypto-qr-view></div>
+              <div class="crypto-transfer-details">
+                <p class="crypto-send">Send <strong data-crypto-total></strong></p>
+                <p class="crypto-network" data-crypto-network-label></p>
+                <code data-crypto-address tabindex="0" aria-label="Receiving address"></code>
+              </div>
+            </div>
+            <div class="crypto-copy">
+              <button class="secondary" type="button" data-crypto-copy="address">Copy address</button>
+              <button class="secondary" type="button" data-crypto-copy="amount">Copy amount</button>
+              <a data-crypto-explorer target="_blank" rel="noreferrer">View address ↗</a>
+            </div>
+            <div class="crypto-wallets" aria-label="Open wallet app">
+              <a class="primary" data-crypto-trust>Trust Wallet ↗</a>
+              <a class="secondary" data-crypto-metamask hidden>MetaMask ↗</a>
+              <a class="secondary" data-crypto-bitcoin hidden>Bitcoin wallet ↗</a>
+              <a class="secondary" data-crypto-tronlink hidden>Open TronLink ↗</a>
+            </div>
+            <p class="crypto-note">On Binance or another exchange, choose Withdraw, scan the address or paste it, and match the network above.</p>
+            <p class="crypto-copy-status" role="status" data-crypto-status></p>
+          </div>
+          <div class="crypto-footer">
+            <small>Direct support for the pilot</small>
+            <a href="mailto:@MAIL@?subject=Crypto%20backing%20with%20another%20coin&body=Coin%20and%20network%3A%20">Request another coin</a>
+          </div>
+        </div>
+        @CRYPTO_QRS@
+      </details>
       <div@BACKER_LAUNCH_HIDDEN@>
         <p class="launch-message" data-gumroad-checkout="@CROWDFUNDING_CHECKOUT@">Payments haven’t opened yet. Leave your email for the launch link.</p>
         <form data-emozu-intent="backing_interest">

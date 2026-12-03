@@ -97,13 +97,14 @@ COMMON = {
 }
 
 
-def qr_svg(url):
+def qr_svg(value, *, border=0, label=None):
     import qrcode
-    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0)
-    q.add_data(url); q.make(fit=True)
+    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=border)
+    q.add_data(value); q.make(fit=True)
     m = q.get_matrix(); n = len(m)
     d = ''.join(f'M{x} {y}h1v1h-1z' for y, row in enumerate(m) for x, v in enumerate(row) if v)
-    return f'<svg viewBox="0 0 {n} {n}" shape-rendering="crispEdges" role="img" aria-label="QR {url}"><path fill="#2B2622" d="{d}"/></svg>'
+    label = escape(label or f'QR {value}', quote=True)
+    return f'<svg viewBox="0 0 {n} {n}" shape-rendering="crispEdges" role="img" aria-label="{label}"><path fill="#2B2622" d="{d}"/></svg>'
 
 
 COMMON['@QR_SITE@'] = qr_svg(SITE + '/')
@@ -319,7 +320,8 @@ def render_essay():
 
 import hashlib
 ASSET_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8]
-         for n in ('style.css', 'op.css', 'campaign.css', 'campaign-entry.css', 'campaign.js')}
+         for n in ('style.css', 'op.css', 'campaign.css', 'campaign-entry.css', 'campaign.js',
+                   'crowdfunding/payments.css', 'crowdfunding/payments.js')}
 
 
 def render(lang, tpl=tpl, depth=0, page=''):
@@ -382,8 +384,19 @@ back_us_url = crowdfunding_config.get('back_us_url') or ''
 if back_us_url and not re.fullmatch(r'https://[a-z0-9][a-z0-9-]*\.gumroad\.com/l/[a-z0-9-]+/?', back_us_url, re.I):
     raise ValueError('Expected the verified Back Us Gumroad product HTTPS URL')
 back_us_button = (
-    f'<a class="primary" href="{back_us_url}">Back Us on Gumroad</a>'
+    f'<a class="primary" href="{back_us_url}">Back us on Gumroad</a>'
+    '<div class="card-methods fine-print">'
+    '<p class="card-brands"><strong class="card-visa">Visa</strong>'
+    '<strong class="card-mastercard">Mastercard</strong></p>'
+    '<p>Also Visa Electron, Amex, Discover, Maestro, Diners Club and most debit cards</p>'
+    '<p>Apple Pay, Google Pay, PayPal and Venmo where offered</p></div>'
     if back_us_url else ''
+)
+crypto_wallets = crowdfunding_config['crypto_wallets']
+crypto_qrs = ''.join(
+    f'<template data-crypto-qr="{network}" data-address="{escape(address, quote=True)}">'
+    f'{qr_svg(address, border=4, label=f"Scan Emozu’s {network.title()} receiving address")}</template>'
+    for network, address in crypto_wallets.items()
 )
 digital_widgets = []
 for setting, label in (
@@ -454,6 +467,7 @@ tpl_crowdfunding = (
     tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout)
     .replace('@FUNDING_PROGRESS@', funding_progress)
     .replace('@DIGITAL_BACKING_WIDGETS@', back_us_button + ''.join(digital_widgets))
+    .replace('@CRYPTO_QRS@', crypto_qrs)
     .replace('@BACK_US_DELIVERY@', (
         ' You’ll get the study brief right away on Gumroad.' if back_us_url else ''
     ))

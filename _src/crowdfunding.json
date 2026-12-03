@@ -4,5 +4,10 @@
   "pilot_kit_url": null,
   "raised_cents": null,
   "reconciled_on": null,
-  "back_us_url": "https://yonder3402.gumroad.com/l/mintpc"
+  "back_us_url": "https://yonder3402.gumroad.com/l/mintpc",
+  "crypto_wallets": {
+    "tron": "TW5kvoK2Lm1tR8K6XSUSe6MijQWcEBiad9",
+    "ethereum": "0xaae0205f2644c3ebae6e063deda06b505187f6f6",
+    "bitcoin": "18atd9Yj6kyCmqSHCQN4ZEsk2rQUB7kyM1"
+  }
 }
