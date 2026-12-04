@@ -5,6 +5,11 @@
   "raised_cents": 11500,
   "reconciled_on": "2026-12-04",
   "back_us_url": "https://yonder3402.gumroad.com/l/mintpc",
+  "gumroad_sales": {
+    "product_id": "N_GhbwGt7VKuCgcsoCdr6g==",
+    "after": "2026-12-04T02:06:44Z",
+    "manual_raised_cents": 1500
+  },
   "crypto_wallets": {
     "tron": "TW5kvoK2Lm1tR8K6XSUSe6MijQWcEBiad9",
     "ethereum": "0xaae0205f2644c3ebae6e063deda06b505187f6f6",

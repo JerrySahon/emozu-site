@@ -1,0 +1,55 @@
+name: Sync crowdfunding total
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-crowdfunding
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Reconcile confirmed Back Us purchases
+        env:
+          GUMROAD_SALES_TOKEN: ${{ secrets.GUMROAD_SALES_TOKEN }}
+        run: python3 _src/reconcile_gumroad.py --api
+      - name: Build and commit the new total
+        run: |
+          if git diff --quiet -- _src/crowdfunding.json; then
+            exit 0
+          fi
+          python3 -m pip install qrcode markdown cryptography
+          python3 _src/build.py
+          git add _src/crowdfunding.json crowdfunding/index.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Emozu crowdfunding total'
+          git push origin HEAD:main
+      - name: Publish any pending crowdfunding update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/pages/builds"
+          latest=$(gh api "$endpoint/latest")
+          status=$(jq -r '.status' <<< "$latest")
+          deployed=$(jq -r '.commit' <<< "$latest")
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            if [[ "$status" == queued || "$status" == building ]]; then
+              exit 0
+            fi
+            if [[ "$status" == built ]] && git diff --quiet "$deployed" -- crowdfunding/index.html; then
+              exit 0
+            fi
+          fi
+          gh api --method POST "$endpoint" --jq .status
