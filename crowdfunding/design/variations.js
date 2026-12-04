@@ -48,7 +48,7 @@ function make(tag, content, className) {
   return node;
 }
 
-function renderGroups(root, groups, decorate, select) {
+function renderGroups(root, groups, decorate, select, initialKey) {
   for (const [heading, entries] of groups) {
     const section = make("section", "", "swatch-group");
     const grid = make("div", "", "swatch-grid");
@@ -57,7 +57,7 @@ function renderGroups(root, groups, decorate, select) {
     for (const option of entries) {
       const button = make("button", "", "swatch");
       button.type = "button";
-      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-pressed", String(option[0] === initialKey));
       decorate(button, option);
       button.append(make("strong", option[1]), make("small", option[2]));
       button.addEventListener("click", () => {
@@ -67,10 +67,10 @@ function renderGroups(root, groups, decorate, select) {
       grid.append(button);
     }
   }
-  root.querySelector(".swatch").setAttribute("aria-pressed", "true");
 }
 
 const cta = document.getElementById("cta-sample");
+const liveSurface = cta.dataset.surface;
 const ctaName = document.getElementById("cta-name");
 const ctaDescription = document.getElementById("cta-description");
 function replayMotion() {
@@ -91,9 +91,9 @@ renderGroups(document.getElementById("button-options"), buttonGroups, (button, [
 }, ([key, name, description]) => {
   cta.dataset.surface = key;
   ctaName.textContent = name;
-  ctaDescription.textContent = description + (key === "jade" ? " · На сайте" : "");
+  ctaDescription.textContent = description + (key === liveSurface ? " · На сайте" : "");
   replayMotion();
-});
+}, liveSurface);
 
 const texture = document.getElementById("texture-sample");
 const textureDescription = document.getElementById("texture-description");
@@ -108,4 +108,4 @@ renderGroups(document.getElementById("texture-options"), textureGroups, (button,
   if (texture.getBoundingClientRect().bottom < 60) {
     texture.scrollIntoView({ block: "start" });
   }
-});
+}, "paper");

@@ -92,15 +92,15 @@
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .crypto-cta[data-surface]:is(.play-motion,:not(#cta-sample):is(:hover,:focus-visible)),
+  .crypto-cta[data-surface]:is(.play-motion,[data-crypto][open] > .crypto-cta,:not(#cta-sample):is(:hover,:focus-visible)),
   .swatch:is(:hover,:focus-visible) .crypto-cta[data-surface] {
     animation:var(--gesture) var(--duration,820ms) var(--pace,cubic-bezier(.19,1,.22,1));
   }
-  .crypto-cta[data-surface]:is(.play-motion,:not(#cta-sample):is(:hover,:focus-visible))::after,
+  .crypto-cta[data-surface]:is(.play-motion,[data-crypto][open] > .crypto-cta,:not(#cta-sample):is(:hover,:focus-visible))::after,
   .swatch:is(:hover,:focus-visible) .crypto-cta[data-surface]::after {
     animation:var(--effect) var(--duration,820ms) var(--pace,ease-out);
   }
-  .crypto-cta[data-surface]:is(.play-motion,:not(#cta-sample):is(:hover,:focus-visible)) .crypto-cta-icon,
+  .crypto-cta[data-surface]:is(.play-motion,[data-crypto][open] > .crypto-cta,:not(#cta-sample):is(:hover,:focus-visible)) .crypto-cta-icon,
   .swatch:is(:hover,:focus-visible) .crypto-cta-icon {
     animation:var(--mark,none) var(--duration,820ms) var(--pace,ease-out);
   }

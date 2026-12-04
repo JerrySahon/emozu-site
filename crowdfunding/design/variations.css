@@ -84,7 +84,6 @@ main > section > h2 { margin-bottom:14px; font-size:clamp(29px,4vw,42px); letter
 [data-surface="pearl"] { --surface:radial-gradient(ellipse at 27% 3%,#fff8e7,#dfe8dc 50%,#9ebbae); --rim:#8caa98; --ink:#273d31; --round:16px; --depth:#789a86; }
 [data-surface="steel"] { --surface:repeating-linear-gradient(0deg,#fff2 0 1px,transparent 2px 4px),linear-gradient(140deg,#eef1e3,#afbcb0); --rim:#87988c; --ink:#25382b; --round:7px; --depth:#64786b; }
 [data-surface="jade-outline"] { --surface:linear-gradient(155deg,#f7fff0bb,#cbded3aa); --rim:#638c77; --ink:#294d39; --round:22px; --depth:#97b5a2; }
-[data-surface="holo"] { --surface:conic-gradient(from 75deg at 72% -5%,#c3dfd7,#e9e1f7,#fff0cf,#c3dfd7); --rim:#8eb3aa; --ink:#293d35; --round:11px; --depth:#a6b9af; }
 [data-surface="coin"] { --surface:radial-gradient(ellipse at 30% 8%,#f7dfad,#bd874a 76%,#aa7438); --rim:#9d6635; --ink:#3b2813; --round:999px; --depth:#82542c; box-shadow:0 4px 0 var(--depth),inset 0 0 0 2px #fff5; }
 [data-surface="chrome"] { --surface:linear-gradient(168deg,#9faeaa,#edf0e9 28%,#a8b6b2 43%,#dce5e0 61%,#8d9c97); --rim:#788983; --ink:#20372b; --round:11px; --depth:#647d72; }
 [data-surface="trace"] { --surface:linear-gradient(90deg,#8db99d50 0 1px,transparent 1px 100%) 10px 0 / 12px 100%,linear-gradient(158deg,#325845,#233b2f); --rim:#91c39f; --round:6px; --depth:#26382b; }

@@ -25,6 +25,7 @@
   list-style:none;
   transition:transform 180ms ease,box-shadow 180ms ease;
 }
+.crypto-cta[data-surface="holo"] { --surface:conic-gradient(from 75deg at 72% -5%,#c3dfd7,#e9e1f7,#fff0cf,#c3dfd7); --rim:#8eb3aa; --ink:#293d35; --round:11px; --depth:#a6b9af; }
 .crypto-cta::-webkit-details-marker { display:none; }
 .crypto-cta::after {
   position:absolute;
