@@ -114,14 +114,14 @@ COMMON['@QR_LI@'] = qr_svg('https://www.linkedin.com/company/emozu/')
 # FAQ: one source for the page and for FAQPage JSON-LD.
 FAQ = [
     ('What is Emozu?', 'Emozu is planning a study with six families to see if a watch can spot signs of a meltdown at home. More notice could give children time to use what helps them feel calmer.'),
-    ('Is it a medical device? Can I buy one?', 'No. Emozu is a wellness product: it shows stress signals and what helps a child calm down. It does not diagnose, treat or prevent any condition. It is in testing and not for sale yet.'),
+    ('Is it a medical device? Can I buy one?', 'Emozu is a wellbeing project. We’re preparing the home pilot to find out whether a watch can pick up early signs of stress. The product is still in development.'),
     ('How can a watch see stress building?', 'A watch can record movement, heart activity and skin conductance. We will compare those signals with what families log at home to see whether meaningful changes appear before meltdowns.'),
-    ('What do you measure?', 'Motion, heart rate and HRV, and skin conductance (EDA) where the device allows. There is no screen on the child and no alarm in the room.'),
+    ('What do you measure?', 'The pilot will look at movement, heart activity and skin conductance (EDA) where the watch supports them. We’ll compare the recordings with what parents log.'),
     ('How accurate is it?', 'Published models reach AUROC 0.71 to 0.87, where 0.5 is a coin flip. The one study that reports alerts found about 2 of 3 were false. So we start silent: record, label, look back. Live alerts come only if the numbers hold.'),
-    ('Why a little friend on top?', 'Many young children pull a watch or a sensor off. A friend they like is easier to keep on. The band is light, and the friend on top is removable and swappable, so it can be anything a child loves.'),
+    ('Why a little friend on top?', 'Many young children pull a watch or a sensor off. We’re exploring a soft band with a removable, swappable animal friend. We’ll learn about fit and comfort with off-the-shelf watches first.'),
     ('Will you make your own device?', 'Only if kids need it. A parallel track tests which form factor bothers kids least: off-the-shelf devices first, then prototypes with toys if needed to raise wear time. Target: 80% of kids wear it 6+ hours a day.'),
     ('Do you compete with other autism tools?', 'No. The need is too big for one product. We build the early warning and work with teams that assess, practice, calm and track.'),
-    ('How can my family join?', 'Join the waitlist: pick "Parent or family" in the form. The pilot is small now: one child at home, then six families from a parent community of 135. The form is for adults, and please do not send medical details there.'),
+    ('How can my family join?', 'Join the family waitlist. The first home pilot is planned for six families, with 14 days per family. The form is for adults. Please leave medical details out.'),
     ('I am a clinician, researcher, engineer or investor.', 'Write to us. We are looking for a clinical lead for the home study, clinics that guide families, signal and hardware engineers, and investors for our pre-seed round.'),
 ]
 
@@ -527,16 +527,17 @@ build_invest()
 write('CNAME', DOMAIN + '\n')
 LLMS = f"""# Emozu
 
-> Emozu (Emotional Zoo) is a wellness product in testing. It shows a parent when a child's stress is building, minutes before a meltdown, at home. The pilot runs on an off-the-shelf watch any family can buy; in parallel we test which form factor young kids keep on, from off-the-shelf devices to a soft band with a swappable "friend" if needed. Not a medical device. Not for sale yet.
+> Emozu (Emotional Zoo) is a wellbeing project for families of autistic children. Its planned home pilot will test whether early signs of stress can be picked up with Galaxy Watch 8, using raw sensor signals and parents’ notes. The soft band with a swappable animal friend is a concept.
 
 Key facts:
 - Published studies (Goodwin 2019, Imbiriba 2023, Kartha 2026 preprint) predict episodes 1 to 10 minutes ahead from a wearable sensor, AUROC 0.71 to 0.87. Together they cover 99 autistic children. None were followed at home.
 - A 2025 Mayo Clinic trial (JAMA Network Open) showed that alerts from a regular watch at home cut severe tantrums in young children by about 11 minutes.
 - About 30% of autistic children stay nonspeaking or minimally verbal (Tager-Flusberg & Kasari, 2013). They can't tell us in words that stress is building.
 - In the one study that reports alert precision (Kartha 2026), about 2 of 3 alerts were false. Emozu starts silent: record, label, look back. Live alerts come only if the numbers hold.
-- Signals: motion, heart rate and HRV, and skin conductance (EDA) where the device allows. No screen on the child. The parent gets a quiet message on the phone.
+- Signals: motion, heart rate and HRV, and skin conductance (EDA) where the device allows. A quiet message on a parent’s phone is a product concept for later testing.
 - Partners, not rivals: Emozu builds the early warning and works with teams that assess, practice, calm and track.
-- Status: home pilot on Galaxy Watch 8 with one child. Next: six families from a parent community of 135. Goal in 6 to 9 months: a preprint on unique home data from 50 children with a clinical lead, 5 clinics signed for a pilot, and a form factor 80% of kids keep on 6+ hours a day.
+- Status: the home pilot is being prepared for six families, 14 days per family. Next: a larger home study with a clinical lead and five clinic pilot agreements.
+- Business model under test: family crowdfunding and preorders first, then a proposed subscription, with clinic and partner pilots alongside the larger study.
 - Founder: Yury S.. Contact: {MAIL}. LinkedIn: https://www.linkedin.com/company/emozu/
 
 ## Pages
@@ -553,6 +554,7 @@ write('llms.txt', LLMS)
 write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /invest/\nDisallow: /v/\nDisallow: /intro/admin/\nDisallow: /intro/manage/\n\nSitemap: {SITE}/sitemap.xml\n')
 urls = ['/', '/research/', '/brief/', '/crowdfunding/', '/essay/', '/vision/', '/room/', '/blog/'] + [f'/blog/{p["slug"]}/' for p in POSTS] + ['/privacy/']
 updated_pages = dict.fromkeys(('/', '/blog/', '/crowdfunding/', '/essay/'), ESSAY_DATE)
+updated_pages.update({path: '2026-12-04' for path in ('/', '/brief/', '/research/')})
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{updated_pages.get(u, UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('404.html', f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
