@@ -104,9 +104,10 @@
     </article>
     <article id="back">
       <div class="backer-heading">
-        <h2>Back Us from $10</h2>
+        <h2>Back Us</h2>
         <a class="backer-raised" href="#funding">@FUNDING_RAISED@ raised</a>
       </div>
+      <p class="backer-range"><strong>$10 to $100,000</strong><span>Above $5,000, <a href="#larger-contribution">let’s talk</a></span></p>
       <p>Your contribution helps fund the six-family study.@BACK_US_DELIVERY@ We’ll share a plain-English summary of what we learn after the study.</p>
       <div class="funding-widgets">@DIGITAL_BACKING_WIDGETS@</div>
       <details class="crypto" data-crypto hidden>
@@ -132,19 +133,24 @@
               </details>
             </div>
             <label>USD amount
-              <span class="crypto-amount"><span aria-hidden="true">$</span><input data-crypto-usd type="number" inputmode="decimal" min="10" step=".01" value="10" required aria-describedby="crypto-price-note"></span>
+              <span class="crypto-amount"><span aria-hidden="true">$</span><input data-crypto-usd type="number" inputmode="decimal" min="10" max="5000" step=".01" value="10" required aria-describedby="crypto-price-note"></span>
             </label>
           </div>
           <div class="crypto-presets" role="group" aria-label="Suggested USD amounts">
             <button type="button" data-crypto-preset="10" aria-pressed="true">$10</button>
-            <button type="button" data-crypto-preset="25" aria-pressed="false">$25</button>
             <button type="button" data-crypto-preset="50" aria-pressed="false">$50</button>
+            <button type="button" data-crypto-preset="100" aria-pressed="false">$100</button>
+            <button type="button" data-crypto-preset="1000" aria-pressed="false">$1,000</button>
+            <button type="button" data-crypto-preset="5000" aria-pressed="false">$5,000</button>
           </div>
-          <p class="crypto-note" id="crypto-price-note" role="status">Minimum $10 · Network fees are extra</p>
+          <p class="crypto-note" id="crypto-price-note" role="status">Network fees are extra</p>
           <button class="secondary crypto-retry" type="button" data-crypto-retry hidden>Refresh BTC price</button>
           <div class="crypto-recipient" data-crypto-recipient hidden>
             <div class="crypto-transfer">
-              <div class="crypto-qr" data-crypto-qr-view></div>
+              <figure class="crypto-scan">
+                <div class="crypto-qr" data-crypto-qr-view aria-label="QR code for the receiving address"></div>
+                <figcaption>Scan address</figcaption>
+              </figure>
               <div class="crypto-transfer-details">
                 <p class="crypto-send">Send <strong data-crypto-total></strong></p>
                 <p class="crypto-network" data-crypto-network-label></p>
@@ -154,20 +160,21 @@
             <div class="crypto-copy">
               <button class="secondary" type="button" data-crypto-copy="address">Copy address</button>
               <button class="secondary" type="button" data-crypto-copy="amount">Copy amount</button>
-              <a data-crypto-explorer target="_blank" rel="noreferrer">View on chain ↗</a>
             </div>
-            <div class="crypto-wallets" aria-label="Open wallet app">
-              <a class="primary" data-crypto-trust>Trust Wallet ↗</a>
+            <div class="crypto-wallets" aria-label="Open wallet app" data-mobile-wallets hidden>
+              <a class="primary" data-crypto-trust>Open Trust Wallet ↗</a>
               <a class="secondary" data-crypto-metamask hidden>MetaMask ↗</a>
               <a class="secondary" data-crypto-bitcoin hidden>Bitcoin wallet ↗</a>
-              <a class="secondary" data-crypto-tronlink hidden>Open TronLink ↗</a>
             </div>
-            <p class="crypto-note">On Binance or another exchange, choose Withdraw, scan the address or paste it, and match the network above.</p>
             <p class="crypto-copy-status" role="status" data-crypto-status></p>
+            <details class="crypto-exchange">
+              <summary>Paying from an exchange?</summary>
+              <p>In Withdraw, paste the address and select the network shown above.</p>
+            </details>
           </div>
           <div class="crypto-footer">
-            <small>Direct support for the pilot</small>
             <a href="mailto:@MAIL@?subject=Crypto%20backing%20with%20another%20coin&body=Coin%20and%20network%3A%20">Request another coin</a>
+            <a href="mailto:@MAIL@?subject=Emozu%20backer%20edition&body=Transaction%20hash%3A%20">Already sent? Request the backer edition</a>
           </div>
         </div>
         @CRYPTO_QRS@
@@ -191,7 +198,7 @@
         </form>
         <p class="fine-print" data-backing-note>Choose an amount you’re considering. You can decide whether to pay once the link arrives.</p>
       </div>
-      <p class="fine-print"><a href="@A@intro/">Book a call</a> or <a href="mailto:@MAIL@?subject=Emozu%20founding%20backer">send an email</a>.</p>
+      <p class="fine-print" id="larger-contribution"><strong>Backing above $5,000?</strong> <a href="@A@intro/">Book a call</a> or <a href="mailto:@MAIL@?subject=Emozu%20larger%20contribution">send an email</a>.</p>
     </article>
   </section>
 

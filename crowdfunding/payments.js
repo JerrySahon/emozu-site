@@ -17,13 +17,15 @@
   const trust = find("[data-crypto-trust]");
   const metamask = find("[data-crypto-metamask]");
   const bitcoin = find("[data-crypto-bitcoin]");
-  const tronlink = find("[data-crypto-tronlink]");
+  const mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const walletLinks = find("[data-mobile-wallets]");
   const usdtEthereum = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
   const usdtTron = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
   const networks = {
-    tron: { label: "Tron (TRC20)", coin: "USDT", asset: "c195_t" + usdtTron, explorer: "https://tronscan.org/#/address/" },
-    ethereum: { label: "Ethereum (ERC20)", coin: "USDT", asset: "c60_t" + usdtEthereum, explorer: "https://etherscan.io/address/" },
-    bitcoin: { label: "Bitcoin (BTC)", coin: "BTC", asset: "c0", explorer: "https://mempool.space/address/" },
+    tron: { label: "Tron (TRC20)", coin: "USDT", asset: "c195_t" + usdtTron },
+    ethereum: { label: "Ethereum (ERC20)", coin: "USDT", asset: "c60_t" + usdtEthereum },
+    bitcoin: { label: "Bitcoin (BTC)", coin: "BTC", asset: "c0" },
   };
   const templates = new Map([...panel.querySelectorAll("[data-crypto-qr]")]
     .map((template) => [template.dataset.cryptoQr, template]));
@@ -40,12 +42,14 @@
     const validAmount = amount.validity.valid && Number.isSafeInteger(cents);
     const bitcoinSelected = network === "bitcoin";
     const template = templates.get(network);
-    let message = "Minimum $10 · Network fees are extra";
+    let message = "Network fees are extra";
 
     retry.hidden = !bitcoinSelected || !["failed", "expired"].includes(priceState);
     amount.setAttribute("aria-invalid", String(!validAmount));
     if (!validAmount) {
-      message = "Enter at least $10, with up to two decimal places";
+      message = amount.validity.rangeOverflow
+        ? "For more than $5,000, use the contact link below"
+        : "Enter $10 or more, with up to two decimal places";
     } else if (bitcoinSelected) {
       message = {
         loading: "Getting the BTC price…",
@@ -74,7 +78,8 @@
     addressText.textContent = address;
     find("[data-crypto-total]").textContent = sendAmount + " " + details.coin;
     find("[data-crypto-network-label]").textContent = details.label + " only";
-    find("[data-crypto-explorer]").href = details.explorer + address;
+    walletLinks.hidden = !mobile;
+    if (!mobile) return;
 
     trust.href = "trust://send?" + new URLSearchParams({ asset: details.asset, address, amount: sendAmount });
 
@@ -90,11 +95,6 @@
       bitcoin.href = "bitcoin:" + address + "?" + new URLSearchParams({ amount: sendAmount, label: "Emozu" });
     }
 
-    tronlink.hidden = network !== "tron";
-    if (!tronlink.hidden) {
-      const action = { action: "open", protocol: "TronLink", version: "1.0" };
-      tronlink.href = "tronlinkoutside://pull.activity?param=" + encodeURIComponent(JSON.stringify(action));
-    }
   }
 
   async function refreshBtcPrice() {

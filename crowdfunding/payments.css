@@ -11,6 +11,21 @@
 }
 .backer-heading { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .intentions { align-items:start; }
+#back .backer-range {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  margin:9px 0 12px;
+  font-size:14px;
+}
+.backer-range strong { color:var(--green); font-variant-numeric:tabular-nums; }
+#larger-contribution { scroll-margin-top:25px; }
+#larger-contribution:target {
+  outline:2px solid #86a38c;
+  outline-offset:5px;
+  border-radius:4px;
+}
 .backer-raised {
   display:inline-flex;
   padding:4px 11px;
@@ -150,7 +165,7 @@
 .crypto .primary:hover { background:#e1f3dd; }
 .crypto a:not(.primary,.secondary) { color:#dbefdb; }
 .crypto :is(a,button,summary,input):focus-visible { outline:2px solid #f1c684; outline-offset:2px; }
-.crypto-note,.crypto-copy-status,.crypto-footer :is(a,small),.crypto-copy a { color:var(--checkout-soft); font-size:12px; }
+.crypto-note,.crypto-copy-status,.crypto-footer a,.crypto-exchange { color:var(--checkout-soft); font-size:12px; }
 .crypto-note[role="status"] { min-block-size:1.3em; }
 .crypto-recipient { display:grid; gap:9px; }
 .crypto-transfer {
@@ -163,12 +178,16 @@
   border-radius:12px;
   background:#16271e;
 }
+.crypto-scan { margin:0; }
+.crypto-scan figcaption { margin-top:4px; color:var(--checkout-soft); text-align:center; font-size:11px; }
 .crypto-qr { overflow:hidden; border-radius:6px; background:#fff; }
 .crypto-qr svg { display:block; width:100%; }
 .crypto-send { font-size:15px; overflow-wrap:anywhere; }
 .crypto-network { margin:2px 0; color:#badcc2; font-size:12px; font-weight:730; }
 .crypto-transfer code { display:block; color:var(--checkout-ink); overflow-wrap:anywhere; font-size:11px; user-select:all; }
-.crypto-footer { justify-content:space-between; padding-top:9px; border-top:1px solid #577563; }
+.crypto-exchange summary { cursor:pointer; }
+.crypto-exchange p { margin-top:4px; }
+.crypto-footer { justify-content:space-between; gap:5px 12px; padding-top:7px; border-top:1px solid #577563; }
 .crypto-copy-status:empty { display:none; }
 .crypto-retry { justify-self:start; }
 

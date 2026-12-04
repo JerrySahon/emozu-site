@@ -29,7 +29,7 @@
   --gesture:holo-roll;
   --effect:holo-spectrum;
   --light:conic-gradient(from 30deg at 45% 40%,#fff7,#94f9c7b0,#ffe68aba,#db9ef1ad,#a1d7ffb0,#fff7);
-  --duration:970ms;
+  --duration:660ms;
 }
 .crypto-cta[data-surface="coin"] {
   --gesture:coin-tip;
@@ -150,13 +150,13 @@
   100% { opacity:0; }
 }
 @keyframes holo-roll {
-  20% { transform:perspective(280px) rotateY(-16deg) rotateZ(-2deg) translateY(-5px); }
-  60% { transform:perspective(280px) rotateY(11deg) rotateX(-11deg) rotateZ(1deg); }
+  32% { transform:perspective(650px) rotateY(-2deg) translateY(-1px); }
+  68% { transform:perspective(650px) rotateY(1deg); }
 }
 @keyframes holo-spectrum {
-  0% { opacity:0; transform:rotate(-65deg) scale(2.8); }
-  24%,62% { opacity:.88; }
-  100% { opacity:0; transform:rotate(75deg) scale(3); }
+  0% { opacity:0; transform:translateX(-36%) rotate(-10deg) scale(1.85); }
+  42% { opacity:.60; }
+  100% { opacity:0; transform:translateX(40%) rotate(12deg) scale(1.85); }
 }
 @keyframes coin-tip {
   27% { transform:perspective(280px) rotateX(25deg) translateY(-4px); box-shadow:0 8px 0 var(--depth); }

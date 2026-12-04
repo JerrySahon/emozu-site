@@ -482,7 +482,7 @@ tpl_crowdfunding = (
     .replace('@DIGITAL_BACKING_WIDGETS@', back_us_button + ''.join(digital_widgets))
     .replace('@CRYPTO_QRS@', crypto_qrs)
     .replace('@BACK_US_DELIVERY@', (
-        ' You’ll get the study brief right away on Gumroad.' if back_us_url else ''
+        ' Gumroad backers get the study brief and a backer edition of Yury’s essay on autism and the future of AI.' if back_us_url else ''
     ))
     .replace('@GUMROAD_EMBED_SCRIPT@', (
         '<script src="https://gumroad.com/js/gumroad-embed.js" defer></script>' if digital_widgets else ''
