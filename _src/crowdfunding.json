@@ -2,8 +2,8 @@
   "checkout_url": null,
   "field_notes_url": null,
   "pilot_kit_url": null,
-  "raised_cents": null,
-  "reconciled_on": null,
+  "raised_cents": 1500,
+  "reconciled_on": "2026-12-04",
   "back_us_url": "https://yonder3402.gumroad.com/l/mintpc",
   "crypto_wallets": {
     "tron": "TW5kvoK2Lm1tR8K6XSUSe6MijQWcEBiad9",

@@ -436,11 +436,12 @@ else:
         raise ValueError('Expected an ISO reconciliation date')
     posted = raised
     status = (
-        'Gumroad sales after refunds, before fees · Updated '
+        'Updated '
         f'<time datetime="{stamp.isoformat()}">{stamp.strftime("%b")} {stamp.day}, {stamp.year}</time>'
     )
 
 percent = posted * 100 // goal_cents
+display_percent = f'{posted * 100 / goal_cents:.2f}'.rstrip('0').rstrip('.')
 milestones = ''.join(
     f'<li{" class=achieved" if percent >= mark else ""}>'
     f'<span>{mark}%</span><strong>{funding_amount(goal_cents * mark // 100)}</strong></li>'
@@ -449,7 +450,7 @@ milestones = ''.join(
 funding_progress = (
     '<div class="funding-status">'
     f'<p class="funding-total"><strong>{funding_amount(posted)}</strong> '
-    f'<span>of {goal_label} recorded</span><b>{percent}%</b></p>'
+    f'<span>raised of {goal_label}</span><b>{display_percent}%</b></p>'
     f'<progress aria-label="Confirmed contributions toward the crowdfunding goal" max="{goal_cents}" '
     f'value="{min(posted, goal_cents)}"></progress>'
     f'<ol class="funding-milestones" aria-label="Funding milestones">{milestones}</ol>'
