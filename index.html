@@ -35,7 +35,9 @@ setTimeout(function(){if(!window.__emozuReady)d.classList.remove('motion')},3500
 <script src="vendor/Flip.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="app.js" defer></script>
-<link rel="stylesheet" href="campaign-entry.css?v=a0384459">
+<link rel="stylesheet" href="campaign-entry.css?v=15de750a">
+<link rel="stylesheet" href="crowdfunding/notes-hero.css?v=b57e5f9e">
+<script src="crowdfunding/notes-demo.js?v=d6f46e31" defer></script>
 <script src="campaign.js?v=3599464e" defer></script>
 </head>
 <body>
@@ -73,18 +75,42 @@ setTimeout(function(){if(!window.__emozuReady)d.classList.remove('motion')},3500
       </div>
       <figure class="hero-founder">
         <span class="hero-founder-photo"><img src="assets/yury-founder.webp" width="640" height="640" alt="Yury S., founder of Emozu"></span>
-        <figcaption><blockquote>“I’m building Emozu for my autistic nephew.”</blockquote><span>Yury S., founder</span></figcaption>
+        <figcaption><blockquote>“I’m building Emozu for my nephew.”</blockquote><span>Yury S., founder</span></figcaption>
       </figure>
       <p class="home-vision-note">*One day, we hope kids can adapt their surroundings to their needs. <a href="room/">Try the imagined room</a> or <a href="vision/">watch the vision deck</a>.</p>
       <p class="tag">Home pilot · Wellness research · Band concept</p>
     </div>
-    <figure class="hero-fig">
-      <img src="assets/pilot-watch8-illustration.webp" alt="Illustration of a child drawing at home while wearing a graphite Galaxy Watch8" width="1122" height="1402" fetchpriority="high">
-      <figcaption class="hero-note">
-        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 28C18 28 9 20 7 6"/><path d="M2 12l5-7 6 6"/></svg>
-        <span class="hand">Galaxy Watch8 · AI-generated illustration</span>
-      </figcaption>
-    </figure>
+    <div class="hero-visuals">
+  <figure class="pilot-photo">
+    <img src="assets/pilot-watch8-illustration.webp" alt="Illustration of a child drawing at home while wearing a graphite Galaxy Watch8" width="1122" height="1402" fetchpriority="high">
+    <figcaption>Galaxy Watch8 · AI-generated illustration</figcaption>
+  </figure>
+  <figure class="hero-notes" data-notes-demo aria-label="Emozu Notes on iPhone">
+    <figcaption class="hero-notes-caption">
+      <strong>Emozu Notes</strong>
+      <span>Sample entries</span>
+    </figcaption>
+    <div class="hero-notes-tabs" role="tablist" aria-label="Screens from Emozu Notes">
+      <button type="button" id="notes-tab-log" role="tab" aria-controls="notes-log" aria-selected="true">Log</button>
+      <button type="button" id="notes-tab-context" role="tab" aria-controls="notes-context" aria-selected="false" tabindex="-1">Context</button>
+      <button type="button" id="notes-tab-timeline" role="tab" aria-controls="notes-timeline" aria-selected="false" tabindex="-1">History</button>
+    </div>
+    <div class="hero-phone">
+      <img class="hero-phone-photo" src="assets/notes-iphone-in-hand.webp" width="1122" height="1402" alt="An iPhone held in a parent’s hand" decoding="async">
+      <div class="hero-phone-display" data-lenis-prevent>
+        <div class="hero-notes-screen" id="notes-log" role="tabpanel" aria-labelledby="notes-tab-log" tabindex="0">
+          <img src="assets/notes-study-log.webp" alt="The app’s main screen with Getting tense, Meltdown and Calm buttons" width="780" height="1480">
+        </div>
+        <div class="hero-notes-screen" id="notes-context" role="tabpanel" aria-labelledby="notes-tab-context" tabindex="0" hidden>
+          <img src="assets/notes-study-context.webp" alt="Episode details with Covers ears marked as the first sign and Noise marked as what came before" width="780" height="1480">
+        </div>
+        <div class="hero-notes-screen" id="notes-timeline" role="tabpanel" aria-labelledby="notes-tab-timeline" tabindex="0" hidden>
+          <img src="assets/notes-study-timeline.webp" alt="Today’s log with a time-stamped episode, its context and a calm moment" width="780" height="476">
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>
   </div>
   <div class="wrap stats three">
     <div class="stat rv"><b>3 minutes</b><span>ahead in one model using wrist sensors. <a href="https://doi.org/10.1001/jamanetworkopen.2023.48898" target="_blank" rel="noopener">JAMA Network Open</a></span></div>

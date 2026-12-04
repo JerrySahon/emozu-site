@@ -77,20 +77,6 @@ h3 {
   gap:clamp(24px,5vw,82px);
   padding:clamp(34px,4.5vw,64px) 0 clamp(42px,6vw,84px);
 }
-.pilot-photo {
-  position:relative;
-  display:flex;
-  border-radius:var(--radius);
-  overflow:hidden;
-  background:#4d5151;
-  box-shadow:0 18px 64px #5a42231e;
-}
-.pilot-photo img {
-  aspect-ratio:1;
-  object-fit:cover;
-  object-position:50% 60%;
-  width:100%;
-}
 .campaign-hero h1 {
   max-width:15ch;
   font-size:clamp(39px,5vw,72px);
@@ -343,16 +329,6 @@ h3 {
     aspect-ratio:4/3;
   }
 }
-.pilot-photo figcaption {
-  position:absolute;
-  bottom:10px;
-  right:12px;
-  padding:5px 8px;
-  border-radius:6px;
-  background:#fff8edd9;
-  color:var(--muted);
-  font-size:12px;
-}
 .kicker {
   font-size:12px;
   font-weight:800;
@@ -573,12 +549,6 @@ h3 {
   }
   .campaign-hero {
     padding-top:36px;
-  }
-  .pilot-photo {
-    max-height:420px;
-  }
-  .pilot-photo img {
-    min-height:205px;
   }
   .intentions article {
     padding:22px;

@@ -11,3 +11,7 @@
 .home-campaign cite{font-size:12px;font-style:normal}
 .hero .stat a{color:inherit;text-underline-offset:2px}
 @media(max-width:650px){.home-campaign{margin-top:17px}}
+
+@media (min-width:900px) {
+  .hero-grid { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); }
+}

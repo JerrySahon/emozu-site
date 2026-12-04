@@ -323,11 +323,15 @@ ASSET_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:
          for n in ('style.css', 'op.css', 'campaign.css', 'campaign-entry.css', 'campaign.js',
                    'crowdfunding/payments.css', 'crowdfunding/crypto-cta.css',
                    'crowdfunding/crypto-motion.css', 'crowdfunding/payments.js',
-                   'crowdfunding/notes-demo.js')}
+                   'crowdfunding/notes-demo.js', 'crowdfunding/notes-hero.css')}
+
+
+hero_visuals = open(os.path.join(HERE, "hero-visuals.html"), encoding="utf8").read().strip()
 
 
 def render(lang, tpl=tpl, depth=0, page=''):
     idx = 0 if lang == 'en' else 1
+    tpl = tpl.replace('@HERO_VISUALS@', hero_visuals)
     s = re.sub(r'\{\{(.*?)\}\}', lambda m: m.group(1).split('|')[idx] if '|' in m.group(1) else m.group(1), tpl, flags=re.S)
     if lang == 'ru':
         # Russian typography for decimals inside study cards
