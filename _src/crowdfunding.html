@@ -42,35 +42,40 @@
         <figcaption><blockquote>“I’m building Emozu for my nephew.”</blockquote><span>Yury S., founder</span></figcaption>
       </figure>
     </div>
-    <div class="notes-stage" data-notes-demo>
-      <div class="notes-title"><strong>Emozu Notes</strong><span>Interactive demo</span></div>
-      <div class="notes-tabs" role="tablist" aria-label="How families log moments">
-        <button type="button" id="notes-tab-log" role="tab" aria-controls="notes-log" aria-selected="true">Log</button>
-        <button type="button" id="notes-tab-context" role="tab" aria-controls="notes-context" aria-selected="false" tabindex="-1">Add context</button>
-        <button type="button" id="notes-tab-timeline" role="tab" aria-controls="notes-timeline" aria-selected="false" tabindex="-1">Timeline</button>
-      </div>
-      <div class="notes-screen" id="notes-log" role="tabpanel" aria-labelledby="notes-tab-log">
-        <p class="notes-question">How’s it going right now?</p>
-        <button class="notes-state" type="button" data-note="Getting tense" data-tone="amber"><span></span><span><strong>Getting tense</strong><small>Early signs of overload</small></span></button>
-        <button class="notes-state" type="button" data-note="Meltdown" data-tone="coral"><span></span><span><strong>Meltdown</strong><small>Log an episode</small></span></button>
-        <button class="notes-state" type="button" data-note="Calm" data-tone="sage"><span></span><span><strong>Calm</strong><small>Log an ordinary moment</small></span></button>
-      </div>
-      <div class="notes-screen" id="notes-context" role="tabpanel" aria-labelledby="notes-tab-context" hidden>
-        <p class="notes-question">What’s around?</p>
-        <p class="notes-subtitle"><span data-demo-label>Getting tense</span> · Today, 4:12 pm</p>
-        <div class="notes-chips" role="group" aria-label="Example context">
-          <button type="button" aria-pressed="true">Noise</button><button type="button" aria-pressed="false">Activity change</button><button type="button" aria-pressed="false">Meal</button><button type="button" aria-pressed="false">Band taken off</button>
+    <section class="notes-stage" data-notes-demo aria-labelledby="notes-tour-title">
+      <header class="notes-title">
+        <h2 id="notes-tour-title">Emozu Notes</h2>
+        <span>Sample entries</span>
+      </header>
+      <div class="notes-tour">
+        <div class="notes-tabs" role="tablist" aria-label="Screens from Emozu Notes">
+          <button type="button" id="notes-tab-log" role="tab" aria-controls="notes-log" aria-selected="true">
+            <img src="@A@assets/notes-study-log.webp" width="780" height="1480" alt="">
+            Log a moment
+          </button>
+          <button type="button" id="notes-tab-context" role="tab" aria-controls="notes-context" aria-selected="false" tabindex="-1">
+            <img src="@A@assets/notes-study-context.webp" width="780" height="1480" alt="">
+            Add context
+          </button>
+          <button type="button" id="notes-tab-timeline" role="tab" aria-controls="notes-timeline" aria-selected="false" tabindex="-1">
+            <img src="@A@assets/notes-study-timeline.webp" width="780" height="476" alt="">
+            See the log
+          </button>
         </div>
-        <button class="primary notes-preview" type="button" data-demo-preview>Preview in timeline</button>
+        <figure class="notes-screen" id="notes-log" role="tabpanel" aria-labelledby="notes-tab-log" tabindex="0">
+          <img src="@A@assets/notes-study-log.webp" alt="The app’s main screen with Getting tense, Meltdown and Calm buttons" width="780" height="1480" fetchpriority="high">
+          <figcaption>Mark early signs, a meltdown or a calm moment</figcaption>
+        </figure>
+        <figure class="notes-screen" id="notes-context" role="tabpanel" aria-labelledby="notes-tab-context" tabindex="0" hidden>
+          <img src="@A@assets/notes-study-context.webp" alt="Episode details with Covers ears selected under What you noticed first and Noise selected under What came before" width="780" height="1480">
+          <figcaption>Add what you noticed, what came before and what helped</figcaption>
+        </figure>
+        <figure class="notes-screen" id="notes-timeline" role="tabpanel" aria-labelledby="notes-tab-timeline" tabindex="0" hidden>
+          <img src="@A@assets/notes-study-timeline.webp" alt="Today’s log with a time-stamped episode, its context and a calm moment" width="780" height="476">
+          <figcaption>See time-stamped entries we’ll compare with watch signals</figcaption>
+        </figure>
       </div>
-      <div class="notes-screen" id="notes-timeline" role="tabpanel" aria-labelledby="notes-tab-timeline" hidden>
-        <p class="notes-question">Today</p>
-        <div class="notes-entry"><time>4:12 pm</time><strong data-demo-result>Getting tense</strong><small data-demo-context>Noise</small></div>
-        <div class="notes-entry"><time>3:54 pm</time><strong>Calm</strong><small>Home</small></div>
-        <button class="secondary notes-preview" type="button" data-demo-edit>Edit demo entry</button>
-      </div>
-      <p class="notes-foot">Sample entries · Nothing is submitted</p>
-    </div>
+    </section>
   </section>
 
   <section class="funding-goal" id="funding" aria-labelledby="funding-title">
@@ -93,11 +98,10 @@
     </div>
     <figure class="parent-log">
       <div class="phone-studio">
-        <div class="phone-body">
-          <img src="@A@assets/pilot-parent-log.webp" alt="Emozu Notes on an iPhone mockup, showing choices for early signs, a meltdown or a calm period" width="390" height="625" loading="lazy">
-        </div>
+        <img class="phone-studio-photo" src="@A@assets/notes-iphone-studio.webp" width="1122" height="1402" alt="" loading="lazy">
+        <img class="phone-studio-screen" src="@A@assets/notes-study-log.webp" alt="Emozu Notes parent log on an iPhone mockup" width="780" height="1480" loading="lazy">
       </div>
-      <figcaption>Emozu Notes · Parent log demo</figcaption>
+      <figcaption>Emozu Notes on iPhone · Product mockup</figcaption>
     </figure>
   </section>
 
