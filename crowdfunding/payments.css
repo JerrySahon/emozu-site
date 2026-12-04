@@ -1,187 +1,326 @@
-.card-methods {
-  margin:10px 0 0;
-  color:var(--muted);
-  line-height:1.65;
+.campaign {
+  background:
+    radial-gradient(ellipse at 68% 8%,#fffaf17a,transparent 47rem),
+    radial-gradient(#5d4d2e13 .55px,transparent .65px) 0 0 / 5px 5px,
+    var(--paper);
 }
-.card-brands {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-bottom:6px;
+.funding-goal {
+  scroll-margin-top:20px;
+  background:radial-gradient(ellipse at 10% 0,#fbfdf1bb,transparent 75%),linear-gradient(145deg,#e7eee1,#dce8d9);
+  box-shadow:inset 0 1px 0 #fff9,0 12px 38px #3b5b3f0e;
 }
+.backer-heading { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.intentions { align-items:start; }
+.backer-raised {
+  display:inline-flex;
+  padding:4px 11px;
+  border-radius:99px;
+  background:#e4eee0;
+  color:#2a5339;
+  font-size:12px;
+  font-weight:750;
+  white-space:nowrap;
+  text-decoration:none;
+}
+#back { background:linear-gradient(147deg,#fffcf3,#f1f0e4); }
+#back .funding-widgets {
+  gap:8px;
+  padding:13px;
+  border:1px solid #dcded0;
+  border-radius:15px;
+  background:#fffaf2;
+}
+#back .funding-widgets .primary { justify-self:start; }
+.card-methods { color:var(--muted); line-height:1.6; }
+.card-brands { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:5px; }
 .card-brands strong {
   display:inline-flex;
-  gap:6px;
   align-items:center;
+  gap:6px;
   padding:2px 8px;
   border:1px solid #ddd8cc;
   border-radius:5px;
-  background:#fff;
+  background:#fdfbf6;
   color:#26303b;
 }
-.card-brands .card-visa {
-  color:#16317e;
-  font-style:italic;
-  text-transform:uppercase;
-}
+.card-brands .card-visa { color:#16317e; font-style:italic; text-transform:uppercase; }
 .card-mastercard::before {
-  content:"";
   width:16px;
   height:10px;
-  background:radial-gradient(circle at 5px 50%,#d61e2c 5px,transparent 5.25px),
-             radial-gradient(circle at 11px 50%,#ed901a 5px,transparent 5.25px);
+  background:radial-gradient(circle at 5px 50%,#d61e2c 5px,transparent 5.25px),radial-gradient(circle at 11px 50%,#ed901a 5px,transparent 5.25px);
+  content:"";
 }
-.crypto[hidden], .crypto [hidden] {
-  display:none;
-}
+.crypto[hidden],.crypto [hidden],.notes-stage [hidden] { display:none; }
 .crypto {
-  margin:18px 0 14px;
-  border:1px solid #aab9a7;
-  border-radius:15px;
-  background:#f2f5ec;
+  --checkout-ink:#f3f8ed;
+  --checkout-soft:#c8d9cc;
+  --checkout-edge:#587363;
+  margin:16px 0;
+  border:1px solid #314c3e;
+  border-radius:17px;
+  background:radial-gradient(ellipse at top left,#345344,transparent 70%),#202f27;
+  color:var(--checkout-ink);
+  box-shadow:0 10px 24px #16352524;
 }
-.crypto summary {
+.crypto[open] > .crypto-cta { border-bottom-right-radius:5px; border-bottom-left-radius:5px; }
+.crypto-body { display:grid; gap:11px; padding:18px 13px 13px; }
+.crypto-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(86px,28%); gap:8px; align-items:end; }
+.crypto-fields :is(label,.crypto-field) { display:grid; gap:5px; min-width:0; font-size:12px; font-weight:720; }
+.crypto-picker { position:relative; min-width:0; }
+.crypto-picker summary,.crypto-amount {
   display:flex;
   align-items:center;
+  gap:6px;
+  min-height:47px;
+  padding:7px 9px;
+  border:1px solid var(--checkout-edge);
+  border-radius:9px;
+  background:#15251d;
+  color:var(--checkout-ink);
+  font-size:14px;
+  line-height:1.2;
+}
+.crypto-picker summary { justify-content:space-between; cursor:pointer; list-style:none; }
+.crypto-picker summary::-webkit-details-marker { display:none; }
+.crypto-picker summary:hover,.crypto-picker[open] summary { border-color:#adc3af; }
+.crypto-options {
+  position:absolute;
+  z-index:4;
+  top:calc(100% + 5px);
+  inset-inline-start:0;
+  width:max(100%,210px);
+  padding:5px;
+  border:1px solid #728f7b;
+  border-radius:12px;
+  background:#23392c;
+  box-shadow:0 15px 22px #10281b66;
+}
+.crypto-options button {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
   gap:8px;
-  padding:12px 13px;
-  min-height:48px;
+  width:100%;
+  min-height:45px;
+  padding:5px 7px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--checkout-ink);
+  font:inherit;
+  text-align:start;
   cursor:pointer;
-  color:var(--green);
-  font-size:15px;
-  font-weight:750;
-  list-style:none;
 }
-.crypto summary::-webkit-details-marker {
-  display:none;
-}
-.crypto summary:hover {
-  background:#e5eddf;
-  border-radius:inherit;
-}
-.crypto summary small {
-  margin-left:auto;
-  white-space:nowrap;
-  font-size:12px;
-  font-weight:650;
-}
-.crypto summary::after {
-  content:"";
-  width:7px;
-  height:7px;
-  margin:0 3px 4px 2px;
-  border:solid currentColor;
-  border-width:0 2px 2px 0;
-  transform:rotate(45deg);
-}
-.crypto[open] summary::after {
-  margin-bottom:-4px;
-  transform:rotate(225deg);
-}
-.crypto-body {
-  display:grid;
-  gap:10px;
-  padding:0 13px 13px;
-}
-.crypto-fields {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(76px,28%);
-  gap:8px;
-}
-.crypto-fields label {
-  display:grid;
-  gap:4px;
-  color:var(--ink);
-  font-size:12px;
-  font-weight:750;
-}
-.crypto-fields :is(input, select) {
+.crypto-options button:hover,.crypto-options button[aria-pressed="true"] { background:#3b5846; }
+.crypto-options strong,.crypto-options small { display:block; }
+.crypto-options small,.chain-code { color:var(--checkout-soft); font-size:11px; }
+.coin-mark { display:grid; width:28px; height:28px; place-items:center; border-radius:50%; font-size:17px; }
+.coin-tether { background:#3b8464; }
+.coin-bitcoin { background:#d89d55; color:#301d0a; }
+.crypto-amount { color:var(--checkout-soft); }
+.crypto-amount input {
   width:100%;
   min-width:0;
-  min-height:44px;
-  padding:5px 8px;
-  border:1px solid #aab9a7;
-  border-radius:8px;
-  background:#fff;
-  color:var(--ink);
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--checkout-ink);
   font:inherit;
   font-size:16px;
-  font-weight:550;
+  outline-offset:0;
 }
-.crypto-fields select:focus-visible {
-  outline:3px solid #b06637;
-  outline-offset:2px;
-}
-.crypto-fields [aria-invalid="true"] {
-  border-color:#ad5040;
-}
-.crypto-note,.crypto-copy-status {
-  color:var(--muted);
+.crypto-amount:has([aria-invalid="true"]) { border-color:#ffb18a; }
+.crypto-presets,.crypto-copy,.crypto-wallets,.crypto-footer { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.crypto-presets button,.crypto :is(.primary,.secondary) {
+  flex-shrink:0;
+  min-height:38px;
+  padding:6px 10px;
+  border:1px solid #698371;
+  border-radius:8px;
+  background:#2f4638;
+  color:var(--checkout-ink);
+  font:inherit;
   font-size:12px;
+  font-weight:710;
+  cursor:pointer;
 }
-.crypto-recipient {
-  display:grid;
-  gap:10px;
-}
+.crypto :is(.primary,.secondary) { min-height:44px; }
+.crypto :is(.primary,.secondary):hover,.crypto-presets button:hover { background:#4a6755; }
+.crypto-presets button[aria-pressed="true"],.crypto .primary { background:#c9e5cb; color:#203d2a; }
+.crypto .primary:hover { background:#e1f3dd; }
+.crypto a:not(.primary,.secondary) { color:#dbefdb; }
+.crypto :is(a,button,summary,input):focus-visible { outline:2px solid #f1c684; outline-offset:2px; }
+.crypto-note,.crypto-copy-status,.crypto-footer :is(a,small),.crypto-copy a { color:var(--checkout-soft); font-size:12px; }
+.crypto-note[role="status"] { min-block-size:1.3em; }
+.crypto-recipient { display:grid; gap:9px; }
 .crypto-transfer {
   display:grid;
+  grid-template-columns:minmax(65px,96px) minmax(0,1fr);
   align-items:center;
-  grid-template-columns:minmax(68px,100px) minmax(0,1fr);
-  gap:12px;
-  min-width:0;
-  padding:9px;
-  border:1px solid #d4dfd0;
+  gap:10px;
+  padding:8px;
+  border:1px solid #577563;
   border-radius:12px;
-  background:#fff;
+  background:#16271e;
 }
-.crypto-qr svg {
-  display:block;
-  width:100%;
+.crypto-qr { overflow:hidden; border-radius:6px; background:#fff; }
+.crypto-qr svg { display:block; width:100%; }
+.crypto-send { font-size:15px; overflow-wrap:anywhere; }
+.crypto-network { margin:2px 0; color:#badcc2; font-size:12px; font-weight:730; }
+.crypto-transfer code { display:block; color:var(--checkout-ink); overflow-wrap:anywhere; font-size:11px; user-select:all; }
+.crypto-footer { justify-content:space-between; padding-top:9px; border-top:1px solid #577563; }
+.crypto-copy-status:empty { display:none; }
+.crypto-retry { justify-self:start; }
+
+.notes-stage {
+  min-width:0;
+  padding:clamp(15px,3vw,28px);
+  border:1px solid #d4ddce;
+  border-radius:25px;
+  background:radial-gradient(ellipse at top left,#fff9eb,#e6ede2);
+  box-shadow:0 12px 35px #334a3820,inset 0 1px 1px #fffc;
 }
-.crypto-send {
-  font-size:16px;
-  overflow-wrap:anywhere;
+.notes-title { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; }
+.notes-title strong { font-size:clamp(23px,3.4vw,35px); letter-spacing:-.05em; }
+.notes-title span,.notes-subtitle,.notes-foot { color:var(--muted); font-size:13px; }
+.notes-tabs {
+  display:grid;
+  grid-template-columns:1fr 1.4fr 1fr;
+  gap:4px;
+  margin-block:12px;
+  padding:4px;
+  border:1px solid #d9e1d2;
+  border-radius:11px;
+  background:#e0e7db;
 }
-.crypto-network {
-  margin:2px 0;
-  color:var(--green);
-  font-size:13px;
-  font-weight:750;
-}
-.crypto-transfer code {
-  display:block;
+.notes-tabs button,.notes-state,.notes-chips button {
+  background:transparent;
   color:var(--ink);
-  overflow-wrap:anywhere;
-  font-size:12px;
-  user-select:all;
+  border:1px solid transparent;
+  font:inherit;
+  font-weight:720;
+  cursor:pointer;
 }
-.crypto-copy,.crypto-wallets,.crypto-footer {
+.notes-tabs button { min-height:42px; padding:3px; border-radius:8px; font-size:13px; }
+.notes-tabs button[aria-selected="true"] { background:#fffdf4; box-shadow:0 2px 8px #455e4320; }
+.notes-screen {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  gap:9px;
+  min-height:245px;
+  padding:12px;
+  border:1px solid #d9dfd2;
+  border-radius:16px;
+  background:#fbfaf1;
+}
+.notes-question { font-size:18px; font-weight:790; letter-spacing:-.035em; }
+.notes-state {
+  --tone:#966923;
+  --entry:#faefd9;
   display:flex;
-  flex-wrap:wrap;
-  gap:6px;
   align-items:center;
+  gap:9px;
+  min-height:54px;
+  padding:6px 10px;
+  border-color:color-mix(in srgb,var(--tone) 42%,var(--entry));
+  border-radius:10px;
+  background:var(--entry);
+  color:#292b24;
+  text-align:start;
 }
-.crypto :is(.primary,.secondary) {
-  padding:8px 11px;
-  font-size:13px;
-}
-.crypto-copy a,.crypto-footer a,.crypto-footer small {
+.notes-state:hover { border-color:var(--tone); }
+.notes-state[data-tone="coral"] { --tone:#ae583f; --entry:#f7e7dd; }
+.notes-state[data-tone="sage"] { --tone:#4a7858; --entry:#e5eedf; }
+.notes-state > span:first-child { flex:0 0 9px; height:9px; border-radius:50%; background:var(--tone); }
+.notes-state :is(strong,small) { display:block; }
+.notes-state small { color:#565a4d; font-size:12px; font-weight:500; }
+.notes-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.notes-chips button {
+  min-height:40px;
+  padding:4px 9px;
+  border-color:#bbcbbb;
+  border-radius:8px;
   font-size:12px;
 }
-.crypto-footer {
-  justify-content:space-between;
-  color:var(--muted);
-  padding-top:8px;
-  border-top:1px solid #d4dfd0;
+.notes-chips button[aria-pressed="true"] { background:#e1eddf; border-color:#62886a; }
+.notes-preview { justify-self:start; }
+.notes-entry {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:baseline;
+  gap:0 10px;
+  padding:7px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
 }
-.crypto-copy-status:empty {
-  display:none;
+.notes-entry :is(time,small) { color:var(--muted); font-size:12px; }
+.notes-entry small { grid-column:2; }
+.notes-foot { margin-top:9px; }
+.phone-studio {
+  display:grid;
+  place-items:center;
+  min-height:415px;
+  overflow:hidden;
+  padding:26px;
+  border:1px solid #d9e2d3;
+  border-radius:25px;
+  background:radial-gradient(ellipse at 25% 13%,#fff9e8,transparent 35%),linear-gradient(142deg,#f2f0e3,#b9d0bf);
 }
-.crypto-retry {
-  justify-self:start;
+.phone-body {
+  position:relative;
+  width:min(85%,212px);
+  padding:18px 9px 9px;
+  border:1px solid #82998c;
+  border-radius:29px;
+  background:linear-gradient(122deg,#252b28,#b8c6be 21%,#38453f 38%,#0c1711 75%,#768b7c);
+  transform:perspective(900px) rotateY(-15deg) rotateX(7deg) rotateZ(8deg);
+  box-shadow:4px 4px 0 #657b6f,8px 9px 0 #43584c,20px 21px 28px #1d392658,42px 26px 43px #23433139,inset 0 2px 2px #f9fef9ab;
 }
-@media(max-width:360px) {
-  .crypto-fields {
-    grid-template-columns:minmax(0,1fr);
-  }
+.phone-body::after {
+  position:absolute;
+  top:65px;
+  inset-inline-end:-4px;
+  width:3px;
+  height:29px;
+  border-radius:1px;
+  background:linear-gradient(#a9b9ae,#7c9385);
+  content:"";
+}
+.phone-body::before {
+  position:absolute;
+  top:6px;
+  inset-inline:36%;
+  height:7px;
+  border-radius:9px;
+  background:radial-gradient(circle at 75% 50%,#354d4f 0 1px,transparent 1.5px),#101c16;
+  box-shadow:inset 0 1px 1px #0007;
+  content:"";
+}
+.parent-log .phone-body img { display:block; width:100%; border:1px solid #242c26; border-radius:22px; box-shadow:none; }
+.device-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.device-gallery :is(.device-hero,.device-lab) img {
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  background:#e6e6d7;
+  box-shadow:0 12px 30px #514d4120;
+}
+.faq details {
+  margin-top:8px;
+  padding:12px 15px;
+  border:1px solid #d6d9cb;
+  border-radius:12px;
+  background:#faf8ef;
+}
+.faq details summary { cursor:pointer; }
+@media(max-width:730px) {
+  .device-gallery { grid-template-columns:minmax(0,1fr); }
+  .phone-studio { min-height:370px; }
+}
+@media(max-width:370px) {
+  .crypto-fields { grid-template-columns:minmax(0,1fr); }
+  .notes-screen { padding:9px; }
+  .crypto-cta { gap:6px; padding-inline:9px; }
+  .crypto-cta-icon { width:22px; height:22px; }
 }

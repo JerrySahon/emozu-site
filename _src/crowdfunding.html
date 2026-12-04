@@ -13,9 +13,11 @@
 <meta property="og:image" content="@SITE@/assets/og.jpg">
 <link rel="icon" href="@A@favicon.ico">
 <link rel="stylesheet" href="@A@campaign.css">
+<link rel="stylesheet" href="@A@crowdfunding/crypto-cta.css">
 <link rel="stylesheet" href="@A@crowdfunding/payments.css">
 <script src="@A@campaign.js" defer></script>
 <script src="@A@crowdfunding/payments.js" defer></script>
+<script src="@A@crowdfunding/notes-demo.js" defer></script>
 @GUMROAD_EMBED_SCRIPT@
 </head>
 <body class="campaign">
@@ -26,7 +28,7 @@
     <div>
       <p class="kicker">Back Us</p>
       <h1>@PILOT_HEADLINE@</h1>
-      <p class="lead">We’ll test with six families whether a watch can spot early signs of a meltdown at home, giving parents more time to respond and kids more time to use what helps them feel calmer.</p>
+      <p class="lead">We’re building <strong>Emozu Notes</strong>, a web app for families to log early signs of overload. In a two-week study with six families, we’ll compare those notes with signals from an off-the-shelf watch to see if families could get more time to respond.</p>
       <dl class="pilot-stats" aria-label="Pilot targets">
         <div><dt>Protocol</dt><dd>1</dd></div>
         <div><dt>Families</dt><dd>@PILOT_FAMILIES@</dd></div>
@@ -36,13 +38,41 @@
       <div class="actions"><a class="primary" href="#back">Back the pilot</a><a class="secondary" href="#waitlist">Join the family waitlist</a></div>
       <figure class="founder-note">
         <span class="founder-photo"><img src="@A@assets/yury-founder.webp" width="640" height="640" alt="Yury S., founder of Emozu"></span>
-        <figcaption><blockquote>“I’m building Emozu for my autistic nephew.”</blockquote><span>Yury S., founder</span></figcaption>
+        <figcaption><blockquote>“I’m building Emozu for my nephew.”</blockquote><span>Yury S., founder</span></figcaption>
       </figure>
     </div>
-    <figure class="pilot-photo"><img src="@A@assets/pilot-watch8-illustration.webp" alt="Illustration of a child drawing at home while wearing a graphite Galaxy Watch8" width="1122" height="1402" fetchpriority="high"><figcaption>Galaxy Watch8 · AI-generated illustration</figcaption></figure>
+    <div class="notes-stage" data-notes-demo>
+      <div class="notes-title"><strong>Emozu Notes</strong><span>Interactive demo</span></div>
+      <div class="notes-tabs" role="tablist" aria-label="How families log moments">
+        <button type="button" id="notes-tab-log" role="tab" aria-controls="notes-log" aria-selected="true">Log</button>
+        <button type="button" id="notes-tab-context" role="tab" aria-controls="notes-context" aria-selected="false" tabindex="-1">Add context</button>
+        <button type="button" id="notes-tab-timeline" role="tab" aria-controls="notes-timeline" aria-selected="false" tabindex="-1">Timeline</button>
+      </div>
+      <div class="notes-screen" id="notes-log" role="tabpanel" aria-labelledby="notes-tab-log">
+        <p class="notes-question">How’s it going right now?</p>
+        <button class="notes-state" type="button" data-note="Getting tense" data-tone="amber"><span></span><span><strong>Getting tense</strong><small>Early signs of overload</small></span></button>
+        <button class="notes-state" type="button" data-note="Meltdown" data-tone="coral"><span></span><span><strong>Meltdown</strong><small>Log an episode</small></span></button>
+        <button class="notes-state" type="button" data-note="Calm" data-tone="sage"><span></span><span><strong>Calm</strong><small>Log an ordinary moment</small></span></button>
+      </div>
+      <div class="notes-screen" id="notes-context" role="tabpanel" aria-labelledby="notes-tab-context" hidden>
+        <p class="notes-question">What’s around?</p>
+        <p class="notes-subtitle"><span data-demo-label>Getting tense</span> · Today, 4:12 pm</p>
+        <div class="notes-chips" role="group" aria-label="Example context">
+          <button type="button" aria-pressed="true">Noise</button><button type="button" aria-pressed="false">Activity change</button><button type="button" aria-pressed="false">Meal</button><button type="button" aria-pressed="false">Band taken off</button>
+        </div>
+        <button class="primary notes-preview" type="button" data-demo-preview>Preview in timeline</button>
+      </div>
+      <div class="notes-screen" id="notes-timeline" role="tabpanel" aria-labelledby="notes-tab-timeline" hidden>
+        <p class="notes-question">Today</p>
+        <div class="notes-entry"><time>4:12 pm</time><strong data-demo-result>Getting tense</strong><small data-demo-context>Noise</small></div>
+        <div class="notes-entry"><time>3:54 pm</time><strong>Calm</strong><small>Home</small></div>
+        <button class="secondary notes-preview" type="button" data-demo-edit>Edit demo entry</button>
+      </div>
+      <p class="notes-foot">Sample entries · Nothing is submitted</p>
+    </div>
   </section>
 
-  <section class="funding-goal" aria-labelledby="funding-title">
+  <section class="funding-goal" id="funding" aria-labelledby="funding-title">
     <div class="funding-header">
       <div><h2 id="funding-title">Crowdfunding Goal</h2><p>Help six families run the first Emozu home study.</p></div>
       <a class="primary" href="#back">Back Us</a>
@@ -61,17 +91,21 @@
       </ol>
     </div>
     <figure class="parent-log">
-      <img src="@A@assets/pilot-parent-log.webp" alt="English Emozu Notes demo, showing buttons to log early signs, a meltdown or a calm period, along with context and when the band comes off" width="390" height="625" loading="lazy">
-      <figcaption>Emozu Notes · English demo</figcaption>
+      <div class="phone-studio">
+        <div class="phone-body">
+          <img src="@A@assets/pilot-parent-log.webp" alt="Emozu Notes on an iPhone mockup, showing choices for early signs, a meltdown or a calm period" width="390" height="625" loading="lazy">
+        </div>
+      </div>
+      <figcaption>Emozu Notes · Parent log demo</figcaption>
     </figure>
   </section>
 
-  <section class="campaign-section device-concept" aria-labelledby="pilot-device">
+  <section class="campaign-section device-concept" id="band-concept" aria-labelledby="pilot-device">
     <h2 id="pilot-device">Emozu Band Concept</h2>
     <p>The study starts with Galaxy Watch8. What families tell us about wearing it will guide the fit and comfort of our own band.</p>
     <div class="device-gallery">
-      <figure><img src="@A@assets/campaign-ladybug-rounded.webp" alt="Close-up of Emozu’s smooth red ladybug with raised round black spots on a blue woven strap" width="1448" height="1086" loading="lazy"><figcaption>Ladybug band · Close-up render</figcaption></figure>
-      <figure><img src="@A@assets/pilot-band-v5.webp" alt="Exploded render of the Emozu band with the battery, circuit board, sensor housing and strap" width="1440" height="1800" loading="lazy"><figcaption>Band concept · Exploded render</figcaption></figure>
+      <figure class="device-hero"><img src="@A@assets/band-hero-linen.webp" alt="Emozu Band with an olive turtle top and blue strap on linen in soft window light" width="1400" height="781" loading="lazy"><figcaption>Emozu Band concept · Turtle top</figcaption></figure>
+      <figure class="device-lab"><img src="@A@assets/band-exploded-lab.webp" alt="Exploded Emozu Band concept in a warm electronics workshop, with the red ladybug top, battery, circuit board, housing and blue strap arranged diagonally" width="1600" height="901" loading="lazy"><figcaption>Inside the Emozu Band · Workshop concept render</figcaption></figure>
     </div>
   </section>
 
@@ -89,26 +123,42 @@
       <p class="fine-print">An email is enough. <a href="@A@privacy/">Privacy</a></p>
     </article>
     <article id="back">
-      <h2>Back Us from $10</h2>
+      <div class="backer-heading">
+        <h2>Back Us from $10</h2>
+        <a class="backer-raised" href="#funding">@FUNDING_RAISED@ raised</a>
+      </div>
       <p>Your contribution helps fund the six-family study.@BACK_US_DELIVERY@ We’ll share a plain-English summary of what we learn after the study.</p>
       <div class="funding-widgets">@DIGITAL_BACKING_WIDGETS@</div>
       <details class="crypto" data-crypto hidden>
-        <summary><span>Or back us with crypto</span><small>From $10</small></summary>
+        <summary class="crypto-cta" data-surface="jade">
+          <span class="crypto-cta-icon" aria-hidden="true">✦</span>
+          <span>Back with crypto</span><small>From $10</small>
+          <span class="crypto-chevron" aria-hidden="true"></span>
+        </summary>
         <div class="crypto-body">
           <div class="crypto-fields">
-            <label>Coin and network
-              <select data-crypto-network>
-                <option value="" selected disabled>Choose a coin</option>
-                <optgroup label="USDT · Tether">
-                  <option value="tron">USDT · Tron (TRC20)</option>
-                  <option value="ethereum">USDT · Ethereum (ERC20)</option>
-                </optgroup>
-                <option value="bitcoin">BTC · Bitcoin</option>
-              </select>
-            </label>
+            <div class="crypto-field">
+              <span id="crypto-coin-label">Coin and network</span>
+              <details class="crypto-picker" data-crypto-picker>
+                <summary aria-labelledby="crypto-coin-label crypto-coin-choice">
+                  <span id="crypto-coin-choice">Choose a coin</span>
+                  <span class="crypto-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="crypto-options" role="group" aria-labelledby="crypto-coin-label">
+                  <button type="button" data-crypto-choice="tron" aria-pressed="false"><span class="coin-mark coin-tether" aria-hidden="true">₮</span><span><strong>USDT</strong><small>Tron</small></span><span class="chain-code">TRC20</span></button>
+                  <button type="button" data-crypto-choice="ethereum" aria-pressed="false"><span class="coin-mark coin-tether" aria-hidden="true">₮</span><span><strong>USDT</strong><small>Ethereum</small></span><span class="chain-code">ERC20</span></button>
+                  <button type="button" data-crypto-choice="bitcoin" aria-pressed="false"><span class="coin-mark coin-bitcoin" aria-hidden="true">₿</span><span><strong>BTC</strong><small>Bitcoin</small></span><span class="chain-code">BTC</span></button>
+                </div>
+              </details>
+            </div>
             <label>USD amount
-              <input data-crypto-usd type="number" inputmode="decimal" min="10" step=".01" value="10" required aria-describedby="crypto-price-note">
+              <span class="crypto-amount"><span aria-hidden="true">$</span><input data-crypto-usd type="number" inputmode="decimal" min="10" step=".01" value="10" required aria-describedby="crypto-price-note"></span>
             </label>
+          </div>
+          <div class="crypto-presets" role="group" aria-label="Suggested USD amounts">
+            <button type="button" data-crypto-preset="10" aria-pressed="true">$10</button>
+            <button type="button" data-crypto-preset="25" aria-pressed="false">$25</button>
+            <button type="button" data-crypto-preset="50" aria-pressed="false">$50</button>
           </div>
           <p class="crypto-note" id="crypto-price-note" role="status">Minimum $10 · Network fees are extra</p>
           <button class="secondary crypto-retry" type="button" data-crypto-retry hidden>Refresh BTC price</button>
@@ -124,7 +174,7 @@
             <div class="crypto-copy">
               <button class="secondary" type="button" data-crypto-copy="address">Copy address</button>
               <button class="secondary" type="button" data-crypto-copy="amount">Copy amount</button>
-              <a data-crypto-explorer target="_blank" rel="noreferrer">View address ↗</a>
+              <a data-crypto-explorer target="_blank" rel="noreferrer">View on chain ↗</a>
             </div>
             <div class="crypto-wallets" aria-label="Open wallet app">
               <a class="primary" data-crypto-trust>Trust Wallet ↗</a>
@@ -180,8 +230,8 @@
 
   <section class="campaign-section faq" aria-labelledby="questions">
     <h2 id="questions">A few practical questions</h2>
-    <details><summary>What will backing help pay for?</summary><p>You’ll help fund the home study, from outfitting families to checking the recordings and improving how the band fits.</p></details>
-    <details><summary>What happens if the campaign raises less than @PILOT_GOAL@?</summary><p>We’ll prioritise sensor access and a smaller feasibility run, then decide whether the data justifies another round.</p></details>
+    <details><summary>What will backing help pay for?</summary><p>Watches for six families, compensation for their time, Emozu Notes and the paperwork and coordination that make a home study possible. We’ll pay specialists to clean and align the recordings, look for patterns, and repeat measurements if needed. If the watches are hard to wear, we’ll prototype alternatives. We’ll document how the study was run so the findings can inform a future clinical paper.</p></details>
+    <details><summary>What if we raise more than @PILOT_GOAL@?</summary><p>Extra funding would help us prepare a 100-child study with clinicians and clinics, with the aim of publishing a clinical paper. We’d also work toward a software beta for compatible watches and prototypes shaped by what children actually wear. If the study shows that alerts are useful, we’d open preorders to families on the waitlist.</p></details>
     <details><summary>Does joining the waitlist enroll my child?</summary><p>Joining is a request for updates. We’ll explain the study and ask for consent separately if we can offer you a place.</p></details>
   </section>
 </main>

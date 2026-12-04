@@ -321,7 +321,8 @@ def render_essay():
 import hashlib
 ASSET_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8]
          for n in ('style.css', 'op.css', 'campaign.css', 'campaign-entry.css', 'campaign.js',
-                   'crowdfunding/payments.css', 'crowdfunding/payments.js')}
+                   'crowdfunding/payments.css', 'crowdfunding/crypto-cta.css', 'crowdfunding/payments.js',
+                   'crowdfunding/notes-demo.js')}
 
 
 def render(lang, tpl=tpl, depth=0, page=''):
@@ -467,6 +468,7 @@ campaign_share_text = (
 tpl_crowdfunding = (
     tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout)
     .replace('@FUNDING_PROGRESS@', funding_progress)
+    .replace('@FUNDING_RAISED@', funding_amount(posted))
     .replace('@DIGITAL_BACKING_WIDGETS@', back_us_button + ''.join(digital_widgets))
     .replace('@CRYPTO_QRS@', crypto_qrs)
     .replace('@BACK_US_DELIVERY@', (

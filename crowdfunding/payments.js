@@ -3,7 +3,10 @@
   if (!panel) return;
 
   const find = (selector) => panel.querySelector(selector);
-  const network = find("[data-crypto-network]");
+  const picker = find("[data-crypto-picker]");
+  const summary = picker.querySelector("summary");
+  const choices = [...picker.querySelectorAll("[data-crypto-choice]")];
+  const presets = [...panel.querySelectorAll("[data-crypto-preset]")];
   const amount = find("[data-crypto-usd]");
   const recipient = find("[data-crypto-recipient]");
   const qr = find("[data-crypto-qr-view]");
@@ -30,12 +33,13 @@
   let quoteTimer;
   let priceState = "idle";
   let copyValues;
+  let network = "";
 
   function update() {
     const cents = Math.round(amount.valueAsNumber * 100);
     const validAmount = amount.validity.valid && Number.isSafeInteger(cents);
-    const bitcoinSelected = network.value === "bitcoin";
-    const template = templates.get(network.value);
+    const bitcoinSelected = network === "bitcoin";
+    const template = templates.get(network);
     let message = "Minimum $10 · Network fees are extra";
 
     retry.hidden = !bitcoinSelected || !["failed", "expired"].includes(priceState);
@@ -56,16 +60,16 @@
     recipient.hidden = true;
     if (!validAmount || !template || (bitcoinSelected && !btcRate)) return;
 
-    const details = networks[network.value];
+    const details = networks[network];
     const address = template.dataset.address;
     const sendAmount = bitcoinSelected
       ? (Math.ceil(cents * 1_000_000 / btcRate) / 100_000_000).toFixed(8)
       : (cents / 100).toFixed(2);
     copyValues = { address, amount: sendAmount };
     recipient.hidden = false;
-    if (qr.dataset.network !== network.value) {
+    if (qr.dataset.network !== network) {
       qr.replaceChildren(template.content.cloneNode(true));
-      qr.dataset.network = network.value;
+      qr.dataset.network = network;
     }
     addressText.textContent = address;
     find("[data-crypto-total]").textContent = sendAmount + " " + details.coin;
@@ -74,7 +78,7 @@
 
     trust.href = "trust://send?" + new URLSearchParams({ asset: details.asset, address, amount: sendAmount });
 
-    metamask.hidden = network.value !== "ethereum";
+    metamask.hidden = network !== "ethereum";
     if (!metamask.hidden) {
       const tokenUnits = BigInt(cents) * 10_000n;
       metamask.href = "https://link.metamask.io/send/" + usdtEthereum + "@1/transfer?"
@@ -86,7 +90,7 @@
       bitcoin.href = "bitcoin:" + address + "?" + new URLSearchParams({ amount: sendAmount, label: "Emozu" });
     }
 
-    tronlink.hidden = network.value !== "tron";
+    tronlink.hidden = network !== "tron";
     if (!tronlink.hidden) {
       const action = { action: "open", protocol: "TronLink", version: "1.0" };
       tronlink.href = "tronlinkoutside://pull.activity?param=" + encodeURIComponent(JSON.stringify(action));
@@ -125,12 +129,48 @@
     update();
   }
 
-  network.addEventListener("change", () => {
-    status.textContent = "";
-    if (network.value === "bitcoin" && !btcRate) refreshBtcPrice();
-    else update();
+  choices.forEach((choice) => {
+    choice.addEventListener("click", () => {
+      network = choice.dataset.cryptoChoice;
+      find("#crypto-coin-choice").textContent = choice.querySelector("strong").textContent + " · "
+        + (network === "bitcoin" ? "Bitcoin" : choice.querySelector(".chain-code").textContent);
+      choices.forEach((option) => option.setAttribute("aria-pressed", String(option === choice)));
+      picker.open = false;
+      summary.focus({ preventScroll: true });
+      status.textContent = "";
+      if (network === "bitcoin" && !btcRate) refreshBtcPrice();
+      else update();
+    });
+  });
+  picker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && picker.open) {
+      event.preventDefault();
+      picker.open = false;
+      summary.focus();
+    }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    picker.open = true;
+    const current = choices.indexOf(document.activeElement);
+    const next = current < 0
+      ? (event.key === "ArrowDown" ? 0 : choices.length - 1)
+      : (current + (event.key === "ArrowDown" ? 1 : -1) + choices.length) % choices.length;
+    choices[next].focus();
+  });
+  picker.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false;
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
+  });
+  presets.forEach((preset) => {
+    preset.addEventListener("click", () => {
+      amount.value = preset.dataset.cryptoPreset;
+      amount.dispatchEvent(new Event("input"));
+    });
   });
   amount.addEventListener("input", () => {
+    presets.forEach((preset) => preset.setAttribute("aria-pressed", String(Number(preset.dataset.cryptoPreset) === amount.valueAsNumber)));
     status.textContent = "";
     update();
   });
