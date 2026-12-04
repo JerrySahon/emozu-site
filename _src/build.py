@@ -449,12 +449,17 @@ milestones = ''.join(
     f'<span>{mark}%</span><strong>{funding_amount(goal_cents * mark // 100)}</strong></li>'
     for mark in (25, 50, 75, 100)
 )
+funding_marker = (
+    f'<span class="funding-marker" style="--position:{min(posted, goal_cents) / goal_cents:.6%}" aria-hidden="true"></span>'
+    if posted else ''
+)
 funding_progress = (
     '<div class="funding-status">'
     f'<p class="funding-total"><strong>{funding_amount(posted)}</strong> '
     f'<span>raised of {goal_label}</span><b>{display_percent}%</b></p>'
+    '<div class="funding-rail">'
     f'<progress aria-label="Confirmed contributions toward the crowdfunding goal" max="{goal_cents}" '
-    f'value="{min(posted, goal_cents)}"></progress>'
+    f'value="{min(posted, goal_cents)}"></progress>{funding_marker}</div>'
     f'<ol class="funding-milestones" aria-label="Funding milestones">{milestones}</ol>'
     f'<p class="funding-note">{status}</p></div>'
 )

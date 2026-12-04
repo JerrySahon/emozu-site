@@ -245,6 +245,20 @@ h3 {
   border-radius:99px;
   font-size:14px;
 }
+.funding-rail { position:relative; }
+.funding-marker {
+  position:absolute;
+  top:50%;
+  left:clamp(9px,var(--position),calc(100% - 9px));
+  width:18px;
+  height:16px;
+  border:1px solid #2b684b;
+  border-radius:99px;
+  background:linear-gradient(180deg,#6ca779,#347653 55%,#285f43);
+  box-shadow:inset 0 1px 0 #e3f6d9b3,0 1px 3px #214e364f;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
 .funding-status progress {
   display:block;
   appearance:none;

@@ -42,40 +42,10 @@
         <figcaption><blockquote>“I’m building Emozu for my nephew.”</blockquote><span>Yury S., founder</span></figcaption>
       </figure>
     </div>
-    <section class="notes-stage" data-notes-demo aria-labelledby="notes-tour-title">
-      <header class="notes-title">
-        <h2 id="notes-tour-title">Emozu Notes</h2>
-        <span>Sample entries</span>
-      </header>
-      <div class="notes-tour">
-        <div class="notes-tabs" role="tablist" aria-label="Screens from Emozu Notes">
-          <button type="button" id="notes-tab-log" role="tab" aria-controls="notes-log" aria-selected="true">
-            <img src="@A@assets/notes-study-log.webp" width="780" height="1480" alt="">
-            Log a moment
-          </button>
-          <button type="button" id="notes-tab-context" role="tab" aria-controls="notes-context" aria-selected="false" tabindex="-1">
-            <img src="@A@assets/notes-study-context.webp" width="780" height="1480" alt="">
-            Add context
-          </button>
-          <button type="button" id="notes-tab-timeline" role="tab" aria-controls="notes-timeline" aria-selected="false" tabindex="-1">
-            <img src="@A@assets/notes-study-timeline.webp" width="780" height="476" alt="">
-            See the log
-          </button>
-        </div>
-        <figure class="notes-screen" id="notes-log" role="tabpanel" aria-labelledby="notes-tab-log" tabindex="0">
-          <img src="@A@assets/notes-study-log.webp" alt="The app’s main screen with Getting tense, Meltdown and Calm buttons" width="780" height="1480" fetchpriority="high">
-          <figcaption>Mark early signs, a meltdown or a calm moment</figcaption>
-        </figure>
-        <figure class="notes-screen" id="notes-context" role="tabpanel" aria-labelledby="notes-tab-context" tabindex="0" hidden>
-          <img src="@A@assets/notes-study-context.webp" alt="Episode details with Covers ears selected under What you noticed first and Noise selected under What came before" width="780" height="1480">
-          <figcaption>Add what you noticed, what came before and what helped</figcaption>
-        </figure>
-        <figure class="notes-screen" id="notes-timeline" role="tabpanel" aria-labelledby="notes-tab-timeline" tabindex="0" hidden>
-          <img src="@A@assets/notes-study-timeline.webp" alt="Today’s log with a time-stamped episode, its context and a calm moment" width="780" height="476">
-          <figcaption>See time-stamped entries we’ll compare with watch signals</figcaption>
-        </figure>
-      </div>
-    </section>
+    <figure class="pilot-photo">
+      <img src="@A@assets/pilot-watch8-illustration.webp" alt="Illustration of a child drawing at home while wearing a graphite Galaxy Watch8" width="1122" height="1402" fetchpriority="high">
+      <figcaption>Galaxy Watch8 · AI-generated illustration</figcaption>
+    </figure>
   </section>
 
   <section class="funding-goal" id="funding" aria-labelledby="funding-title">
@@ -95,6 +65,43 @@
         <li><strong>Can an off-the-shelf watch give families a useful heads-up?</strong> We’ll measure how early it could flag an episode and how often it would get it wrong.</li>
         <li><strong>What gets in the way of wearing it?</strong> We’ll track usable wear time and ask families about fit, comfort and when the watch comes off.</li>
       </ol>
+      <details class="notes-preview">
+        <summary>See the Emozu Notes screens</summary>
+        <section class="notes-stage" data-notes-demo aria-labelledby="notes-tour-title">
+          <header class="notes-title">
+            <h3 id="notes-tour-title">Emozu Notes</h3>
+            <span>Sample entries</span>
+          </header>
+          <div class="notes-tour">
+            <div class="notes-tabs" role="tablist" aria-label="Screens from Emozu Notes">
+              <button type="button" id="notes-tab-log" role="tab" aria-controls="notes-log" aria-selected="true">
+                <img src="@A@assets/notes-study-log.webp" width="780" height="1480" alt="" loading="lazy">
+                Log a moment
+              </button>
+              <button type="button" id="notes-tab-context" role="tab" aria-controls="notes-context" aria-selected="false" tabindex="-1">
+                <img src="@A@assets/notes-study-context.webp" width="780" height="1480" alt="" loading="lazy">
+                Add context
+              </button>
+              <button type="button" id="notes-tab-timeline" role="tab" aria-controls="notes-timeline" aria-selected="false" tabindex="-1">
+                <img src="@A@assets/notes-study-timeline.webp" width="780" height="476" alt="" loading="lazy">
+                See the log
+              </button>
+            </div>
+            <figure class="notes-screen" id="notes-log" role="tabpanel" aria-labelledby="notes-tab-log" tabindex="0">
+              <img src="@A@assets/notes-study-log.webp" alt="The app’s main screen with Getting tense, Meltdown and Calm buttons" width="780" height="1480" loading="lazy">
+              <figcaption>Mark early signs, a meltdown or a calm moment</figcaption>
+            </figure>
+            <figure class="notes-screen" id="notes-context" role="tabpanel" aria-labelledby="notes-tab-context" tabindex="0" hidden>
+              <img src="@A@assets/notes-study-context.webp" alt="Episode details with Covers ears selected under What you noticed first and Noise selected under What came before" width="780" height="1480" loading="lazy">
+              <figcaption>Add what you noticed, what came before and what helped</figcaption>
+            </figure>
+            <figure class="notes-screen" id="notes-timeline" role="tabpanel" aria-labelledby="notes-tab-timeline" tabindex="0" hidden>
+              <img src="@A@assets/notes-study-timeline.webp" alt="Today’s log with a time-stamped episode, its context and a calm moment" width="780" height="476" loading="lazy">
+              <figcaption>See time-stamped entries we’ll compare with watch signals</figcaption>
+            </figure>
+          </div>
+        </section>
+      </details>
     </div>
     <figure class="parent-log">
       <div class="phone-studio">
@@ -110,21 +117,12 @@
     <p>The study starts with Galaxy Watch8. What families tell us about wearing it will guide the fit and comfort of our own band.</p>
     <div class="device-gallery">
       <figure class="device-hero">
-        <img src="@A@assets/band-portfolio-studio.webp" alt="Red ladybug band with raised black spots and a blue strap floating over a spotlit plinth" width="1550" height="1020" loading="lazy">
+        <img src="@A@assets/band-portfolio-cinematic.webp" alt="Close-up of the assembled red ladybug band with raised black spots and a blue woven strap in soft studio light" width="1672" height="941" loading="lazy">
         <figcaption>Ladybug band · Studio render</figcaption>
       </figure>
       <figure class="device-assembly">
-        <fieldset class="assembly-views">
-          <legend class="assembly-accessible">View the Emozu Band assembly</legend>
-          <input class="assembly-accessible" type="radio" name="assembly-view" id="assembly-original" checked>
-          <input class="assembly-accessible" type="radio" name="assembly-view" id="assembly-workshop">
-          <img class="assembly-original" src="@A@assets/band-portfolio-exploded.webp" alt="Offset exploded view of the ladybug band showing its battery, circuit board, sensor housing and blue strap" width="1380" height="770" loading="lazy">
-          <img class="assembly-workshop" src="@A@assets/band-exploded-lab.webp" alt="The ladybug band’s components laid out diagonally in a warm electronics workshop" width="1600" height="901" loading="lazy">
-          <div class="assembly-options">
-            <label for="assembly-original">Original assembly</label>
-            <label for="assembly-workshop">Workshop scene</label>
-          </div>
-        </fieldset>
+        <img src="@A@assets/band-exploded-lab.webp" alt="The ladybug band’s components laid out diagonally in a warm electronics workshop" width="1600" height="901" loading="lazy">
+        <figcaption>Inside the Emozu Band · Workshop scene</figcaption>
       </figure>
     </div>
   </section>

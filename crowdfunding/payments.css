@@ -172,6 +172,15 @@
 .crypto-copy-status:empty { display:none; }
 .crypto-retry { justify-self:start; }
 
+.notes-preview { max-width:590px; margin-top:20px; }
+.notes-preview summary {
+  width:fit-content;
+  padding:8px 0;
+  color:var(--green);
+  font-weight:720;
+  cursor:pointer;
+}
+.notes-preview[open] .notes-stage { margin-top:8px; }
 .notes-stage {
   min-width:0;
   padding:clamp(15px,2vw,24px);
@@ -190,7 +199,7 @@
   gap:6px;
   margin-bottom:13px;
 }
-.notes-title h2 { font-size:clamp(23px,3.4vw,36px); }
+.notes-title h3 { font-size:clamp(23px,3.4vw,36px); }
 .notes-title span { color:#374c3f; font-size:13px; }
 .notes-tour {
   display:grid;
@@ -300,39 +309,7 @@
   object-fit:cover;
   background:#14251f;
 }
-.assembly-views { margin:0; padding:0; border:0; min-inline-size:0; }
-.device-gallery .assembly-views > img { object-fit:cover; }
-.assembly-accessible {
-  position:absolute;
-  width:1px;
-  height:1px;
-  overflow:hidden;
-  clip-path:inset(50%);
-}
-.assembly-views .assembly-workshop,
-#assembly-workshop:checked ~ .assembly-original { display:none; }
-#assembly-workshop:checked ~ .assembly-workshop { display:block; }
-.assembly-options { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-.assembly-options label {
-  padding:6px 10px;
-  border:1px solid var(--line,#cec7b5);
-  border-radius:999px;
-  color:#244d3a;
-  font-size:.81rem;
-  font-weight:680;
-  cursor:pointer;
-}
-#assembly-original:checked ~ .assembly-options [for="assembly-original"],
-#assembly-workshop:checked ~ .assembly-options [for="assembly-workshop"] {
-  background:#244d3a;
-  border-color:#244d3a;
-  color:#fff;
-}
-#assembly-original:focus-visible ~ .assembly-options [for="assembly-original"],
-#assembly-workshop:focus-visible ~ .assembly-options [for="assembly-workshop"] {
-  outline:2px solid #244d3a;
-  outline-offset:3px;
-}
+.device-gallery .device-assembly img { object-fit:cover; }
 .faq details {
   margin-top:8px;
   padding:12px 15px;
