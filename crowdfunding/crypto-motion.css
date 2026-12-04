@@ -1,0 +1,256 @@
+/* Each finish has a different physical gesture and a matching reflection or imprint. */
+.crypto-cta[data-surface="jade"] {
+  --gesture:jade-tilt;
+  --effect:jade-refraction;
+  --light:linear-gradient(113deg,transparent 37%,#d3ffe75e 45%,#fff9 49%,transparent 55%,#7bf6c238 63%,transparent 67%);
+}
+.crypto-cta[data-surface="ceramic"] {
+  --gesture:ceramic-latch;
+  --effect:ceramic-crescent;
+  --light:radial-gradient(ellipse at 55% 118%,transparent 55%,#e8f4ff75 59%,transparent 66%);
+}
+.crypto-cta[data-surface="pearl"] {
+  --gesture:pearl-rise;
+  --effect:pearl-ripple;
+  --light:radial-gradient(ellipse at 13% 50%,transparent 25%,#fff 32%,#c8c2ec6e 38%,transparent 47%,#fff8 55%,transparent 66%);
+}
+.crypto-cta[data-surface="steel"] {
+  --gesture:steel-ratchet;
+  --effect:steel-scan;
+  --light:repeating-linear-gradient(0deg,#35455824 0 1px,transparent 1px 3px),linear-gradient(90deg,transparent,#fff 50%,transparent);
+  --pace:steps(5,end);
+}
+.crypto-cta[data-surface="jade-outline"] {
+  --gesture:glass-draw;
+  --effect:glass-perimeter;
+  --light:transparent;
+}
+.crypto-cta[data-surface="holo"] {
+  --gesture:holo-roll;
+  --effect:holo-spectrum;
+  --light:conic-gradient(from 30deg at 45% 40%,#fff7,#94f9c7b0,#ffe68aba,#db9ef1ad,#a1d7ffb0,#fff7);
+  --duration:970ms;
+}
+.crypto-cta[data-surface="coin"] {
+  --gesture:coin-tip;
+  --effect:coin-gilt;
+  --mark:coin-spin;
+  --light:repeating-radial-gradient(ellipse at 13% 50%,transparent 0 7px,#fff7 8px 9px,transparent 10px 14px);
+}
+.crypto-cta[data-surface="chrome"] {
+  --gesture:chrome-stretch;
+  --effect:chrome-flow;
+  --light:linear-gradient(105deg,transparent 18%,#fbffff 35%,#ceddee70 43%,#071c465e 51%,#fff 64%,transparent 78%);
+}
+.crypto-cta[data-surface="trace"] {
+  --gesture:circuit-current;
+  --effect:circuit-run;
+  --light:linear-gradient(90deg,transparent 5%,#b2ff68 55%,transparent 85%);
+  --duration:960ms;
+}
+.crypto-cta[data-surface="anodized"] {
+  --gesture:moss-hinge;
+  --effect:moss-iridescence;
+  --light:linear-gradient(160deg,#b8f5763d 18%,#f0d18080 48%,transparent 62%);
+}
+.crypto-cta[data-surface="pixel"] {
+  --gesture:pixel-hop;
+  --effect:pixel-burst;
+  --light:repeating-conic-gradient(#9effc8 0 25%,transparent 0 50%) 0 0 / 12px 12px;
+  --mark:pixel-sprite;
+  --pace:steps(4,end);
+}
+.crypto-cta[data-surface="glitch"] {
+  --gesture:signal-shift;
+  --effect:signal-split;
+  --light:linear-gradient(100deg,#61ffd47d 0 35%,#ee8af689 35% 66%,transparent 66%);
+  --pace:steps(1,end);
+  --duration:560ms;
+}
+.crypto-cta[data-surface="carbon"] {
+  --gesture:carbon-load;
+  --effect:carbon-weave;
+  --light:repeating-linear-gradient(45deg,#8297a847 0 3px,transparent 3px 7px),repeating-linear-gradient(-45deg,#ffffff28 0 3px,transparent 3px 7px);
+}
+.crypto-cta[data-surface="stamp"] {
+  --gesture:stamp-strike;
+  --effect:stamp-imprint;
+  --light:transparent;
+}
+.crypto-cta[data-surface="matrix"] {
+  --gesture:matrix-power;
+  --effect:matrix-columns;
+  --mark:matrix-tick;
+  --light:radial-gradient(circle,#d9ffa8 1px,transparent 1.7px) 0 0 / 6px 6px;
+  --pace:steps(9,end);
+}
+
+.crypto-cta[data-surface]::after {
+  background:var(--light);
+  opacity:0;
+  transform:none;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .crypto-cta[data-surface]:is(.play-motion,:not(#cta-sample):is(:hover,:focus-visible)),
+  .swatch:is(:hover,:focus-visible) .crypto-cta[data-surface] {
+    animation:var(--gesture) var(--duration,820ms) var(--pace,cubic-bezier(.19,1,.22,1));
+  }
+  .crypto-cta[data-surface]:is(.play-motion,:not(#cta-sample):is(:hover,:focus-visible))::after,
+  .swatch:is(:hover,:focus-visible) .crypto-cta[data-surface]::after {
+    animation:var(--effect) var(--duration,820ms) var(--pace,ease-out);
+  }
+  .crypto-cta[data-surface]:is(.play-motion,:not(#cta-sample):is(:hover,:focus-visible)) .crypto-cta-icon,
+  .swatch:is(:hover,:focus-visible) .crypto-cta-icon {
+    animation:var(--mark,none) var(--duration,820ms) var(--pace,ease-out);
+  }
+}
+
+@keyframes jade-tilt {
+  22% { transform:perspective(420px) rotateY(-8deg) rotateX(11deg) translateY(-4px); }
+  65% { transform:perspective(420px) rotateY(4deg) rotateX(-4deg); }
+}
+@keyframes jade-refraction {
+  0% { opacity:0; transform:translateX(-65%) skewX(-15deg); }
+  24% { opacity:.95; }
+  100% { opacity:0; transform:translateX(70%) skewX(-15deg); }
+}
+@keyframes ceramic-latch {
+  18% { transform:translateY(4px) scale(.985,.92); box-shadow:0 0 0 var(--depth); }
+  55% { transform:translateY(-3px); }
+}
+@keyframes ceramic-crescent {
+  25% { opacity:.8; transform:translateY(-38%) scale(1.12); }
+  100% { opacity:0; transform:translateY(20%) scale(1.25); }
+}
+@keyframes pearl-rise {
+  35% { transform:translateY(-5px) scale(1.015); box-shadow:0 9px 12px #645b8535,inset 0 1px 0 #fff; }
+}
+@keyframes pearl-ripple {
+  0% { opacity:0; transform:scale(.42,.68); transform-origin:13% 50%; }
+  23% { opacity:.86; }
+  100% { opacity:0; transform:scale(1.9,1.44); transform-origin:13% 50%; }
+}
+@keyframes steel-ratchet {
+  20% { transform:translateX(-5px); }
+  58% { transform:translateX(3px); }
+}
+@keyframes steel-scan {
+  0% { opacity:.8; clip-path:inset(0 91% 0 1%); }
+  85% { opacity:.65; clip-path:inset(0 3% 0 86%); }
+  100% { opacity:0; clip-path:inset(0 0 0 97%); }
+}
+@keyframes glass-draw {
+  32% { box-shadow:0 3px 0 var(--depth),0 0 0 3px #57997645,inset 0 0 15px #f3ffe4; }
+}
+@keyframes glass-perimeter {
+  0% { opacity:1; box-shadow:inset 0 0 0 2px #41896c; clip-path:inset(0 98% 85% 0); }
+  41% { opacity:1; box-shadow:inset 0 0 0 2px #41896c; clip-path:inset(0 0 83% 0); }
+  70% { opacity:.85; box-shadow:inset 0 0 0 2px #41896c; clip-path:inset(0); }
+  100% { opacity:0; }
+}
+@keyframes holo-roll {
+  20% { transform:perspective(280px) rotateY(-16deg) rotateZ(-2deg) translateY(-5px); }
+  60% { transform:perspective(280px) rotateY(11deg) rotateX(-11deg) rotateZ(1deg); }
+}
+@keyframes holo-spectrum {
+  0% { opacity:0; transform:rotate(-65deg) scale(2.8); }
+  24%,62% { opacity:.88; }
+  100% { opacity:0; transform:rotate(75deg) scale(3); }
+}
+@keyframes coin-tip {
+  27% { transform:perspective(280px) rotateX(25deg) translateY(-4px); box-shadow:0 8px 0 var(--depth); }
+  67% { transform:perspective(280px) rotateX(-9deg); }
+}
+@keyframes coin-gilt {
+  0% { opacity:0; transform:translateX(-12%) scale(.8); }
+  33% { opacity:.7; }
+  100% { opacity:0; transform:translateX(26%) scale(1.4); }
+}
+@keyframes coin-spin {
+  70%,100% { transform:perspective(75px) rotateY(360deg); }
+}
+@keyframes chrome-stretch {
+  24% { transform:skewX(-3deg) scale(1.026,.96); }
+  57% { transform:skewX(2deg) scale(.99,1.035); }
+}
+@keyframes chrome-flow {
+  0% { opacity:.1; transform:translateX(-86%) skewX(18deg) scaleX(.5); }
+  60% { opacity:.9; transform:translateX(11%) skewX(-23deg) scaleX(1.1); }
+  100% { opacity:0; transform:translateX(80%) skewX(7deg); }
+}
+@keyframes circuit-current {
+  45% { box-shadow:0 4px 0 var(--depth),0 0 12px #8bdf5f75,inset 0 0 8px #b7ff6a4d; }
+}
+@keyframes circuit-run {
+  0% { opacity:1; clip-path:polygon(0 4%,0 4%,0 10%,0 10%); }
+  48% { opacity:1; clip-path:polygon(12% 4%,100% 4%,100% 10%,12% 10%); }
+  70% { opacity:.8; clip-path:polygon(33% 91%,100% 91%,100% 96%,33% 96%); }
+  100% { opacity:0; clip-path:polygon(0 91%,3% 91%,3% 96%,0 96%); }
+}
+@keyframes moss-hinge {
+  30% { transform:perspective(230px) rotateX(-18deg); transform-origin:center bottom; }
+  58% { transform:perspective(230px) rotateX(6deg); transform-origin:center bottom; }
+}
+@keyframes moss-iridescence {
+  0% { opacity:0; transform:translateY(-85%); }
+  34% { opacity:.83; }
+  100% { opacity:0; transform:translateY(78%); }
+}
+@keyframes pixel-hop {
+  25% { transform:translate(3px,-6px); box-shadow:-3px 7px 0 var(--depth); }
+  50% { transform:translate(-2px,2px); }
+  76% { transform:translateY(-2px); }
+}
+@keyframes pixel-burst {
+  0% { opacity:0; clip-path:inset(0 92% 0 0); }
+  27% { opacity:.58; clip-path:inset(4px 67% 4px 0); }
+  53% { opacity:.45; clip-path:inset(4px 3% 4px 66%); }
+  100% { opacity:0; clip-path:inset(4px 0 4px 95%); }
+}
+@keyframes pixel-sprite {
+  34% { transform:translateY(-3px) rotate(-12deg); }
+  72% { transform:translateY(2px) rotate(9deg); }
+}
+@keyframes signal-shift {
+  12% { transform:translateX(-3px) skewX(-5deg); }
+  29% { transform:translateX(4px); }
+  48% { transform:translateX(-2px) skewX(3deg); }
+  62%,100% { transform:none; }
+}
+@keyframes signal-split {
+  12% { opacity:.72; clip-path:polygon(0 12%,100% 12%,100% 27%,0 27%); transform:translateX(9%); }
+  29% { opacity:.6; clip-path:polygon(0 45%,100% 45%,100% 62%,0 62%); transform:translateX(-10%); }
+  48% { opacity:.4; clip-path:polygon(0 73%,100% 73%,100% 82%,0 82%); transform:translateX(4%); }
+  62%,100% { opacity:0; }
+}
+@keyframes carbon-load {
+  29% { transform:skewY(-1.2deg) scaleX(1.022); }
+  70% { transform:skewY(.6deg) scaleX(.994); }
+}
+@keyframes carbon-weave {
+  0% { opacity:0; transform:scale(1.1) skewX(-15deg); }
+  33% { opacity:.72; transform:scale(1.15) skewX(15deg); }
+  100% { opacity:0; transform:scale(1.1) skewX(0); }
+}
+@keyframes stamp-strike {
+  14% { transform:translateY(-5px) rotate(-1.1deg); }
+  34% { transform:translateY(4px) scale(1.015,.91); box-shadow:0 0 0 var(--depth); }
+  68% { transform:translateY(-1px); }
+}
+@keyframes stamp-imprint {
+  0%,26% { opacity:0; }
+  35% { opacity:.9; box-shadow:inset 0 0 0 3px #7d372d99,inset 0 0 0 5px #ffdab785; transform:scale(.88,.72); }
+  100% { opacity:0; box-shadow:inset 0 0 0 3px #7d372d99,inset 0 0 0 5px #ffdab785; transform:scale(1.05,1.4); }
+}
+@keyframes matrix-power {
+  58% { box-shadow:0 4px 0 var(--depth),0 0 11px #9ad46179,inset 0 2px 0 #eaffe664; }
+}
+@keyframes matrix-columns {
+  0% { opacity:0; clip-path:inset(0 100% 0 0); }
+  64% { opacity:.65; clip-path:inset(0); }
+  100% { opacity:0; clip-path:inset(0 0 0 100%); }
+}
+@keyframes matrix-tick {
+  44% { background:#ccff9d; color:#20391e; }
+}

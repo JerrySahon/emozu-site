@@ -14,6 +14,7 @@
 <link rel="icon" href="@A@favicon.ico">
 <link rel="stylesheet" href="@A@campaign.css">
 <link rel="stylesheet" href="@A@crowdfunding/crypto-cta.css">
+<link rel="stylesheet" href="@A@crowdfunding/crypto-motion.css">
 <link rel="stylesheet" href="@A@crowdfunding/payments.css">
 <script src="@A@campaign.js" defer></script>
 <script src="@A@crowdfunding/payments.js" defer></script>
@@ -104,8 +105,23 @@
     <h2 id="pilot-device">Emozu Band Concept</h2>
     <p>The study starts with Galaxy Watch8. What families tell us about wearing it will guide the fit and comfort of our own band.</p>
     <div class="device-gallery">
-      <figure class="device-hero"><img src="@A@assets/band-hero-linen.webp" alt="Emozu Band with an olive turtle top and blue strap on linen in soft window light" width="1400" height="781" loading="lazy"><figcaption>Emozu Band concept · Turtle top</figcaption></figure>
-      <figure class="device-lab"><img src="@A@assets/band-exploded-lab.webp" alt="Exploded Emozu Band concept in a warm electronics workshop, with the red ladybug top, battery, circuit board, housing and blue strap arranged diagonally" width="1600" height="901" loading="lazy"><figcaption>Inside the Emozu Band · Workshop concept render</figcaption></figure>
+      <figure class="device-hero">
+        <img src="@A@assets/band-portfolio-studio.webp" alt="Red ladybug band with raised black spots and a blue strap floating over a spotlit plinth" width="1550" height="1020" loading="lazy">
+        <figcaption>Ladybug band · Studio render</figcaption>
+      </figure>
+      <figure class="device-assembly">
+        <fieldset class="assembly-views">
+          <legend class="assembly-accessible">View the Emozu Band assembly</legend>
+          <input class="assembly-accessible" type="radio" name="assembly-view" id="assembly-original" checked>
+          <input class="assembly-accessible" type="radio" name="assembly-view" id="assembly-workshop">
+          <img class="assembly-original" src="@A@assets/band-portfolio-exploded.webp" alt="Offset exploded view of the ladybug band showing its battery, circuit board, sensor housing and blue strap" width="1380" height="770" loading="lazy">
+          <img class="assembly-workshop" src="@A@assets/band-exploded-lab.webp" alt="The ladybug band’s components laid out diagonally in a warm electronics workshop" width="1600" height="901" loading="lazy">
+          <div class="assembly-options">
+            <label for="assembly-original">Original assembly</label>
+            <label for="assembly-workshop">Workshop scene</label>
+          </div>
+        </fieldset>
+      </figure>
     </div>
   </section>
 

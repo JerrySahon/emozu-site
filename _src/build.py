@@ -321,7 +321,8 @@ def render_essay():
 import hashlib
 ASSET_V = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8]
          for n in ('style.css', 'op.css', 'campaign.css', 'campaign-entry.css', 'campaign.js',
-                   'crowdfunding/payments.css', 'crowdfunding/crypto-cta.css', 'crowdfunding/payments.js',
+                   'crowdfunding/payments.css', 'crowdfunding/crypto-cta.css',
+                   'crowdfunding/crypto-motion.css', 'crowdfunding/payments.js',
                    'crowdfunding/notes-demo.js')}
 
 

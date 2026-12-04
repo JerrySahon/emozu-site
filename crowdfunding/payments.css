@@ -299,12 +299,44 @@
 }
 .parent-log .phone-body img { display:block; width:100%; border:1px solid #242c26; border-radius:22px; box-shadow:none; }
 .device-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.device-gallery :is(.device-hero,.device-lab) img {
+.device-gallery img {
   height:auto;
-  aspect-ratio:16/9;
+  aspect-ratio:16/10;
   object-fit:cover;
-  background:#e6e6d7;
-  box-shadow:0 12px 30px #514d4120;
+  background:#14251f;
+}
+.assembly-views { margin:0; padding:0; border:0; min-inline-size:0; }
+.device-gallery .assembly-views > img { object-fit:cover; }
+.assembly-accessible {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+.assembly-views .assembly-workshop,
+#assembly-workshop:checked ~ .assembly-original { display:none; }
+#assembly-workshop:checked ~ .assembly-workshop { display:block; }
+.assembly-options { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.assembly-options label {
+  padding:6px 10px;
+  border:1px solid var(--line,#cec7b5);
+  border-radius:999px;
+  color:#244d3a;
+  font-size:.81rem;
+  font-weight:680;
+  cursor:pointer;
+}
+#assembly-original:checked ~ .assembly-options [for="assembly-original"],
+#assembly-workshop:checked ~ .assembly-options [for="assembly-workshop"] {
+  background:#244d3a;
+  border-color:#244d3a;
+  color:#fff;
+}
+#assembly-original:focus-visible ~ .assembly-options [for="assembly-original"],
+#assembly-workshop:focus-visible ~ .assembly-options [for="assembly-workshop"] {
+  outline:2px solid #244d3a;
+  outline-offset:3px;
 }
 .faq details {
   margin-top:8px;

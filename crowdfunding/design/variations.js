@@ -73,6 +73,15 @@ function renderGroups(root, groups, decorate, select) {
 const cta = document.getElementById("cta-sample");
 const ctaName = document.getElementById("cta-name");
 const ctaDescription = document.getElementById("cta-description");
+function replayMotion() {
+  cta.classList.remove("play-motion");
+  cta.getBoundingClientRect();
+  cta.classList.add("play-motion");
+}
+
+document.getElementById("replay-motion").addEventListener("click", replayMotion);
+cta.addEventListener("click", replayMotion);
+
 renderGroups(document.getElementById("button-options"), buttonGroups, (button, [key]) => {
   const sample = make("span", "", "crypto-cta");
   sample.dataset.surface = key;
@@ -83,6 +92,7 @@ renderGroups(document.getElementById("button-options"), buttonGroups, (button, [
   cta.dataset.surface = key;
   ctaName.textContent = name;
   ctaDescription.textContent = description + (key === "jade" ? " · На сайте" : "");
+  replayMotion();
 });
 
 const texture = document.getElementById("texture-sample");
