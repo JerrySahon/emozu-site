@@ -381,7 +381,13 @@ def write(rel, text):
     print('built', rel, len(text))
 
 
-write('index.html', render('en'))
+# Since 25 Dec 2026 the home page is edited by hand, like /investors/. While its <html> tag
+# carries data-hand-edited, leave it alone. Remove the attribute to build it from template.html again.
+_home = os.path.join(OUT, 'index.html')
+if os.path.exists(_home) and 'data-hand-edited' in open(_home, encoding='utf8').read(400):
+    print('kept /: hand-edited home page, not rebuilt from template.html')
+else:
+    write('index.html', render('en'))
 crowdfunding_config = json.load(open(os.path.join(HERE, 'crowdfunding.json'), encoding='utf8'))
 checkout = crowdfunding_config.get('checkout_url') or ''
 if checkout and not re.fullmatch(r'https://[a-z0-9][a-z0-9-]*\.gumroad\.com/coffee/?', checkout, re.I):
