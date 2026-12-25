@@ -1,434 +1,141 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emozu home study</title>
-<meta name="description" content="A 10-minute heads-up before a meltdown? Emozu plans to test this at home with six families.">
-<link rel="canonical" href="https://emozu.kids/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Emozu home study">
-<meta property="og:description" content="A 10-minute heads-up before a meltdown? Join the family waitlist for the next Emozu home pilot.">
-<meta property="og:url" content="https://emozu.kids/">
-<meta property="og:site_name" content="Emozu">
-<meta property="og:image" content="https://emozu.kids/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FAF5EF">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="assets/icon-48.png" type="image/png" sizes="48x48">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<!doctype html><html lang=en data-hand-edited><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Emozu: a heads-up before a meltdown?</title>
+<meta name=description content="We’ll test with six families whether a watch can spot early signs of a meltdown at home. Join the family waitlist.">
+<link rel=canonical href="https://emozu.kids/">
+<meta property=og:type content=website><meta property=og:site_name content=Emozu><meta property=og:url content="https://emozu.kids/">
+<meta property=og:title content="A 10-minute heads-up before a meltdown?"><meta property=og:description content="We’ll test with six families whether a watch can spot early signs at home. Join the family waitlist.">
+<meta property=og:image content="https://emozu.kids/a/og.jpg?v=985e55e0"><meta property=og:image:width content=1200><meta property=og:image:height content=630><meta property=og:image:alt content="A small felt house at night with a warm window">
+<meta name=twitter:card content=summary_large_image><meta name=theme-color content="#0a1c3f">
+<link rel=icon href=favicon.ico sizes=any><link rel=icon href=assets/icon-48.png type=image/png sizes=48x48><link rel=apple-touch-icon href=assets/icon-180.png>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Emozu","url":"https://emozu.kids/","inLanguage":"en","publisher":{"@type":"Organization","name":"Emozu","url":"https://emozu.kids/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://emozu.kids/","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is Emozu?","acceptedAnswer":{"@type":"Answer","text":"Emozu is planning a study with six families to see if a watch can spot signs of a meltdown at home. More notice could give children time to use what helps them feel calmer."}},{"@type":"Question","name":"Is it a medical device? Can I buy one?","acceptedAnswer":{"@type":"Answer","text":"Emozu is a wellbeing project. We’re preparing the home pilot to find out whether a watch can pick up early signs of stress. The product is still in development."}},{"@type":"Question","name":"How can a watch see stress building?","acceptedAnswer":{"@type":"Answer","text":"A watch can record movement, heart activity and skin conductance. We will compare those signals with what families log at home to see whether meaningful changes appear before meltdowns."}},{"@type":"Question","name":"What do you measure?","acceptedAnswer":{"@type":"Answer","text":"The pilot will look at movement, heart activity and skin conductance (EDA) where the watch supports them. We’ll compare the recordings with what parents log."}},{"@type":"Question","name":"How accurate is it?","acceptedAnswer":{"@type":"Answer","text":"Published models reach AUROC 0.71 to 0.87, where 0.5 is a coin flip. The one study that reports alerts found about 2 of 3 were false. So we start silent: record, label, look back. Live alerts come only if the numbers hold."}},{"@type":"Question","name":"Why a little friend on top?","acceptedAnswer":{"@type":"Answer","text":"Many young children pull a watch or a sensor off. We’re exploring a soft band with a removable, swappable animal friend. We’ll learn about fit and comfort with off-the-shelf watches first."}},{"@type":"Question","name":"Will you make your own device?","acceptedAnswer":{"@type":"Answer","text":"Only if kids need it. A parallel track tests which form factor bothers kids least: off-the-shelf devices first, then prototypes with toys if needed to raise wear time. Target: 80% of kids wear it 6+ hours a day."}},{"@type":"Question","name":"Do you compete with other autism tools?","acceptedAnswer":{"@type":"Answer","text":"No. The need is too big for one product. We build the early warning and work with teams that assess, practice, calm and track."}},{"@type":"Question","name":"How can my family join?","acceptedAnswer":{"@type":"Answer","text":"Join the family waitlist. The first home pilot is planned for six families, with 14 days per family. The form is for adults. Please leave medical details out."}},{"@type":"Question","name":"I am a clinician, researcher, engineer or investor.","acceptedAnswer":{"@type":"Answer","text":"Write to us. We are looking for a clinical lead for the home study, clinics that guide families, signal and hardware engineers, and investors for our pre-seed round."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Emozu","url":"https://emozu.kids/","logo":"https://emozu.kids/assets/icon-512.png","email":"y@emozu.kids","address":{"@type":"PostalAddress","addressLocality":"Yerevan","addressCountry":"AM"},"founder":{"@type":"Person","name":"Yury S."},"sameAs":["https://www.linkedin.com/company/emozu/"]}</script>
-<link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e5016d1a">
-<script>
-(function(){var d=document.documentElement;d.classList.add('js');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');
-setTimeout(function(){if(!window.__emozuReady)d.classList.remove('motion')},3500)}})();
-</script>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/SplitText.min.js" defer></script>
-<script src="vendor/Flip.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
-<script src="app.js" defer></script>
-<link rel="stylesheet" href="campaign-entry.css?v=15de750a">
-<link rel="stylesheet" href="crowdfunding/notes-hero.css?v=b57e5f9e">
-<script src="crowdfunding/notes-demo.js?v=d6f46e31" defer></script>
-<script src="campaign.js?v=3599464e" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<link rel=preload href=a/onest.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=shared.css?v=80ee40e2>
+<style>
+#fly{height:430vh;position:relative;background:var(--night)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#06142f,#0b2a63 62%,#0b2a63)}
+.stage canvas.v{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}.stage canvas.v.on{opacity:1}.stage.still{background:#061838 url(a/fly/house-m.webp) 50% 100%/cover}
+.hero{position:absolute;inset:0;padding:clamp(92px,13vh,140px) var(--gut) 0;color:var(--cream);text-align:center;display:grid;justify-items:center;align-content:start;gap:clamp(14px,2.2vh,22px)}
+.hero h1{font-size:clamp(39px,min(6.3vw,10.4vh),104px);max-width:11em}.hero .lead{max-width:35em;color:#dbe6fa}.cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:6px}
+.cap{position:absolute;left:0;right:0;bottom:9vh;text-align:center;color:var(--cream);font-weight:700;font-size:clamp(32px,4.6vw,68px);letter-spacing:-.03em;line-height:1.05;text-shadow:0 3px 26px rgba(15,6,2,.75);opacity:0;padding:0 20px}
+.shade{position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(16,7,3,.7));opacity:0}
+#loud{position:relative;height:100vh;height:100svh;min-height:680px;overflow:hidden;background:#1a0f0a;color:var(--cream)}
+#loud video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.6s}#loud .calm{opacity:0}#loud.done .calm{opacity:1}
+#loud .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,11,5,.86),rgba(24,11,5,.5) 27%,transparent 46%),linear-gradient(transparent 60%,rgba(24,11,5,.6))}
+#loud .dim{position:absolute;inset:0;background:#0b1838;opacity:0;transition:opacity 1.2s;mix-blend-mode:multiply}#loud.lamp-off .dim{opacity:.62}#loud.done .dim{opacity:0}
+.glare{position:absolute;left:50%;top:-46vh;width:120vh;height:90vh;margin-left:-60vh;background:radial-gradient(closest-side,rgba(255,214,140,.7),rgba(255,160,70,.24) 42%,transparent);transition:opacity 1s;mix-blend-mode:screen}.lamp-off .glare{opacity:0}
+.word{position:absolute;width:clamp(150px,19vw,330px);transition:translate .9s cubic-bezier(.5,0,.9,.5),rotate .9s,opacity .5s .5s}.word img{width:100%;position:absolute;opacity:0}.word img.on{opacity:1}
+.word.off{translate:0 90vh;rotate:40deg;opacity:0}
+.say{position:absolute;left:var(--gut);bottom:clamp(96px,15vh,150px);max-width:440px;display:grid;gap:18px}.say h2{font-size:clamp(36px,4.2vw,64px)}
+.sw{display:flex;gap:12px;margin-top:6px}.sw button{width:124px;height:128px;border:0;border-radius:26px;background:var(--cream);color:var(--ink);font-weight:650;font-size:16px;display:grid;justify-items:center;align-content:center;gap:9px;position:relative;box-shadow:0 5px 0 #c9ae82,0 14px 26px rgba(20,8,2,.4);transition:transform .15s,box-shadow .15s,background .4s,color .4s}
+.sw button::after{content:"";position:absolute;inset:7px;border:2px dashed rgba(201,78,54,.6);border-radius:20px}.sw svg{width:46px;height:46px;stroke:var(--coral);fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.sw button:hover{transform:translateY(-3px)}
+.sw [aria-pressed=true]{transform:translateY(5px);box-shadow:0 0 0 #c9ae82;background:#6d5c4c;color:#efe0c6}.sw [aria-pressed=true] svg{stroke:#cdbb9e}.sw [aria-pressed=true]::after{border-color:rgba(255,240,214,.25)}
+#tension{position:absolute;left:0;bottom:0;width:100%;height:128px}.again{justify-self:start}.done .sw,#loud:not(.done) .again{display:none}
+#home{background:var(--wall);padding:clamp(88px,11vw,170px) var(--gut) 0;position:relative;overflow:hidden}
+#home h2{max-width:11.5em}#home .lead{margin-top:26px;color:var(--ink2)}
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,52px);align-items:end;margin-top:clamp(28px,4vw,60px);position:relative;z-index:1}
+.fam figure{display:grid;justify-items:center;gap:26px}.fam figcaption{justify-self:stretch;display:grid;gap:8px}.fam b{font-weight:650;font-size:clamp(19px,1.65vw,25px);line-height:1.2;letter-spacing:-.018em}.fam a{color:var(--ink2);font-size:15px}
+.fam img{width:auto;filter:drop-shadow(0 14px 10px rgba(90,55,20,.22))}
+#floor{position:relative;height:54px;width:calc(100% + 2*var(--gut));max-width:none;margin:-30px calc(-1*var(--gut)) 0}.ground{height:60px;background:#dcbd8f;margin:-28px calc(-1*var(--gut)) 0}
+.sig{position:relative;height:250px}.sig canvas{position:absolute;inset:0;width:100%;height:100%}.sig span{position:absolute;left:0;font-weight:600;font-size:17px}
+#friends{background:var(--shirt);padding:clamp(88px,10vw,160px) var(--gut) 0;overflow:hidden;transition:background .6s}[data-friend=hedgehog] #friends{background:#d9b48c}[data-friend=turtle] #friends{background:#a9c48f}[data-friend=ladybug] #friends{background:#8fc3ec}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,6vw,110px);align-items:end}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,3vw,60px);align-items:end;max-width:1280px;margin:clamp(40px,5vw,72px) auto 0;position:relative;z-index:1}
+.shelf button{background:none;border:0;padding:0;display:grid;justify-items:center;gap:0;font-weight:650;font-size:clamp(17px,1.6vw,23px)}.shelf img{width:100%;max-width:370px;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.7,.5,1);transform:scale(.8);filter:drop-shadow(0 16px 12px rgba(30,20,40,.28))}
+.shelf button:hover img{transform:scale(.84) rotate(-2deg)}.shelf [aria-pressed=true] img{transform:scale(1.04)}.shelf span{order:-1;margin-bottom:12px;padding:8px 16px;border-radius:12px}.shelf [aria-pressed=true] span{background:var(--cream)}
+.plank{height:34px;margin:-26px calc(-1*var(--gut)) 0;background:linear-gradient(#e3bd86,#cf9f62);box-shadow:inset 0 2px 0 #f2d5a8}.under{background:#b98a50;margin:0 calc(-1*var(--gut));padding:26px var(--gut) 34px;color:#22140a}.under p{max-width:none}
+#study{background:var(--cream);padding:clamp(88px,11vw,170px) var(--gut)}
+.balls{display:grid;grid-template-columns:20fr 58fr 14fr 26fr;gap:clamp(20px,3vw,48px);margin-top:clamp(40px,5vw,76px);align-items:start}.pile{display:flex;flex-wrap:wrap;gap:1px;min-height:170px;align-content:flex-end}.pile img{width:clamp(28px,3vw,44px);height:auto}
+.go .pile img{animation:drop .7s cubic-bezier(.3,1.35,.5,1) both;animation-delay:calc(var(--i)*13ms)}@keyframes drop{from{translate:0 -60vh;opacity:0}30%{opacity:1}}
+.balls h3{margin-top:18px}.balls p{color:var(--ink2);font-size:16px}.empty{min-height:170px;border:3px dashed var(--coral);border-radius:28px;display:grid;place-items:center;font-weight:700;font-size:84px;line-height:1;color:var(--coral);letter-spacing:-.04em}
+.honest{margin-top:clamp(64px,8vw,120px)}.honest .lead{color:var(--ink2)}
+.win{position:relative;aspect-ratio:734/562;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}.win i{position:absolute;inset:5% 3.5% 4.5%;background-size:cover;background-position:center;overflow:hidden}.win i::before{content:"";position:absolute;inset:-12%;background:inherit;filter:blur(11px) saturate(1.25)}.win i::after{content:"";position:absolute;inset:0;background:#081a3d;opacity:.86;transition:opacity .9s}.win img{position:absolute;inset:0;width:100%;filter:brightness(.62) saturate(.9);transition:filter .9s}
+.win.lit i::after{opacity:0}.win.lit img{filter:none}.win::after{content:"";position:absolute;inset:-22%;background:radial-gradient(closest-side,rgba(255,186,96,.42),transparent);opacity:0;transition:opacity .9s;z-index:-1}.win.lit::after{opacity:1}
+.faq{background:var(--cream);padding:clamp(80px,9vw,140px) var(--gut);display:grid;grid-template-columns:1fr 1.7fr;gap:40px}
+#end{position:relative;height:100vh;min-height:640px;overflow:hidden;color:var(--cream);background:var(--night)}#end video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#end .txt{position:absolute;left:var(--gut);top:15vh;display:grid;gap:26px;justify-items:start;max-width:760px}#end::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0a1c3f,transparent 24%),linear-gradient(90deg,rgba(7,20,50,.6),transparent 60%)}#end .txt{z-index:2}#end .cta{justify-content:flex-start}
+@media(max-width:900px){#fly{height:330vh}.two,.faq,.honest{grid-template-columns:1fr}
+.say{bottom:92px;right:var(--gut);max-width:none;gap:12px}#loud .scrim{background:linear-gradient(transparent 30%,rgba(24,11,5,.93) 66%)}#loud video{height:74%}.sw button{flex:1;width:auto;height:104px;border-radius:22px}.sw svg{width:36px;height:36px}#tension{height:80px}.word{width:112px}.word:nth-child(n+8){display:none}.word:nth-child(n+5){margin-left:-7vw}
+.fam{grid-template-columns:1fr 1fr;row-gap:44px}.fam img{max-height:250px}.fam figure{align-self:end}
+.balls{grid-template-columns:1fr 1fr}.balls>:nth-child(2){grid-column:1/-1;order:-1}.pile,.empty{min-height:120px}.balls>:nth-child(4){grid-column:1/-1}#end video{object-position:42% 50%}#end .txt{right:var(--gut);top:100px}}
+</style><link rel=stylesheet href=story.css?v=957b4847><noscript><style>#fly{height:100vh}.stage{background:#061838 url(a/fly/house-m.webp) 50% 100%/cover}#again{height:100vh}.scene:first-child,.st:first-child{opacity:1}#device{height:100vh}.labels li{opacity:1}.ly{opacity:1}.felt{display:none}</style></noscript></head><body>
+<a class=skip href=#home>Skip to content</a>
+<header class=top><a class=logo href=#fly aria-label="Emozu, back to top"><img src=a/logo.webp alt=Emozu width=902 height=262></a>
+<button class=pill data-quiet aria-pressed=false aria-label="Quiet page: stop motion and soften colors"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round><path d="M12 2v4M4 14a8 8 0 0 1 16 0zM17 14v5"/><circle cx=17 cy=20.5 r=1 /></svg><span class=t>Quiet page</span></button><a class="pill go" href="#signup">Join the waitlist</a></header>
+<main>
+<section id=fly aria-label="A heads-up before a meltdown"><div class=stage><canvas class=v id=cv aria-hidden=true></canvas><div class=shade></div>
+<div class=hero><h1>A 10-minute <span class=nb>heads-up</span> before a meltdown?</h1><p class=lead>We’ll test with six families whether a watch can spot early signs at home. More notice could give kids time to use what helps them feel calmer.</p><div class="cta start"><form class="wl " data-wl novalidate><input class=hp name=company tabindex=-1 autocomplete=off aria-hidden=true><label class=vh for=e1>Your email</label><input id=e1 name=email type=email autocomplete=email required placeholder="Your email"><button class=btn>Join the <span class=wide>family </span>waitlist</button><p class=msg role=status aria-live=polite></p></form><button class="btn soft" data-film><svg viewBox="0 0 20 20" fill=currentColor><path d="M5 3.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C5.900 2 5 2.400 5 3.200z"/></svg>Watch the film</button></div></div>
+<p class=cap>Dinner at Leo’s house.</p><p class=cap>Everyone hears a nice evening.</p></div></section>
 
-<header class="top">
-  <div class="top-row">
-    <a class="brand" href="#hero" aria-label="Emozu"><img src="assets/logo-sm.webp" alt="Emozu" width="405" height="118"></a>
-    <a class="li" href="https://www.linkedin.com/company/emozu/" target="_blank" rel="noopener" aria-label="Emozu on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.5 8.7H3.3V20h3.2V8.7zM4.9 3.9a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.7 13.4c0-3.1-1.7-4.9-4.2-4.9-1.6 0-2.7.8-3.2 1.7V8.7h-3.1V20h3.2v-5.9c0-1.6.8-2.7 2.2-2.7s1.9 1 1.9 2.6v6h3.2v-6.6z"/></svg></a>
-    <a class="btn sm" href="#write">Write to us</a>
-  </div>
-  <nav class="rail" aria-label="Sections">
-    <a href="#problem"><i></i>Problem</a>
-    <a href="#idea"><i></i>How it works</a>
-    <a href="#science"><i></i>Evidence</a>
-    <a href="#roadmap"><i></i>Plan</a>
-    <a href="#faq"><i></i>FAQ</a>
-    <a href="#write"><i></i>Write</a>
-  </nav>
-</header>
+<section id=loud><video data-loop data-v=loud poster=a/loud.jpg preload=none aria-hidden=true tabindex=-1></video><video data-loop class=calm data-v=calm poster=a/calm.jpg preload=none aria-hidden=true tabindex=-1></video><div class=glare></div><div class=dim></div><div class=scrim></div><div id=words aria-hidden=true></div><canvas id=tension aria-hidden=true></canvas>
+<div class=say><h2 id=sayh>Leo hears all of it.</h2><p class=lead id=sayp aria-live=polite>Help him out. Turn something off.</p>
+<div class=sw><button aria-pressed=false data-off=fan><svg viewBox="0 0 48 48"><path d="M19 6h10v12l12 13H7l12-13zM15 38c0 3 3 3 3 6M24 38c0 3 3 3 3 6M33 38c0 3 3 3 3 6"/></svg>Fan</button><button aria-pressed=false data-off=spoon><svg viewBox="0 0 48 48"><path d="M17 6c6 0 8 6 8 11s-3 9-8 9-8-4-8-9 2-11 8-11zM17 26v17M35 6v37M35 6c-5 3-6 13-4 18h4"/></svg>Spoons</button><button aria-pressed=false data-off=lamp><svg viewBox="0 0 48 48"><path d="M24 4v9M8 30c0-10 7-17 16-17s16 7 16 17zM18 35a6 6 0 0 0 12 0"/></svg>Lamp</button></div><button class="btn soft again">Hear it again</button></div></section>
 
-<main id="main">
+<section id=home><h2>You could see what was too loud. Parents usually can’t.</h2><p class=lead>Today a parent finds out by watching it happen. The child often cannot say what is wrong, and the next one comes without warning.</p>
+<div class=fam><figure><figcaption><b>47% of 409 parent posts are about hunting for triggers.</b><a href="https://emozu.kids/research/#problem">Our tagging of public posts</a></figcaption><img src=a/cut/dad.webp alt="Leo’s dad, a felt puppet in a green sweater" style="height:clamp(250px,31vw,500px)"></figure>
+<figure><figcaption><b>68% of autistic children have been aggressive toward a caregiver at some point.</b><a href="https://www.kennedykrieger.org/stories/interactive-autism-network-ian/aggression_and_asd">Kanne &amp; Mazurek, 2011</a></figcaption><img src=a/cut/mom.webp alt="Leo’s mom, in a coral shirt" style="height:clamp(236px,29vw,468px)"></figure>
+<figure><figcaption><b>25 of 36 parents in a small survey reported meltdowns several times a week or more.</b><a href="https://doi.org/10.1111/fare.12843">Family Relations</a></figcaption><img src=a/cut/mia.webp alt="Leo’s sister Mia, in a lilac cardigan" style="height:clamp(206px,25.3vw,408px)"></figure>
+<figure><figcaption><b>About 30% of autistic children stay nonspeaking or minimally verbal.</b><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3869868/">Tager-Flusberg &amp; Kasari, 2013</a></figcaption><img src=a/cut/leo.webp alt="Leo, six years old, in a blue T-shirt" style="height:clamp(180px,22vw,356px)"></figure></div><canvas id=floor aria-hidden=true></canvas><div class=ground></div></section>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <img class="logo" src="assets/logo.webp" alt="Emozu" width="902" height="262">
-      <p class="eyebrow logo-sub">Emotional Zoo</p>
-      <h1 data-split>A 10-minute heads-up before a meltdown?</h1>
-      <p class="lead">We’ll test with six families whether a watch can spot early signs at home. More notice could give kids time to use what helps them feel calmer.</p>
-      <div class="cta">
-        <a class="btn magnet" href="crowdfunding/#waitlist" data-pass-attribution>Join the family waitlist</a>
-        <a class="support-link" href="crowdfunding/#back" data-pass-attribution>Back us from $10</a>
-      </div>
-      <figure class="hero-founder">
-        <span class="hero-founder-photo"><img src="assets/yury-founder.webp" width="640" height="640" alt="Yury S., founder of Emozu"></span>
-        <figcaption><blockquote>“I’m building Emozu for my nephew.”</blockquote><span>Yury S., founder</span></figcaption>
-      </figure>
-      <p class="home-vision-note">*One day, we hope kids can adapt their surroundings to their needs. <a href="room/">Try the imagined room</a> or <a href="vision/">watch the vision deck</a>.</p>
-      <p class="tag">Home pilot · Wellness research · Band concept</p>
-    </div>
-    <div class="hero-visuals">
-  <figure class="pilot-photo">
-    <img src="assets/pilot-watch8-illustration.webp" alt="Illustration of a child drawing at home while wearing a graphite Galaxy Watch8" width="1122" height="1402" fetchpriority="high">
-    <figcaption>Galaxy Watch8 · AI-generated illustration</figcaption>
-  </figure>
-  <figure class="hero-notes" data-notes-demo aria-label="Emozu Notes on iPhone">
-    <figcaption class="hero-notes-caption">
-      <strong>Emozu Notes</strong>
-      <span>Sample entries</span>
-    </figcaption>
-    <div class="hero-notes-tabs" role="tablist" aria-label="Screens from Emozu Notes">
-      <button type="button" id="notes-tab-log" role="tab" aria-controls="notes-log" aria-selected="true">Log</button>
-      <button type="button" id="notes-tab-context" role="tab" aria-controls="notes-context" aria-selected="false" tabindex="-1">Context</button>
-      <button type="button" id="notes-tab-timeline" role="tab" aria-controls="notes-timeline" aria-selected="false" tabindex="-1">History</button>
-    </div>
-    <div class="hero-phone">
-      <img class="hero-phone-photo" src="assets/notes-iphone-in-hand.webp" width="1122" height="1402" alt="An iPhone held in a parent’s hand" decoding="async">
-      <div class="hero-phone-display" data-lenis-prevent>
-        <div class="hero-notes-screen" id="notes-log" role="tabpanel" aria-labelledby="notes-tab-log" tabindex="0">
-          <img src="assets/notes-study-log.webp" alt="The app’s main screen with Getting tense, Meltdown and Calm buttons" width="780" height="1480">
-        </div>
-        <div class="hero-notes-screen" id="notes-context" role="tabpanel" aria-labelledby="notes-tab-context" tabindex="0" hidden>
-          <img src="assets/notes-study-context.webp" alt="Episode details with Covers ears marked as the first sign and Noise marked as what came before" width="780" height="1480">
-        </div>
-        <div class="hero-notes-screen" id="notes-timeline" role="tabpanel" aria-labelledby="notes-tab-timeline" tabindex="0" hidden>
-          <img src="assets/notes-study-timeline.webp" alt="Today’s log with a time-stamped episode, its context and a calm moment" width="780" height="476">
-        </div>
-      </div>
-    </div>
-  </figure>
-</div>
-  </div>
-  <div class="wrap stats three">
-    <div class="stat rv"><b>3 minutes</b><span>ahead in one model using wrist sensors. <a href="https://doi.org/10.1001/jamanetworkopen.2023.48898" target="_blank" rel="noopener">JAMA Network Open</a></span></div>
-    <div class="stat rv"><b>70</b><span>autistic youth studied in hospitals. Emozu is preparing a home pilot.</span></div>
-    <div class="stat rv"><b>25 of 36</b><span>parents in a small sensory over-responsivity survey reported meltdowns several times a week or more. <a href="https://doi.org/10.1111/fare.12843" target="_blank" rel="noopener">Family Relations</a></span></div>
-  </div>
-  <div class="wrap">
-    <div class="home-campaign">
-      <blockquote>“Behavior is best understood by combining multiple synchronized biosensor data sources rather than analyzing one signal in isolation.”</blockquote>
-      <cite>iMotions · Multimodal biosensor research platform · <a href="https://imotions.com/about-us/" target="_blank" rel="noopener">Source</a></cite>
-    </div>
-  </div>
-</section>
+<section id=again aria-label="The same evening, if someone knew earlier"><div class=pin>
+<div class=scene><video data-loop data-v=body poster=a/body.jpg preload=none aria-hidden=true tabindex=-1></video></div><div class=scene><video data-loop data-v=phone poster=a/phone.jpg preload=none aria-hidden=true tabindex=-1></video></div><div class=scene><video data-loop data-v=dad poster=a/dad.jpg preload=none aria-hidden=true tabindex=-1></video></div><div class=scene><video data-loop data-v=again poster=a/again.jpg preload=none aria-hidden=true tabindex=-1></video></div><div class=scrim></div>
+<img class=lock src=a/app/phone-lock.webp width=500 height=1064 alt="Lock screen with a message: Leo is starting to get tense">
+<div class=tell><div class=st><h2>Now the same evening, if someone knew earlier.</h2><p class=lead>The body changes first. Pulse, movement and skin signals can shift before anyone sees a reason.</p><div class=sig><canvas id=sig aria-hidden=true></canvas><span style="top:0">Pulse</span><span style="top:84px">Movement</span><span style="top:168px">Skin signals</span></div></div>
+<div class=st><h2>Mom gets a quiet heads-up.</h2><p class=lead>Not a diagnosis. Just a nudge that Leo is getting tense, while there is still time.</p></div>
+<div class=st><h2>Dad turns off the fan.</h2><p class=lead>One small thing, a few minutes earlier.</p></div>
+<div class=st><h2>And dinner goes on.</h2><p class=lead>Same kitchen. Same Leo.</p></div></div>
+</div></section>
 
-<!-- PROBLEM -->
-<section class="sec tint" id="problem">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">The problem</p>
-      <h2 data-split>Today a parent finds out by watching it happen.</h2>
-      <p class="lead rv">This started with one family close to us. Then we read what other parents write, and saw the same picture. The child often cannot say what is wrong. The parent looks for a trigger after the fact, and the next one comes without warning.</p>
-    </div>
-    <div class="finds nums">
-      <div class="card find rv"><b class="num">47%</b><h3>of 409 parent posts are about hunting for triggers.</h3><p class="src">Our tagging of public posts, mostly r/Autism_Parenting.</p></div>
-      <div class="card find rv"><b class="num">68%</b><h3>of autistic children have been aggressive toward a caregiver at some point.</h3><p class="src"><a href="https://www.kennedykrieger.org/stories/interactive-autism-network-ian/aggression_and_asd" target="_blank" rel="noopener">Kanne &amp; Mazurek, 2011</a></p></div>
-      <div class="card find rv"><b class="num">~30%</b><h3>of autistic children stay nonspeaking or minimally verbal. They can't tell us in words that stress is building.</h3><p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3869868/" target="_blank" rel="noopener">Tager-Flusberg &amp; Kasari, Autism Research, 2013</a></p></div>
-    </div>
-    <p class="more rv"><a class="btn ghost" href="./research/#problem">All numbers and sources</a></p>
-  </div>
-</section>
+<section id=device><div class=pin><div class=intro><h2>First a watch. Then, maybe, a friend.</h2><p class=lead>We start with a Galaxy Watch 8, because families can already buy it. What children tell us about wearing it will shape a soft band of our own.</p></div>
+<div class=art><div class=parts aria-hidden=true><img class=ly data-l=band src=a/band/band.webp alt="" style="left:0.000%;top:63.542%;width:88.901%"><img class=ly data-l=base src=a/band/base.webp alt="" style="left:27.874%;top:64.779%;width:17.672%"><img class=ly data-l=board src=a/band/board.webp alt="" style="left:37.141%;top:60.547%;width:13.434%"><img class=ly data-l=cover src=a/band/cover.webp alt="" style="left:40.589%;top:52.604%;width:17.241%"><img class=ly data-l=tray src=a/band/tray.webp alt="" style="left:46.121%;top:43.034%;width:19.325%"><img class=ly data-l=battery src=a/band/battery.webp alt="" style="left:53.233%;top:38.216%;width:15.841%"><img class=ly data-l=friend src=a/band/friend.webp alt="" style="left:58.010%;top:26.367%;width:20.366%"><img class=felt src=a/cut/ladybug.webp alt=""></div><ul class=labels><li data-for=friend style="left:81%;top:31%"><b>Friend</b><span>Soft top. Swap it, keep the band.</span></li><li data-for=battery style="left:72%;top:40.6%"><b>Battery</b><span>Every friend brings its own.</span></li><li data-for=tray style="left:67.6%;top:49.3%"><b>Two hooks and a latch</b><span>Off in one move.</span></li><li data-for=board style="left:52.4%;top:59.4%"><b>Board</b><span>Motion sensor and Bluetooth.</span></li><li data-for=base style="left:25%;top:59.5%"><b>Base on the skin</b><span>Pulse, skin conductance, temperature.</span></li><li data-for=band style="left:57%;top:79.5%"><b>Pebble frame, woven band</b><span>Nothing to catch, and no screen, ever.</span></li></ul></div></div></section>
 
-<!-- IDEA -->
-<section class="sec" id="idea">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Our idea</p>
-      <h2 data-split>We start with a watch families can already buy.</h2>
-      <p class="lead rv">We chose Galaxy Watch 8 for access to raw sensor data. We’ll compare the readings with what families log and see whether a quiet heads-up could help. We’ll also see how long children want to wear the watch. That will guide the design of our own soft band.</p>
-    </div>
+<section id=friends><div class=two><h2>Three friends. One band. Who would your child pick?</h2><p class=lead>Many young children pull a sensor off. A friend is something to keep on. Each one would carry its own battery, so a child could swap friends and leave the band where it is.</p></div>
+<div class=shelf><button data-pick=hedgehog><img src=a/cut/hedgehog.webp alt=""><span>Hedgehog</span></button><button data-pick=ladybug><img src=a/cut/ladybug.webp alt=""><span>Ladybug</span></button><button data-pick=turtle><img src=a/cut/turtle.webp alt=""><span>Turtle</span></button></div><div class=plank></div><div class=under></div></section>
 
-    <div class="band-grid">
-      <div>
-        <figure class="band-main rv" style="margin:0">
-          <img src="assets/build.webp" alt="Exploded render: a ladybug friend with a cavity for the battery, the battery in a dark tray with two hooks, a latch and four contacts, a thin cover with locks and pogo pins, the board with its sensors on the underside, a curved base with holes for them, a soft frame and a woven band" width="1400" height="781" loading="lazy">
-          <svg viewBox="0 0 1400 781" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="594" y1="122" x2="690" y2="112"/><line x1="576" y1="252" x2="690" y2="250"/><line x1="590" y1="318" x2="690" y2="326"/>
-            <line x1="492" y1="392" x2="364" y2="385"/><line x1="392" y1="482" x2="364" y2="470"/><line x1="384" y1="548" x2="364" y2="562"/>
-            <line x1="612" y1="612" x2="690" y2="652"/>
-          </svg>
-          <span class="call r" style="left:50%;top:14.3%">Friend: soft top you can swap</span>
-          <span class="call r" style="left:50%;top:32%">Battery lives in the friend</span>
-          <span class="call r" style="left:50%;top:41.7%">Two hooks, a latch, contact pads</span>
-          <span class="call l" style="left:25.6%;top:49.3%">Four spring contacts</span>
-          <span class="call l" style="left:25.6%;top:60.2%">Board: motion sensor, Bluetooth</span>
-          <span class="call l" style="left:25.6%;top:72%">Base on the skin: pulse, EDA, temperature</span>
-          <span class="call r" style="left:50%;top:83.5%">Pebble frame, woven band</span>
-          <span class="chip">Render · design targets</span>
-        </figure>
-        <ul class="reads" aria-label="What the band reads">
-          <li>Motion</li><li>Heart rate and HRV</li><li>Skin conductance, EDA</li>
-          <li>Battery in the friend</li><li>No screen, ever</li>
-        </ul>
-        <p class="band-note rv">In a 2025 survey of 40 parents of nonspeaking children, 67.5% supported a wearable stress detector (<a href="https://www.mdpi.com/1424-8220/25/7/2009" target="_blank" rel="noopener">Weber et al.</a>).</p>
-      </div>
-      <div class="wears">
-        <div class="wear rv"><img src="assets/wear-day.webp" alt="Concept photo of a hedgehog friend on a blue woven band, on a 6-year-old's wrist resting on a table" width="700" height="514" loading="lazy"><div><b>All day on the wrist</b><span>Woven band, soft frame, nothing to catch</span></div></div>
-        <div class="wear rv"><img src="assets/wear-swap.webp" alt="Render of a ladybug friend tipped up on its two hooks above the base, the four spring contacts visible" width="700" height="514" loading="lazy"><div><b>Off in one move</b><span>Two hooks, a latch, four contacts</span></div></div>
-        <div class="wear rv"><img src="assets/wear-night.webp" alt="Concept photo of a turtle friend on its band on a bedside table in the evening, a parent's phone showing the child's day" width="700" height="514" loading="lazy"><div><b>At night, nearby</b><span>The parent sees the day in the app</span></div></div>
-      </div>
-    </div>
+<section id=app><div class=notes><div class=copy><h2>You know your child. Notes gives the watch your eyes.</h2><p class=lead>In the first study the watch records signals and you tap what you see. Later we line the two up. That is the whole job.</p><p class=lead><strong>Try it.</strong> Leo just covered his ears.</p></div>
+<div class=ph><div class=scr><div class=hd><span>Emozu Notes</span><b>You · Parent</b></div><div class=log><button type=button class="tap t" data-log="Getting tense"><i></i><b>Getting tense</b><span>first signs, no meltdown yet</span></button><button type=button class="tap m" data-log="Meltdown"><i></i><b>Meltdown</b><span>lost control, can’t be redirected</span></button><button type=button class="tap c" data-log="Calm"><i></i><b>Calm</b><span>you’re together, all is fine</span></button></div>
+<h3>Today</h3><ul class=today aria-live=polite><li><time>7:27 AM</time><i class=c></i><b>Calm</b><span>Breakfast</span></li></ul>
+<div class=sheet hidden><b class=sh>Getting tense</b><p>What you noticed first</p><div><button type=button class=chip aria-pressed=false data-chip="first">Covers ears</button><button type=button class=chip aria-pressed=false data-chip="first">Pacing</button><button type=button class=chip aria-pressed=false data-chip="first">Repeats words</button><button type=button class=chip aria-pressed=false data-chip="first">Freezes</button><button type=button class=chip aria-pressed=false data-chip="first">Tries to leave</button></div><p>What came before</p><div><button type=button class=chip aria-pressed=false data-chip="before">Noise</button><button type=button class=chip aria-pressed=false data-chip="before">Change of activity</button><button type=button class=chip aria-pressed=false data-chip="before">Waiting</button><button type=button class=chip aria-pressed=false data-chip="before">Hungry, thirsty</button><button type=button class=chip aria-pressed=false data-chip="before">Crowd</button></div><button type=button class=done>Done</button></div></div></div></div>
+<div class=later><h2>If the numbers hold: warn me, show me the day, tell me what actually helps.</h2><div class=three><figure><img src=a/app/phone-lock.webp width=500 height=1064 loading=lazy alt="A push message saying Leo is starting to get tense"><figcaption><b>The alert</b>Minutes before, not after.</figcaption></figure><figure><img src=a/app/phone-day.webp width=500 height=1064 loading=lazy alt="Leo’s day with calm and tense moments"><figcaption><b>The day</b>Patterns nobody can hold in their head.</figcaption></figure><figure><img src=a/app/phone-helps.webp width=500 height=1064 loading=lazy alt="What helps Leo, ranked"><figcaption><b>What works</b>Ranked by the body, not by guesswork.</figcaption></figure></div><p class="lead ask">None of this can be built without families. <a class=btn href="#signup">Join the family waitlist</a></p></div></section>
 
-    <div class="zoo rv">
-      <div class="zoo-img">
-        <img src="assets/friends.webp" alt="Render from above of three friends on their bands: a hedgehog, a ladybug and a turtle" width="1600" height="554" loading="lazy">
-        <span class="chip">Render</span>
-      </div>
-      <div class="zoo-text">
-        <h3>Three friends. One band.</h3>
-        <p>Hedgehog, ladybug, turtle. Soft silicone tops, a soft TPU frame, a woven band. Each friend carries its own battery, so a child can swap friends and keep the band on. At home, friends rest and charge in the Zoo.</p>
-      </div>
-    </div>
+<section id=study><div class=two><h2>99 autistic children in the studies. None of them at home.</h2><p class=lead style="color:var(--ink2)">Three studies predicted an episode 1 to 10 minutes ahead, in hospitals and classrooms. Home is where a parent needs the warning most. Each felt ball is one child.</p></div>
+<div class=balls id=balls><div><div class=pile data-n=20 data-c=blue></div><h3>20</h3><p>Goodwin 2019, hospital unit</p></div><div><div class=pile data-n=70 data-c=coral></div><h3>70</h3><p>Imbiriba 2023, four psychiatric hospitals. <a href="https://jamanetwork.com/journals/jamanetworkopen/article-abstract/2813185">3 minutes ahead</a></p></div><div><div class=pile data-n=9 data-c=lilac></div><h3>9</h3><p>Kartha 2026, special-ed class. <a href="https://arxiv.org/html/2605.17618">10 minutes ahead</a>, preprint</p></div><div><div class=empty>0</div><h3>At home</h3><p>The first set we want to collect</p></div></div>
+<div class="honest two"><h2 style="font-size:clamp(30px,3.6vw,54px)">The hard part: about 2 of 3 alerts were false.</h2><p class=lead>A parent who gets pulled away for nothing stops listening. So we start silent: record, label and look back. Live alerts come later, and only if the numbers hold. <a href="https://emozu.kids/research/">Read the full research</a></p></div></section>
 
-    <div class="sub-head">
-      <p class="eyebrow">Parent app</p>
-      <h3 style="font-size:clamp(24px,3vw,38px);letter-spacing:-.02em;line-height:1.1">Warn me, show me the day, tell me what actually helps.</h3>
-    </div>
-    <div class="phones" tabindex="0" aria-label="Three concept screens of the parent app">
-      <div class="ph-col">
-        <img class="ph3d" src="assets/phone-lock.webp" alt="Concept screen: a phone lock screen with the Emozu logo and a time-sensitive push, Leo is starting to get tense, a rising body-signal chart and two actions" width="500" height="1064" loading="lazy">
-        <h3>The alert</h3>
-        <p>Minutes before, not after.</p>
-      </div>
-      <div class="ph-col">
-        <img class="ph3d" src="assets/phone-day.webp" alt="Concept screen: Leo's day in the Emozu app, a calm and tension line with lunch and one alert, 78% calm, 2 alerts, 11 minutes warned early" width="500" height="1064" loading="lazy">
-        <h3>The day</h3>
-        <p>Patterns nobody can hold in their head.</p>
-      </div>
-      <div class="ph-col">
-        <img class="ph3d" src="assets/phone-helps.webp" alt="Concept screen: what helps, ranked by how fast the body settles, a quiet corner 8 of 10, leaving the room 7 of 10" width="500" height="1064" loading="lazy">
-        <h3>What works</h3>
-        <p>Ranked by the body, not by guesswork.</p>
-      </div>
-    </div>
-    <p class="small" style="text-align:center;margin-top:14px">Concept screens with invented data. Nothing here is a working product yet.</p>
+<section id=join><div class=wins id=wins aria-hidden=true></div><div class=jg><div><h2>Six homes first.</h2><p class=lead>The first pilot follows six families for 14 days each. In that pilot we provide the watch and pay families for their time. The waitlist is how we invite families to home pilots.</p>
+<ol><li><b>Leave your email</b><span>That’s all we ask for now. Please leave medical details out.</span></li><li><b>We explain the study</b><span>Joining the list doesn’t enroll your child. We ask for consent separately.</span></li><li><b>14 days at home</b><span>Your child wears a watch. You tap what you notice.</span></li><li><b>We compare</b><span>How early a change shows up, and how often we’d get it wrong. You read it in plain English.</span></li></ol></div>
+<div class=card id=signup><div class=who><div class=ph2><img src=a/yury-founder.webp alt="Yury S., founder of Emozu"></div><blockquote>“I’m building Emozu for my nephew.”<cite>Yury S., founder</cite></blockquote></div><form class="wl col" data-wl novalidate><input class=hp name=company tabindex=-1 autocomplete=off aria-hidden=true><label class=vh for=e2>Your email</label><input id=e2 name=email type=email autocomplete=email required placeholder="Your email"><button class=btn>Join the family waitlist</button><p class=msg role=status aria-live=polite></p></form><p class=small>For parents and caregivers. <a href="https://emozu.kids/privacy/">How we handle your email</a></p></div></div></section>
 
-  </div>
-</section>
+<section id=ways><h2>Not a parent? There is a place for you too.</h2><div class=rows>
+<div><h3>Back the pilot</h3><p>From $10. It pays for watches, families’ time, Emozu Notes and the work of cleaning and comparing the data.</p><a class="btn soft" href="https://emozu.kids/crowdfunding/#back">Back us</a></div>
+<div><h3>Bring your skills</h3><p>We’re looking for a clinical lead, clinics that guide families, and signal and hardware engineers. Yury reads every message.</p><a class="btn soft" href="#write" data-role=Partner>Write to us</a></div>
+<div><h3>Plug in your tool</h3><p>Some teams assess, some teach, some calm, some track. We build the early warning, and every tool works better when it knows stress is building.</p><a class="btn soft" href="#write" data-role=Partner>Talk to us</a></div></div>
+<form class=write id=write novalidate><h3>Write to us</h3><input class=hp name=company tabindex=-1 autocomplete=off aria-hidden=true><label>I am<select name=role><option>Partner</option><option>Clinician or psychiatrist</option><option>Research group</option><option>Hardware engineer</option><option>ML or signal</option><option>Investor</option><option>Parent or family</option><option>Other</option></select></label><label>Name<input name=name autocomplete=name></label><label>Email or LinkedIn<input name=contact autocomplete=email required></label><label class=all>Message<textarea name=message rows=4 required placeholder="A line is enough."></textarea></label><div class="all send"><button class=btn>Send</button><p class=msg role=status aria-live=polite></p></div></form>
+<h3 class=rh>Where we want to be in 6 to 9 months</h3><ol class=road><li><b>Now</b>Set up the home pilot with Galaxy Watch 8 and Emozu Notes.</li><li><b>Then</b>Six families, 14 days each. Measure how early, and how often wrong.</li><li><b>With clinics</b>Plan a larger study with a clinical lead and ethics approval.</li><li><b>Alongside</b>Learn what children will really wear, and decide on the band.</li></ol></section>
 
-<!-- SCIENCE -->
-<section class="sec tint" id="science">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">What it is based on</p>
-      <h2 data-split>The body changes first. That can be measured.</h2>
-      <p class="lead rv">Four studies from 2019 to 2026 use a wearable sensor to catch an episode. Three of them predict it, 1 to 10 minutes ahead. The models look for this: heart rate goes up, heart rate variability goes down, and skin conductance bursts come more often.</p>
-    </div>
+<section class=faq id=faq><h2>Short answers</h2><div><details><summary>What is Emozu?</summary><p>Emozu is planning a study with six families to see if a watch can spot signs of a meltdown at home. More notice could give children time to use what helps them feel calmer.</p></details><details><summary>Is it a medical device? Can I buy one?</summary><p>Emozu is a wellbeing project. We’re preparing the home pilot to find out whether a watch can pick up early signs of stress. The product is still in development.</p></details><details><summary>How accurate is it?</summary><p>Published models reach AUROC 0.71 to 0.87, where 0.5 is a coin flip. The one study that reports alerts found about 2 of 3 were false. So we start silent. Live alerts come only if the numbers hold.</p></details><details><summary>Why a little friend on top?</summary><p>Many young children pull a watch or a sensor off. We’re exploring a soft band with a removable, swappable animal friend. We’ll learn about fit and comfort with off-the-shelf watches first.</p></details><details><summary>Does joining the waitlist enroll my child?</summary><p>No. Joining is a request for updates. We’ll explain the study and ask for consent separately if we can offer you a place.</p></details><details><summary>What if the watch is hard to wear, or the signal is weak?</summary><p>Then we learn that first, adjust the setup and test again. We track when the watch comes off and ask families about fit and comfort.</p></details></div></section>
 
-    <figure class="card sig" style="margin:0">
-      <figcaption class="small" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b style="color:var(--ink);font-size:15px;font-weight:650">The last 20 minutes before an episode</b><span class="chip" style="background:var(--bg2);box-shadow:none">Schematic, not real data</span></figcaption>
-      <div class="sig-plot">
-        <svg viewBox="0 0 1000 340" preserveAspectRatio="none" role="img" aria-label="Schematic: heart rate rises, heart rate variability falls, and skin conductance bursts grow in the minutes before an episode">
-          <defs><clipPath id="sigClip"><rect x="0" y="-10" width="1000" height="360"/></clipPath></defs>
-          <rect class="sig-zone" x="470" y="0" width="245" height="340"/>
-          <line class="sig-grid" x1="0" x2="1000" y1="113" y2="113"/><line class="sig-grid" x1="0" x2="1000" y1="226" y2="226"/>
-          <line class="sig-edge" x1="470" x2="470" y1="0" y2="340"/><line class="sig-edge" x1="715" x2="715" y1="0" y2="340"/>
-          <line class="sig-ep" x1="820" x2="820" y1="0" y2="340"/>
-          <g clip-path="url(#sigClip)">
-            <path class="sig-l" stroke="#E5735B" d="M0 73.8 L4 74.8 L8 74.5 L12 73.7 L16 72.7 L20 72.6 L24 74.6 L28 74.8 L32 74.0 L36 73.3 L40 73.2 L44 73.1 L48 73.0 L52 74.0 L56 74.6 L60 74.1 L64 72.1 L68 71.2 L72 72.5 L76 74.2 L80 75.2 L84 75.7 L88 74.3 L92 73.7 L96 73.6 L100 75.4 L104 75.6 L108 74.2 L112 74.7 L116 74.1 L120 74.9 L124 75.4 L128 76.7 L132 75.6 L136 76.4 L140 74.4 L144 74.1 L148 74.4 L152 73.8 L156 73.2 L160 72.9 L164 73.6 L168 74.0 L172 72.6 L176 73.7 L180 76.4 L184 76.0 L188 75.7 L192 73.7 L196 73.6 L200 72.5 L204 75.0 L208 74.9 L212 75.7 L216 75.7 L220 75.7 L224 75.3 L228 73.6 L232 73.1 L236 74.1 L240 75.5 L244 74.0 L248 72.8 L252 72.5 L256 73.5 L260 74.0 L264 74.1 L268 73.1 L272 72.3 L276 70.0 L280 70.7 L284 69.9 L288 71.5 L292 74.3 L296 75.3 L300 74.8 L304 75.2 L308 75.1 L312 75.7 L316 74.3 L320 73.5 L324 73.3 L328 74.8 L332 75.0 L336 74.7 L340 73.2 L344 73.7 L348 73.7 L352 73.5 L356 72.4 L360 72.8 L364 72.2 L368 72.5 L372 72.5 L376 72.1 L380 71.6 L384 70.9 L388 69.8 L392 69.4 L396 70.9 L400 73.7 L404 74.0 L408 73.6 L412 73.7 L416 74.9 L420 73.6 L424 73.2 L428 72.0 L432 71.4 L436 68.6 L440 68.1 L444 69.1 L448 69.5 L452 69.0 L456 66.4 L460 66.7 L464 67.2 L468 67.4 L472 66.9 L476 64.8 L480 66.1 L484 64.4 L488 64.3 L492 63.3 L496 64.1 L500 64.7 L504 63.5 L508 63.0 L512 63.3 L516 63.3 L520 64.8 L524 64.8 L528 64.5 L532 63.5 L536 61.8 L540 61.6 L544 61.5 L548 60.9 L552 60.3 L556 58.7 L560 58.8 L564 59.1 L568 58.4 L572 55.4 L576 53.4 L580 52.0 L584 52.4 L588 52.3 L592 51.8 L596 51.4 L600 52.2 L604 51.0 L608 50.7 L612 48.5 L616 46.9 L620 46.8 L624 46.5 L628 46.1 L632 45.9 L636 46.7 L640 45.0 L644 44.5 L648 42.9 L652 42.2 L656 41.9 L660 41.7 L664 41.3 L668 41.3 L672 38.9 L676 39.2 L680 39.3 L684 40.2 L688 38.9 L692 37.0 L696 36.0 L700 35.2 L704 36.5 L708 36.2 L712 37.3 L716 36.4 L720 37.1 L724 37.6 L728 36.5 L732 35.5 L736 33.7 L740 35.0 L744 34.2 L748 34.8 L752 34.2 L756 34.7 L760 33.9 L764 33.7 L768 31.9 L772 32.5 L776 33.7 L780 34.6 L784 35.4 L788 33.8 L792 33.4 L796 31.5 L800 30.8 L804 31.5 L808 32.3 L812 33.5 L816 33.4 L820 32.2 L824 24.5 L828 23.1 L832 22.9 L836 25.6 L840 25.3 L844 26.0 L848 24.5 L852 25.2 L856 26.8 L860 27.0 L864 27.3 L868 26.9 L872 27.4 L876 26.8 L880 27.3 L884 25.9 L888 26.3 L892 26.7 L896 27.8 L900 28.3 L904 28.4 L908 26.7 L912 27.6 L916 27.3 L920 27.4 L924 27.5 L928 28.0 L932 28.0 L936 29.3 L940 29.0 L944 27.9 L948 27.9 L952 28.2 L956 28.5 L960 27.7 L964 26.6 L968 26.7 L972 27.4 L976 27.8 L980 28.6 L984 29.1 L988 29.8 L992 29.1 L996 29.0 L1000 28.0"/>
-            <path class="sig-l" stroke="#B09BD6" d="M0 145.9 L4 144.4 L8 144.6 L12 145.9 L16 149.4 L20 150.8 L24 149.5 L28 148.7 L32 148.2 L36 148.7 L40 149.4 L44 147.6 L48 146.7 L52 147.2 L56 148.1 L60 149.0 L64 149.4 L68 148.8 L72 147.7 L76 147.0 L80 147.3 L84 147.8 L88 148.7 L92 149.3 L96 149.8 L100 148.8 L104 148.0 L108 147.6 L112 148.6 L116 147.7 L120 148.7 L124 148.6 L128 148.4 L132 149.6 L136 148.2 L140 148.2 L144 148.5 L148 150.1 L152 150.6 L156 151.6 L160 150.1 L164 147.5 L168 148.3 L172 147.0 L176 146.3 L180 146.4 L184 145.7 L188 146.9 L192 147.0 L196 146.4 L200 146.5 L204 146.6 L208 148.2 L212 149.3 L216 149.3 L220 148.9 L224 149.1 L228 150.3 L232 151.4 L236 151.5 L240 150.8 L244 150.9 L248 150.7 L252 150.5 L256 149.7 L260 148.3 L264 148.9 L268 148.2 L272 149.6 L276 149.0 L280 150.6 L284 151.1 L288 151.9 L292 151.5 L296 151.2 L300 151.9 L304 149.5 L308 149.6 L312 147.6 L316 147.4 L320 148.4 L324 147.8 L328 148.9 L332 148.2 L336 148.2 L340 148.0 L344 148.7 L348 148.7 L352 149.3 L356 150.6 L360 150.0 L364 150.7 L368 149.0 L372 149.6 L376 149.4 L380 151.4 L384 153.0 L388 152.3 L392 150.8 L396 149.9 L400 150.2 L404 150.0 L408 150.6 L412 151.9 L416 151.6 L420 152.7 L424 154.4 L428 153.9 L432 153.7 L436 154.5 L440 157.4 L444 157.8 L448 158.8 L452 157.0 L456 154.4 L460 155.8 L464 156.3 L468 159.0 L472 160.3 L476 160.0 L480 160.2 L484 159.6 L488 161.2 L492 160.3 L496 161.5 L500 161.1 L504 159.5 L508 159.9 L512 161.9 L516 161.9 L520 161.6 L524 161.3 L528 162.2 L532 162.5 L536 164.8 L540 166.4 L544 165.7 L548 166.7 L552 167.1 L556 168.2 L560 170.4 L564 169.8 L568 171.3 L572 170.7 L576 170.6 L580 171.5 L584 170.9 L588 170.6 L592 170.3 L596 173.0 L600 172.1 L604 174.0 L608 174.8 L612 174.9 L616 174.9 L620 174.0 L624 172.3 L628 173.6 L632 175.7 L636 176.6 L640 179.7 L644 180.4 L648 181.5 L652 181.0 L656 179.7 L660 179.9 L664 180.9 L668 181.9 L672 183.9 L676 184.3 L680 183.7 L684 184.9 L688 183.0 L692 183.3 L696 183.8 L700 182.6 L704 182.6 L708 183.4 L712 183.3 L716 182.7 L720 182.9 L724 182.2 L728 182.6 L732 183.2 L736 184.5 L740 185.0 L744 185.9 L748 186.1 L752 186.0 L756 186.7 L760 186.2 L764 186.9 L768 186.7 L772 187.0 L776 186.2 L780 186.3 L784 185.5 L788 184.7 L792 185.2 L796 185.5 L800 185.3 L804 186.0 L808 184.6 L812 185.4 L816 186.8 L820 187.1 L824 187.0 L828 187.1 L832 186.8 L836 186.9 L840 184.8 L844 184.2 L848 186.0 L852 187.9 L856 188.9 L860 189.4 L864 188.4 L868 188.4 L872 187.5 L876 187.2 L880 187.9 L884 187.4 L888 189.1 L892 188.9 L896 188.2 L900 189.9 L904 189.0 L908 187.5 L912 186.6 L916 185.6 L920 185.3 L924 184.7 L928 184.5 L932 184.4 L936 185.6 L940 189.6 L944 189.9 L948 190.2 L952 190.3 L956 189.3 L960 188.5 L964 188.5 L968 188.3 L972 188.0 L976 186.4 L980 186.1 L984 186.8 L988 187.0 L992 187.1 L996 188.4 L1000 185.7"/>
-            <path class="sig-l" stroke="#5B8DB8" d="M0 325.9 L2 325.9 L4 325.9 L6 325.9 L8 325.9 L10 325.9 L12 325.9 L14 325.9 L16 325.9 L18 325.8 L20 325.8 L22 325.8 L24 325.8 L26 325.8 L28 325.8 L30 325.8 L32 325.8 L34 325.8 L36 325.8 L38 325.8 L40 325.8 L42 325.8 L44 325.8 L46 325.8 L48 325.8 L50 325.8 L52 322.8 L54 320.4 L56 318.7 L58 317.5 L60 316.6 L62 316.1 L64 315.8 L66 315.8 L68 315.8 L70 316.1 L72 316.4 L74 316.7 L76 317.1 L78 317.6 L80 318.0 L82 318.5 L84 318.9 L86 319.4 L88 319.8 L90 320.3 L92 320.7 L94 321.0 L96 321.4 L98 321.7 L100 322.1 L102 322.4 L104 322.6 L106 322.9 L108 323.1 L110 323.3 L112 323.5 L114 323.7 L116 323.9 L118 324.0 L120 324.2 L122 324.3 L124 324.4 L126 324.5 L128 324.6 L130 324.7 L132 324.8 L134 324.8 L136 324.9 L138 325.0 L140 325.0 L142 325.1 L144 325.1 L146 325.1 L148 325.2 L150 325.2 L152 325.2 L154 325.2 L156 325.2 L158 325.2 L160 325.2 L162 325.3 L164 325.3 L166 325.3 L168 325.3 L170 325.3 L172 325.3 L174 325.3 L176 325.3 L178 325.3 L180 325.3 L182 325.2 L184 323.4 L186 320.5 L188 318.3 L190 316.6 L192 315.5 L194 314.8 L196 314.3 L198 314.1 L200 314.1 L202 314.3 L204 314.6 L206 314.9 L208 315.3 L210 315.8 L212 316.3 L214 316.8 L216 317.3 L218 317.8 L220 318.3 L222 318.7 L224 319.2 L226 319.6 L228 320.0 L230 320.4 L232 320.7 L234 321.0 L236 321.4 L238 321.6 L240 321.9 L242 322.1 L244 322.3 L246 322.5 L248 322.7 L250 322.9 L252 323.0 L254 323.2 L256 323.3 L258 323.4 L260 323.5 L262 323.5 L264 323.6 L266 323.7 L268 323.7 L270 323.8 L272 323.8 L274 323.8 L276 323.9 L278 323.9 L280 323.9 L282 323.9 L284 323.9 L286 323.9 L288 323.9 L290 323.9 L292 323.9 L294 323.9 L296 323.9 L298 323.9 L300 323.8 L302 323.8 L304 323.8 L306 323.8 L308 323.7 L310 321.8 L312 318.5 L314 316.0 L316 314.2 L318 313.0 L320 312.1 L322 311.6 L324 311.4 L326 311.4 L328 311.5 L330 311.8 L332 312.2 L334 312.6 L336 313.1 L338 313.6 L340 314.1 L342 314.6 L344 315.1 L346 315.6 L348 316.1 L350 316.6 L352 317.0 L354 317.4 L356 317.8 L358 318.1 L360 318.5 L362 318.8 L364 319.0 L366 319.3 L368 319.5 L370 319.7 L372 319.9 L374 320.1 L376 320.2 L378 320.3 L380 320.4 L382 320.5 L384 320.6 L386 320.7 L388 320.7 L390 320.8 L392 320.8 L394 320.8 L396 320.8 L398 320.8 L400 320.8 L402 320.8 L404 320.8 L406 320.8 L408 318.6 L410 315.1 L412 312.4 L414 310.4 L416 309.0 L418 308.1 L420 307.6 L422 307.3 L424 307.3 L426 307.4 L428 307.7 L430 308.1 L432 308.5 L434 309.0 L436 309.5 L438 310.1 L440 310.6 L442 311.1 L444 311.6 L446 312.1 L448 312.6 L450 313.0 L452 313.5 L454 313.8 L456 314.2 L458 314.5 L460 314.8 L462 315.1 L464 315.3 L466 315.5 L468 315.7 L470 315.9 L472 316.1 L474 316.2 L476 316.3 L478 316.4 L480 316.4 L482 316.5 L484 316.5 L486 312.3 L488 309.0 L490 306.6 L492 304.8 L494 303.6 L496 302.8 L498 302.4 L500 302.3 L502 302.4 L504 302.6 L506 303.0 L508 303.5 L510 304.0 L512 304.6 L514 305.1 L516 305.7 L518 306.3 L520 306.9 L522 307.4 L524 307.9 L526 308.4 L528 308.9 L530 309.3 L532 309.7 L534 310.1 L536 310.4 L538 307.2 L540 303.6 L542 301.1 L544 299.2 L546 298.0 L548 297.3 L550 296.9 L552 296.9 L554 297.1 L556 297.4 L558 297.9 L560 298.5 L562 299.2 L564 299.9 L566 300.6 L568 301.3 L570 302.0 L572 302.7 L574 303.4 L576 304.0 L578 304.6 L580 305.2 L582 305.7 L584 301.2 L586 297.9 L588 295.5 L590 293.9 L592 292.8 L594 292.3 L596 292.1 L598 292.3 L600 292.6 L602 293.2 L604 293.8 L606 294.6 L608 295.4 L610 296.2 L612 297.1 L614 297.9 L616 298.7 L618 299.5 L620 300.3 L622 301.0 L624 301.7 L626 297.0 L628 293.6 L630 291.2 L632 289.6 L634 288.6 L636 288.1 L638 288.0 L640 288.3 L642 288.8 L644 289.4 L646 290.2 L648 291.1 L650 292.0 L652 292.9 L654 293.9 L656 294.8 L658 295.8 L660 293.7 L662 289.7 L664 286.8 L666 284.9 L668 283.7 L670 283.1 L672 283.1 L674 283.3 L676 283.9 L678 284.7 L680 285.6 L682 286.7 L684 287.8 L686 288.9 L688 290.0 L690 291.2 L692 287.7 L694 283.9 L696 281.3 L698 279.7 L700 278.8 L702 278.5 L704 278.7 L706 279.3 L708 280.1 L710 281.1 L712 282.2 L714 283.5 L716 284.8 L718 286.1 L720 282.6 L722 278.8 L724 276.2 L726 274.7 L728 273.9 L730 273.8 L732 274.2 L734 274.9 L736 275.9 L738 277.1 L740 278.5 L742 280.0 L744 278.0 L746 273.7 L748 270.9 L750 269.2 L752 268.5 L754 268.4 L756 268.9 L758 269.8 L760 271.0 L762 272.4 L764 274.0 L766 275.7 L768 275.5 L770 270.8 L772 267.7 L774 265.8 L776 264.9 L778 264.8 L780 265.2 L782 266.2 L784 267.5 L786 269.0 L788 270.7 L790 267.0 L792 263.0 L794 260.5 L796 259.2 L798 258.9 L800 259.3 L802 260.2 L804 261.6 L806 263.3 L808 265.2 L810 265.2 L812 260.3 L814 257.1 L816 255.3 L818 254.7 L820 254.9 L822 255.7 L824 257.1 L826 258.9 L828 260.9 L830 263.1 L832 265.4 L834 267.7 L836 270.0 L838 272.4 L840 274.6 L842 272.6 L844 267.9 L846 264.7 L848 262.8 L850 262.0 L852 261.9 L854 262.5 L856 263.5 L858 264.9 L860 266.5 L862 268.4 L864 270.3 L866 272.3 L868 274.3 L870 276.3 L872 278.2 L874 280.1 L876 281.9 L878 283.6 L880 285.3 L882 286.8 L884 283.9 L886 278.2 L888 274.1 L890 271.3 L892 269.6 L894 268.9 L896 268.8 L898 269.2 L900 270.0 L902 271.2 L904 272.5 L906 274.0 L908 275.6 L910 277.3 L912 278.9 L914 280.6 L916 282.2 L918 283.8 L920 285.3 L922 286.8 L924 288.1 L926 289.4 L928 290.7 L930 291.8 L932 292.9 L934 293.8 L936 294.8 L938 295.6 L940 296.4 L942 297.1 L944 297.8 L946 298.4 L948 298.9 L950 299.4 L952 299.9 L954 300.3 L956 300.7 L958 301.1 L960 301.4 L962 301.7 L964 301.9 L966 302.2 L968 302.4 L970 302.6 L972 302.7 L974 302.9 L976 303.0 L978 303.2 L980 303.3 L982 303.4 L984 303.5 L986 303.5 L988 303.6 L990 303.7 L992 303.7 L994 303.8 L996 303.8 L998 303.9 L1000 303.9"/>
-          </g>
-          <line id="sigHead" class="sig-head" x1="1000" x2="1000" y1="0" y2="340"/>
-        </svg>
-        <span class="sig-lab" style="top:13%;color:var(--coral-ink)">Heart rate ↑</span>
-        <span class="sig-lab" style="top:48%;color:var(--lilac-ink)">HRV ↓</span>
-        <span class="sig-lab" style="top:70%;color:var(--blue-ink)">Skin conductance ↑</span>
-        <span class="sig-win" style="left:59.25%">warning window</span>
-      </div>
-      <div class="sig-ax" aria-hidden="true">
-        <span style="left:12%">−20</span><span style="left:29.5%">−15</span><span style="left:47%">−10</span><span style="left:64.5%">−5</span><span class="ep" style="left:82%">episode</span>
-      </div>
-      <p class="src" style="margin-top:0">Minutes before the episode. Curves are illustrative. The window comes from Imbiriba 2023 (3 min) and Kartha 2026, preprint (10 min).</p>
-    </figure>
-
-    <div class="finds nums">
-      <div class="card find rv"><b class="num">3 min</b><h3>ahead, AUROC 0.80, in 70 young people across 4 hospitals.</h3><p class="src"><a href="https://jamanetwork.com/journals/jamanetworkopen/article-abstract/2813185" target="_blank" rel="noopener">Imbiriba et al., JAMA Network Open, 2023</a></p></div>
-      <div class="card find rv"><b class="num">10 min</b><h3>ahead, AUROC 0.78, in 9 young people in a special-ed class. The sensor sat on the ankle.</h3><p class="src"><a href="https://arxiv.org/html/2605.17618" target="_blank" rel="noopener">Kartha et al., 2026, preprint</a></p></div>
-      <div class="card find rv"><b class="num">0</b><h3>of the 99 children in these studies were followed at home.</h3><p class="src">Hospitals, clinics and classrooms only.</p></div>
-    </div>
-
-    <div class="card honest rv">
-      <h3>The hard part: about 2 of 3 alerts were false.</h3>
-      <p>A parent who gets pulled away for nothing stops listening. So we do not start with alerts. We start silent: record, label, and look back. “Yesterday at 16:40 it began eight minutes before you noticed” has no false alarms at all. Live alerts come later, and only if the numbers hold.</p>
-    </div>
-
-    <div class="sub-head">
-      <p class="eyebrow">The gap</p>
-      <h3 style="font-size:clamp(24px,3vw,38px);letter-spacing:-.02em;line-height:1.1">99 autistic children in the studies. None of them at home.</h3>
-      <p class="small" style="font-size:15px">Home is where a parent needs the warning most. The research devices the models were trained on left the market: Q-Sensor in 2013, Empatica E4 in 2025. Home can work: in a 2025 <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2842819" target="_blank" rel="noopener">Mayo Clinic trial</a>, alerts from a regular watch cut severe tantrums in young children by about 11 minutes.</p>
-    </div>
-    <figure class="card dots-card" style="margin:0">
-      <div class="dgroups">
-        <div class="dg d1"><h3>Goodwin 2019 <b>20</b></h3><p class="where">hospital unit</p><div class="dotgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="dg d2"><h3>Imbiriba 2023 <b>70</b></h3><p class="where">4 psychiatric hospitals</p><div class="dotgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="dg d3"><h3>Kartha 2026 <b>9</b></h3><p class="where">special-ed class</p><div class="dotgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="dg"><h3>At home</h3><p class="where">labeled episodes</p><div class="home"><b>0</b><span>first set: Emozu</span></div></div>
-      </div>
-      <figcaption class="src" style="margin:0">One dot, one child. We do not add Bahrami Rad 2025 (11 children): that group likely overlaps with Kartha 2026.</figcaption>
-    </figure>
-    <p class="more rv"><a class="btn ghost" href="./research/#science">Full research</a></p>
-  </div>
-</section>
-
-<!-- PARTNERS -->
-<section class="sec tint" id="partners">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Partners, not rivals</p>
-      <h2 data-split>No one product solves this.</h2>
-      <p class="lead rv">The need is too big for one tool. We build the early warning, and we work with the teams that do the rest. Every tool works better when it knows stress is building.</p>
-    </div>
-    <div class="finds">
-      <div class="card find rv"><h3>Assess</h3><p>Before and at diagnosis: AI that helps clinicians assess earlier, from home video or eye tracking.</p></div>
-      <div class="card find rv"><h3>Practice</h3><p>Daily skills: AI coaches and games a child practices with.</p></div>
-      <div class="card find rv" style="box-shadow:inset 0 0 0 2px var(--blue-ink)"><h3>Warn · Emozu</h3><p>Minutes before: a quiet message to the parent when stress is building.</p></div>
-      <div class="card find rv"><h3>Calm</h3><p>In the moment: deep-touch vests, calming wearables, sensory toys.</p></div>
-      <div class="card find rv"><h3>Track</h3><p>The care team: one-tap behavior logs for parents, teachers and therapists.</p></div>
-      <div class="card find rv"><h3>Your team?</h3><p>Building for autistic children or adults? <a href="#write">Write to us</a>. Let's plug in.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ROADMAP -->
-<section class="sec" id="roadmap">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Roadmap</p>
-      <h2 data-split>Where we want to be in 6 to 9 months.</h2>
-      <p class="lead rv">First we need home data and a watch children can wear comfortably. Then we can plan a larger study with clinicians. <a href="./investors/">Read the investor one-pager</a>.</p>
-    </div>
-    <div class="road">
-      <div class="road-line" aria-hidden="true"><i></i></div>
-      <div class="rs now rv"><small>Now</small><b>Set up the home pilot</b><p>Prepare Galaxy Watch 8 and Emozu Notes, where parents can record what they notice at home.</p></div>
-      <div class="rs rv"><small>Step 2</small><b>Six families, 14 days each</b><p>Compare the recordings with parents’ notes. Measure how early a change might show up and how often we would get it wrong.</p></div>
-      <div class="rs rv"><small>Step 3</small><b>Work with clinics</b><p>Plan a larger study with a clinical lead, including consent, ethics approval and how we handle data. The goal is five clinic pilot agreements.</p></div>
-      <div class="rs rv"><small>In parallel</small><b>Find what children will wear</b><p>Track fit, comfort and when the watch comes off. Use what we learn to decide whether to prototype a band.</p></div>
-      <div class="rs goal rv"><small>Next goal</small><b>Home study and paper</b><p>Test with more families through clinics and research partners, then share the results.</p></div>
-    </div>
-    <p class="plan-note small">Crowdfunding helps pay for the pilot and tests demand. A family subscription is the next model we plan to test.</p>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="sec tint" id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">FAQ</p>
-      <h2 data-split>Short answers.</h2>
-    </div>
-    <div class="faq">
-      <details class="qa rv" open><summary>What is Emozu?</summary><p>Emozu is planning a study with six families to see if a watch can spot signs of a meltdown at home. More notice could give children time to use what helps them feel calmer.</p></details>
-      <details class="qa rv"><summary>Is it a medical device? Can I buy one?</summary><p>Emozu is a wellbeing project. We’re preparing the home pilot to find out whether a watch can pick up early signs of stress. The product is still in development.</p></details>
-      <details class="qa rv"><summary>How can a watch see stress building?</summary><p>A watch can record movement, heart activity and skin conductance. We will compare those signals with what families log at home to see whether meaningful changes appear before meltdowns.</p></details>
-      <details class="qa rv"><summary>What do you measure?</summary><p>The pilot will look at movement, heart activity and skin conductance (EDA) where the watch supports them. We’ll compare the recordings with what parents log.</p></details>
-      <details class="qa rv"><summary>How accurate is it?</summary><p>Published models reach AUROC 0.71 to 0.87, where 0.5 is a coin flip. The one study that reports alerts found about 2 of 3 were false. So we start silent: record, label, look back. Live alerts come only if the numbers hold.</p></details>
-      <details class="qa rv"><summary>Why a little friend on top?</summary><p>Many young children pull a watch or a sensor off. We’re exploring a soft band with a removable, swappable animal friend. We’ll learn about fit and comfort with off-the-shelf watches first.</p></details>
-      <details class="qa rv"><summary>Will you make your own device?</summary><p>Only if kids need it. A parallel track tests which form factor bothers kids least: off-the-shelf devices first, then prototypes with toys if needed to raise wear time. Target: 80% of kids wear it 6+ hours a day.</p></details>
-      <details class="qa rv"><summary>Do you compete with other autism tools?</summary><p>No. The need is too big for one product. We build the early warning and work with teams that assess, practice, calm and track.</p></details>
-      <details class="qa rv"><summary>How can my family join?</summary><p>Join the family waitlist. The first home pilot is planned for six families, with 14 days per family. The form is for adults. Please leave medical details out.</p></details>
-      <details class="qa rv"><summary>I am a clinician, researcher, engineer or investor.</summary><p>Write to us. We are looking for a clinical lead for the home study, clinics that guide families, signal and hardware engineers, and investors for our pre-seed round.</p></details>
-    </div>
-    <div class="faq-more rv">
-      <p class="eyebrow">For parents</p>
-      <ul>
-      <li><a href="./blog/meltdown-warning-signs/">Can you see a meltdown coming? What to watch in the hours and minutes before</a></li>
-      <li><a href="./blog/meltdown-trigger-diary/">How to keep a meltdown trigger diary, and use AI to read it</a></li>
-      <li><a href="./blog/wearables-autistic-children/">Why autistic kids take wearables off, and what helps them keep one on</a></li>
-      <li><a href="./blog/autism-sleep-and-meltdowns/">Sleep and meltdowns in autistic children: what research says, and what to track</a></li>
-      <li><a href="./blog/autism-wandering-safety/">When a child runs: autism, wandering and what actually helps</a></li>
-      <li><a href="./blog/nonverbal-child-communication/">When your child can't tell you they're thirsty: communication without words</a></li>
-      </ul>
-      <p><a class="btn ghost sm" href="./blog/">All articles</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- WRITE -->
-<section class="sec write" id="write">
-  <div class="wrap write-grid">
-    <div class="write-side">
-      <p class="eyebrow">Write to us</p>
-      <h2 data-split>One button. Tell us who you are and what you have.</h2>
-      <p class="lead rv">We need people who can turn a pilot into science and a product. Investors, clinicians and psychiatrists, hardware engineers, research groups, families. Write a line, drop a link, or attach a file.</p>
-      <p class="direct rv">Yury, the founder, reads every message.</p>
-      <p class="mail rv">Prefer email? <a href="mailto:y@emozu.kids">y@emozu.kids</a></p>
-      <div class="rv"><a class="btn ghost magnet" href="https://www.linkedin.com/company/emozu/" target="_blank" rel="noopener">Emozu on LinkedIn</a></div>
-    </div>
-    <div>
-      <div class="sent" id="sentBox" tabindex="-1" hidden><b>Got it, thank you.</b><span>Yury will reply to the contact you left. In the meantime, follow <a href="https://www.linkedin.com/company/emozu/" target="_blank" rel="noopener">Emozu on LinkedIn</a>.</span></div>
-      <form class="form" id="writeForm" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbyhIGlPQOx8sifKIHcONOcBHsb5ACOCOTRmmxJkmex7qTfh5ywVS4YmFyzZEAVy8Mk/exec" data-page="en"
-        data-err-contact="Please leave an email or a LinkedIn, so we can reply."
-        data-err-empty="Add a line, a link, or a file."
-        data-err-size="The file is over 10 MB. Please send a link instead."
-        data-err-send="It did not send. Please try again, or email us: y@emozu.kids"
-        data-sending="Sending…">
-        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <fieldset>
-          <legend>I am</legend>
-          <div class="roles">
-            <label class="role magnet"><input type="radio" name="role" value="Investor" data-hint="Leave a contact and we will send you the one-pager." data-ph="What you look at, and what you would like to see."><span>Investor</span></label>
-            <label class="role magnet"><input type="radio" name="role" value="Partner" data-hint="Clinics, schools, parent communities, care organizations." data-ph="Who you are, and how we could work together."><span>Partner</span></label>
-            <label class="role magnet"><input type="radio" name="role" value="Clinician or psychiatrist" data-hint="Episode definition, video labeling, the study protocol, co-authoring the paper." data-ph="Your field, and where you would disagree with us."><span>Clinician or psychiatrist</span></label>
-            <label class="role magnet"><input type="radio" name="role" value="Research group" data-hint="Protocol, ethics, joint publication, grants." data-ph="Your group, and what you are working on."><span>Research group</span></label>
-            <label class="role magnet"><input type="radio" name="role" value="Hardware engineer" data-hint="Raw EDA, the pod, soft bands, small-batch production." data-ph="What you have built. A link is enough."><span>Hardware engineer</span></label>
-            <label class="role magnet"><input type="radio" name="role" value="ML or signal" data-hint="Review the pipeline and the models. Tell us what is wrong." data-ph="What you have worked on: EDA, HRV, time series."><span>ML or signal</span></label>
-            <label class="role magnet"><input type="radio" name="role" value="Parent or family" data-hint="A home pilot, 14 days per family. We will ask for consent first." data-ph="Where you live and how to reach you. No medical details here, please."><span>Parent or family</span></label>
-            <label class="role magnet"><input type="radio" name="role" value="Other" data-hint="Surprise us."><span>Other</span></label>
-          </div>
-          <p class="role-hint" aria-live="polite"></p>
-        </fieldset>
-        <div class="two">
-          <label class="f"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
-          <label class="f"><span>Email or LinkedIn</span><input type="text" name="contact" autocomplete="email" required aria-required="true"></label>
-        </div>
-        <label class="f"><span>Message</span><textarea name="message" rows="4" placeholder="A line is enough."></textarea></label>
-        <div class="two">
-          <label class="f"><span>Link</span><input type="url" name="link" inputmode="url" placeholder="https://"></label>
-          <div class="f"><span style="font-size:14px;font-weight:600;display:block;margin-bottom:6px">File, up to 10 MB</span>
-            <div class="drop">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 9.5l-5.8 5.8a3.4 3.4 0 0 1-4.8-4.8l6.2-6.2a2.2 2.2 0 0 1 3.2 3.2l-6 6a1 1 0 0 1-1.5-1.5l5.4-5.4"/></svg>
-              <span class="fname">Choose or drop a file</span>
-              <input type="file" name="attachment" aria-label="Attach a file, up to 10 MB">
-              <button type="button" class="fclear" hidden>Remove</button>
-            </div>
-          </div>
-        </div>
-        <div class="form-foot">
-          <button class="btn" type="submit">Send</button>
-          <p class="form-msg" role="status" aria-live="polite"></p>
-          <p class="privacy">Please do not send medical details about a child through this form. We use what you send only to reply to you. <a href="./privacy/">How we handle it</a>.</p>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
-
+<section id=end><video data-loop data-v=night poster=a/night.jpg preload=none aria-hidden=true tabindex=-1></video><div class=txt><h2>Emozu is short for Emotional Zoo.</h2><p class=lead>At night the friends rest nearby. One day, we hope kids can shape the world around them to what they need. <a href="https://emozu.kids/room/">Try the imagined room</a></p><div class=cta><a class=btn href="#signup">Join the family waitlist</a></div></div></section>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p><b>Emozu is in testing.</b> It is a wellness product, not a medical device, and it is not for sale yet. It does not diagnose, treat, or prevent any condition. Product images are renders and AI concept images, not photos. No real child's data appears on this site.</p>
-    <p>If a child is in danger, call your local emergency number.</p>
-    <p class="foot-row"><span>Emozu · Yerevan, Armenia</span> <a href="mailto:y@emozu.kids">y@emozu.kids</a> <a href="https://www.linkedin.com/company/emozu/" target="_blank" rel="noopener">LinkedIn</a> <a href="./research/">Research</a> <a href="./blog/">For parents</a> <a href="./essay/">Founder’s essay</a> <a href="./brief/">One-pager</a> <a href="./privacy/">Privacy</a></p>
-  </div>
-</footer>
-
-<div class="mob-cta"><a class="btn" href="#write">Write to us</a></div>
-
-<script>document.querySelectorAll('[data-waitlist]').forEach(function(a){a.addEventListener('click',function(){var r=document.querySelector('input[name="role"][value="Parent or family"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}})});</script>
-</body>
-</html>
+<footer class=foot><div><img src=a/logo.webp alt=Emozu width=902 height=262 loading=lazy><p><a href="mailto:y@emozu.kids">y@emozu.kids</a></p></div><nav aria-label=Footer><a href="https://emozu.kids/research/">Research</a><a href="https://emozu.kids/blog/">For parents</a><a href="https://emozu.kids/essay/">Founder’s essay</a><a href="https://emozu.kids/brief/">One-pager</a><a href="https://emozu.kids/vision/">Vision</a><a href="https://emozu.kids/investors/">For investors</a><a href="https://emozu.kids/privacy/">Privacy</a><a href="https://www.linkedin.com/company/emozu/">LinkedIn</a><a href="credits/">Credits</a></nav></footer>
+<dialog id=film aria-label="Emozu film"><form method=dialog><button class=pill>Close</button></form><video controls preload=none playsinline poster=a/poster.jpg><source src=a/film-m.mp4?v=6efc8fc5 type=video/mp4 media="(max-width:900px)"><source src=a/film.mp4?v=4f5398c2 type=video/mp4></video></dialog>
+<script src=shared.js?v=e25b1cba></script><script src=fly.js?v=05a1de9f></script><script src=story.js?v=758dbfef></script><script>
+// слишком громко: слова, лампа и нить напряжения
+const loud=$('#loud'),W=$('#words'),words=[];[['hum',3,11,-6,'fan'],['big',19,6,4,'fan'],['hum',12,24,5,'fan'],['big',2,37,-7,'fan'],['clk',67,10,7,'spoon'],['clk',80,25,-6,'spoon'],['clk',68,40,5,'spoon'],['clk',82,55,9,'spoon'],['clk',70,69,-5,'spoon']].forEach(([n,x,y,r,k],i)=>{const e=document.createElement('div');e.className='word';e.style.cssText=`left:${x}%;top:${y}%;transition-delay:${i%5*70}ms`;e.innerHTML=[0,1,2,3].map(j=>`<img src=a/${n}-${j}.webp alt="">`).join('');W.append(e);words.push({e,r,k,i})});
+const off=new Set;let ten=1,vis=false,last=0;const L={fan:'The fan is off. Two things are still loud.',spoon:'The spoons are quiet.',lamp:'The light is low.'};
+const setLoud=()=>{words.forEach(w=>w.e.classList.toggle('off',off.has(w.k)));loud.classList.toggle('lamp-off',off.has('lamp'));$$('[data-off]').forEach(b=>b.setAttribute('aria-pressed',off.has(b.dataset.off)));const n=off.size;$('#sayp').textContent=n==0?'Help him out. Turn something off.':n==1?'A little better. Keep going.':n==2?'Almost. One more.':'Three switches, and you could see all of them. At home, nobody labels the noise.';$('#sayh').textContent=n<3?'Leo hears all of it.':'That’s better.';if(n==3)setTimeout(()=>{if(off.size==3)loud.classList.add('done')},900);else loud.classList.remove('done')};
+$$('[data-off]').forEach(b=>b.onclick=()=>{const k=b.dataset.off;off.has(k)?off.delete(k):off.add(k);setLoud()});$('.again').onclick=()=>{off.clear();setLoud();$('[data-off]').focus({preventScroll:true})};
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(loud);const tc=$('#tension');
+function tick(t){requestAnimationFrame(tick);if(!vis||t-last<83)return;last=t;const f=Math.floor(t/83),T=QUIET?0:t/1000;const goal=1-off.size/3;ten+=(goal-ten)*(QUIET?1:.14);
+ words.forEach(({e,r,i})=>{const v=QUIET?0:Math.floor(f/2+i)%4;[...e.children].forEach((m,j)=>m.classList.toggle('on',j===v));e.style.transform=`rotate(${r+(QUIET?0:Math.sin(f*5.1+i)*1.3)}deg) translate(${QUIET?0:Math.sin(f*12.9+i*7)*3}px,${QUIET?0:Math.sin(f*7.7+i*3)*3}px)`});
+ const[x,w,h]=fit(tc),c=ten**1.1,P=[],n=w*1.1;for(let i=0;i<=n;i++){const u=i/n,R=h*.42*c*(.75+.25*Math.sin(u*29+T))*Math.min(1,u*14,(1-u)*14),a=u*w/92*2*Math.PI+1.1*Math.sin(u*37+T*.6)+T*2;P.push([-20+(w+40)*u+R*1.05*Math.cos(a),h*.6+R*.72*Math.sin(a)+4*Math.sin(u*11+T*1.5)])}
+ yarn(x,P,w<700?9:13,RGB.cream.map((v,i)=>Math.round(v+(RGB.coral[i]-v)*Math.min(1,ten*1.2))))}
+setLoud();requestAnimationFrame(tick);
+// пол из пряжи и сигналы
+const floor=()=>{const[x,w]=fit($('#floor')),P=[];for(let i=0;i<=w+40;i+=4)P.push([i-20,26+3*Math.sin(i/170)+2*Math.sin(i/61)]);yarn(x,P,17,RGB.coral)};
+const S=[[u=>{const k=(u*3.2)%1;return k>.42&&k<.62?-26*Math.sin((k-.42)/.2*Math.PI*2):0},RGB.coral],[u=>-11*Math.sin(u*26),RGB.sage],[u=>12-22*smooth(u*1.25)-7*Math.max(0,Math.sin(u*17)),RGB.blue]];
+const sig=k=>{const[x,w]=fit($('#sig'));S.forEach(([f,c],r)=>{const e=smooth(k*1.7-r*.3),P=[];for(let i=0;i<=e*(w-20);i+=2)P.push([10+i,56+r*84+f(i/w)]);yarn(x,P,9,c)})};
+let sk=0;const run=(el,fn)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:.35}).observe(el);
+run($('.sig'),()=>{const t0=performance.now(),st=t=>{sk=QUIET?1:clamp((t-t0)/2200);sig(sk);if(sk<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+const statics=()=>{floor();if(sk==1)sig(1)};YARN.complete?statics():YARN.addEventListener('load',statics);addEventListener('resize',statics);addEventListener('load',statics);
+$$('.pile').forEach(p=>{for(let i=0;i<p.dataset.n;i++){const m=new Image;m.src=`a/ball-${p.dataset.c}.webp`;m.alt='';m.style.cssText=`--i:${i};rotate:${i*67%360}deg`;p.append(m)}});run($('#balls'),()=>$('#balls').classList.add('go'));
+// шесть окон
+['again','mia','calm','choose','dad','window'].forEach((n,i)=>{const w=document.createElement('div');w.className='win';w.innerHTML=`<i style="background-image:url(a/win-${n}.jpg)"></i><img src=a/frame.webp alt="">`;w.onpointerenter=()=>w.classList.add('lit');$('#wins').append(w)});
+const wins=$$('.win');run($('#wins'),()=>wins.forEach((w,i)=>setTimeout(()=>w.classList.add('lit'),QUIET?0:i*260)));
+</script></body></html>
