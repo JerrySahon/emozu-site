@@ -9,7 +9,7 @@ $$('video[data-loop]').forEach(v=>{v.muted=v.loop=v.playsInline=true;load.observ
 const setQuiet=q=>{QUIET=q;document.body.classList.toggle('quiet',q);$$('[data-quiet]').forEach(b=>{b.setAttribute('aria-pressed',q);$('.t',b).textContent=q?'Quiet page: on':'Quiet page'});$$('video[data-loop]').forEach(sync)};
 $$('[data-quiet]').forEach(b=>b.onclick=()=>setQuiet(!QUIET));setQuiet(QUIET);
 document.addEventListener('visibilitychange',()=>$$('video[data-loop]').forEach(sync));
-const dlg=$('#film');if(dlg){const v=$('video',dlg);$$('[data-film]').forEach(b=>b.onclick=()=>{dlg.showModal();v.currentTime=0;v.play().catch(()=>{})});dlg.addEventListener('close',()=>v.pause());dlg.onclick=e=>{if(e.target===dlg)dlg.close()}}
+const dlg=$('#film');if(dlg){const v=$('video',dlg);$$('[data-film]').forEach(b=>b.onclick=()=>{dlg.showModal();if(!v.src)v.src=Math.min(innerWidth,innerHeight)<700?v.dataset.small:v.dataset.full;v.currentTime=0;v.play().catch(()=>{})});dlg.addEventListener('close',()=>v.pause());dlg.onclick=e=>{if(e.target===dlg)dlg.close()}}
 // настоящая пряжа из фильма, уложенная вдоль линии
 const YARN=new Image;YARN.src='a/yarn.png';const tints={};
 const tint=c=>{const k=c.map(v=>v>>3).join();if(tints[k])return tints[k];const e=document.createElement('canvas');e.width=2048;e.height=80;const x=e.getContext('2d');x.drawImage(YARN,0,0);x.globalCompositeOperation='multiply';x.fillStyle=`rgb(${c})`;x.fillRect(0,0,2048,80);x.globalCompositeOperation='destination-in';x.drawImage(YARN,0,0);return tints[k]=e};
