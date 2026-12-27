@@ -1,6 +1,8 @@
 # Emozu site
 
-Live: https://emozu.kids (EN) and https://emozu.kids/ru/ (RU).
+Live: https://emozu.kids (EN), https://emozu.kids/he/ (HE) and https://emozu.kids/ru/ (RU, link only, noindex).
+
+- `he/` and `ru/` are built in `emozu-kids/site` with `python3 tools/i18n/build.py` and copied here. Do not edit them by hand and do not link to `/ru/`.
 
 - Edit copy in `_src/template.html` (each string is `{{en|ru}}`), privacy in `_src/privacy.html`.
 - Build: `python3 _src/build.py`. It writes both languages, privacy pages, 404, sitemap, robots and CNAME.
