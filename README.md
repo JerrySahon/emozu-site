@@ -4,7 +4,8 @@ Live: https://emozu.kids (EN), https://emozu.kids/he/ (HE) and https://emozu.kid
 
 - `he/` and `ru/` are built in `emozu-kids/site` with `python3 tools/i18n/build.py` and copied here. Do not edit them by hand and do not link to `/ru/`.
 
-- Edit copy in `_src/template.html` (each string is `{{en|ru}}`), privacy in `_src/privacy.html`.
+- The home page is edited by hand since 25 Dec 2026: `index.html` with `shared.*`, `story.*`, `fly.js` and media in `a/`. `_src/build.py` keeps it while the `<html>` tag carries `data-hand-edited`. After changing a CSS, JS or film file, update its `?v=` in `index.html`. `/credits/` lists the sound and music authors and should stay online.
+- Edit copy of the previous home page in `_src/template.html` (each string is `{{en|ru}}`), privacy in `_src/privacy.html`.
 - Build: `python3 _src/build.py`. It writes both languages, privacy pages, 404, sitemap, robots and CNAME.
 - Domain and public email live in one place: `DOMAIN` in `_src/build.py`.
 - Deploy: push to `main`. GitHub Pages serves the repo root.
