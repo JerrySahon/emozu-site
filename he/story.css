@@ -59,7 +59,7 @@
 @media(max-width:900px){.write{grid-template-columns:1fr}}
 
 /* иврит: справа налево. Буквы Rubik, латиница и цифры Onest */
-@font-face{font-family:Onest;src:url(a/rubik-he.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+20AA}
+@font-face{font-family:Onest;src:url(a/rubik-he.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+20AA}
 h1,h2,h3,b,.fam b,.three b,.who blockquote,.cap,.labels b{letter-spacing:-.005em}h1,h2{line-height:1.08}
 .top .logo{margin-right:0;margin-left:auto}.wl,.tap,.who blockquote{text-align:right}
 .sig span{left:auto;right:0}.labels li{text-align:left}.labels [data-for=base]{text-align:right}
