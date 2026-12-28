@@ -113,15 +113,15 @@ COMMON['@QR_LI@'] = qr_svg('https://www.linkedin.com/company/emozu/')
 
 # FAQ: one source for the page and for FAQPage JSON-LD.
 FAQ = [
-    ('What is Emozu?', 'Emozu is planning a study with six families to see if a watch can spot signs of a meltdown at home. More notice could give children time to use what helps them feel calmer.'),
-    ('Is it a medical device? Can I buy one?', 'Emozu is a wellbeing project. We’re preparing the home pilot to find out whether a watch can pick up early signs of stress. The product is still in development.'),
-    ('How can a watch see stress building?', 'A watch can record movement, heart activity and skin conductance. We will compare those signals with what families log at home to see whether meaningful changes appear before meltdowns.'),
-    ('What do you measure?', 'The pilot will look at movement, heart activity and skin conductance (EDA) where the watch supports them. We’ll compare the recordings with what parents log.'),
+    ('What is Emozu?', 'Emozu is a soft band and a parent app that could give a heads-up before an autistic child’s meltdown. We’re starting a home pilot with 10 families. More notice could give children time to use what helps them feel calmer.'),
+    ('Is it a medical device? Can I buy one?', 'Emozu is a wellbeing project, not a medical device. The home pilot starts with our app, and our band follows in January. Pre-orders open after that.'),
+    ('How can a band see stress building?', 'Our band records movement, heart activity, skin conductance and temperature. We will compare those signals with what families log at home to see whether meaningful changes appear before meltdowns.'),
+    ('What do you measure?', 'The pilot looks at movement, heart activity, skin conductance (EDA) and temperature. We’ll compare the recordings with what parents log.'),
     ('How accurate is it?', 'Published models reach AUROC 0.71 to 0.87, where 0.5 is a coin flip. The one study that reports alerts found about 2 of 3 were false. So we start silent: record, label, look back. Live alerts come only if the numbers hold.'),
-    ('Why a little friend on top?', 'Many young children pull a watch or a sensor off. We’re exploring a soft band with a removable, swappable animal friend. We’ll learn about fit and comfort with off-the-shelf watches first.'),
-    ('Will you make your own device?', 'Only if kids need it. A parallel track tests which form factor bothers kids least: off-the-shelf devices first, then prototypes with toys if needed to raise wear time. Target: 80% of kids wear it 6+ hours a day.'),
+    ('Why a little friend on top?', 'Many young children pull a watch or a sensor off. Our band has a removable, swappable animal friend on top, so it feels like a toy kids want to keep on.'),
+    ('Will you make your own device?', 'Yes. We’re making a first small batch of 10 bands for the home pilot by the end of January. What children tell us about fit and comfort shapes the next version. Target: 80% of kids wear it 6+ hours a day.'),
     ('Do you compete with other autism tools?', 'No. The need is too big for one product. We build the early warning and work with teams that assess, practice, calm and track.'),
-    ('How can my family join?', 'Join the family waitlist. The first home pilot is planned for six families, with 14 days per family. The form is for adults. Please leave medical details out.'),
+    ('How can my family join?', 'Join the family waitlist. The first home pilot is for 10 families. The form is for adults. Please leave medical details out.'),
     ('I am a clinician, researcher, engineer or investor.', 'Write to us. We are looking for a clinical lead for the home study, clinics that guide families, signal and hardware engineers, and investors for our pre-seed round.'),
 ]
 
@@ -527,7 +527,7 @@ build_invest()
 write('CNAME', DOMAIN + '\n')
 LLMS = f"""# Emozu
 
-> Emozu (Emotional Zoo) is a wellbeing project for families of autistic children. Its planned home pilot will test whether early signs of stress can be picked up with Galaxy Watch 8, using raw sensor signals and parents’ notes. The soft band with a swappable animal friend is a concept.
+> Emozu (Emotional Zoo) is a wellbeing project for families of autistic children: its own soft band with a swappable animal friend, and a parent app. A home pilot with 10 families is starting with the app; a first small batch of 10 bands for the pilot follows by the end of January 2027, then pre-orders.
 
 Key facts:
 - Published studies (Goodwin 2019, Imbiriba 2023, Kartha 2026 preprint) predict episodes 1 to 10 minutes ahead from a wearable sensor, AUROC 0.71 to 0.87. Together they cover 99 autistic children. None were followed at home.
@@ -536,7 +536,7 @@ Key facts:
 - In the one study that reports alert precision (Kartha 2026), about 2 of 3 alerts were false. Emozu starts silent: record, label, look back. Live alerts come only if the numbers hold.
 - Signals: motion, heart rate and HRV, and skin conductance (EDA) where the device allows. A quiet message on a parent’s phone is a product concept for later testing.
 - Partners, not rivals: Emozu builds the early warning and works with teams that assess, practice, calm and track.
-- Status: the home pilot is being prepared for six families, 14 days per family. Next: a larger home study with a clinical lead and five clinic pilot agreements.
+- Status: home pilot with 10 families starting on the Emozu app; 10 bands by the end of January 2027; pre-orders after that. Next: a larger home study with a clinical lead and five clinic pilot agreements.
 - Business model under test: family crowdfunding and preorders first, then a proposed subscription, with clinic and partner pilots alongside the larger study.
 - Founder: Yury S.. Contact: {MAIL}. LinkedIn: https://www.linkedin.com/company/emozu/
 
