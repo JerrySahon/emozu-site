@@ -1,6 +1,6 @@
 # Emozu
 
-> Emozu (Emotional Zoo) is a wellbeing project for families of autistic children: its own soft band with a swappable animal friend, and a parent app. A home pilot with 10 families is starting with the app; a first small batch of 10 bands for the pilot follows by the end of January 2027, then pre-orders.
+> Emozu (Emotional Zoo) is a wellbeing project for families of autistic children: its own soft band with a swappable animal friend, and a parent app. A home pilot with 10 families started in December 2026 on the app, Emozu Notes; a first batch of 10 bands is planned by the end of January 2027.
 
 Key facts:
 - Published studies (Goodwin 2019, Imbiriba 2023, Kartha 2026 preprint) predict episodes 1 to 10 minutes ahead from a wearable sensor, AUROC 0.71 to 0.87. Together they cover 99 autistic children. None were followed at home.
@@ -9,7 +9,7 @@ Key facts:
 - In the one study that reports alert precision (Kartha 2026), about 2 of 3 alerts were false. Emozu starts silent: record, label, look back. Live alerts come only if the numbers hold.
 - Signals: motion, heart rate and HRV, and skin conductance (EDA) where the device allows. A quiet message on a parent’s phone is a product concept for later testing.
 - Partners, not rivals: Emozu builds the early warning and works with teams that assess, practice, calm and track.
-- Status: home pilot with 10 families starting on the Emozu app; 10 bands by the end of January 2027; pre-orders after that. Next: a larger home study with a clinical lead and five clinic pilot agreements.
+- Status: the home pilot started in December 2026 with 10 families, on the Emozu Notes app; a first batch of 10 bands is planned by the end of January 2027; Early Bird for the app and band pre-orders are planned after the first two weeks of the pilot. Next: a larger home study with a clinical lead and five clinic pilot agreements.
 - Business model under test: family crowdfunding and preorders first, then a proposed subscription, with clinic and partner pilots alongside the larger study.
 - Founder: Yury S.. Contact: y@emozu.kids. LinkedIn: https://www.linkedin.com/company/emozu/
 
