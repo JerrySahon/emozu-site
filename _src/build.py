@@ -284,7 +284,7 @@ def render_blog_index(lang):
     lst = '\n'.join(post_card(p, lang) for p in POSTS)
     url = SITE + '/' + ('' if lang == 'en' else 'ru/') + 'blog/'
     ldo = ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'For parents', 'url': url, 'inLanguage': lang,
-              'hasPart': [{'@type': 'CollectionPage', 'name':'30 sensory-friendly places and services', 'url':SITE + '/a/access/index.html'}] + [{'@type': 'Article', 'headline': p[lang + '_title'], 'url': url + p['slug'] + '/'} for p in POSTS]})
+              'hasPart': [{'@type': 'CollectionPage', 'name':'Places that make room for kids who need quiet', 'url':SITE + '/a/access/index.html'}] + [{'@type': 'Article', 'headline': p[lang + '_title'], 'url': url + p['slug'] + '/'} for p in POSTS]})
     t = tpl_blog.replace('@BLOG_LIST@', lst).replace('@BLOG_JSONLD@', ldo)
     return render(lang, t, 1, 'blog/')
 
