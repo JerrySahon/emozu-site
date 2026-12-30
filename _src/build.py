@@ -472,8 +472,8 @@ campaign_share_url = SITE + '/crowdfunding/?' + urlencode({
     'utm_source': 'backer_share', 'utm_medium': 'referral', 'utm_campaign': 'home_study',
 })
 campaign_share_text = (
-    'Emozu is testing whether a watch can give families an earlier heads-up before a meltdown. '
-    'Here’s the home study.'
+    'Emozu wants to find out whether its own soft band can give families an earlier heads-up before a meltdown. '
+    'Here’s the home pilot.'
 )
 tpl_crowdfunding = (
     tpl_crowdfunding.replace('@CROWDFUNDING_CHECKOUT@', checkout)
@@ -498,9 +498,6 @@ tpl_crowdfunding = (
     }))
     .replace('@PILOT_GOAL@', goal_label)
     .replace('@PILOT_FAMILIES@', str(pilot['families']))
-    .replace('@PILOT_DAYS@', str(pilot['days']))
-    .replace('@PILOT_FAMILY_DAYS@', str(pilot['families'] * pilot['days']))
-    .replace('@PILOT_ANALYSIS_HOURS@', str(pilot['analysis_hours']))
 )
 write('crowdfunding/index.html', render('en', tpl_crowdfunding, 1, 'crowdfunding/'))
 for page, t in (('privacy/', tpl_privacy), ('research/', tpl_research), ('brief/', tpl_brief)):

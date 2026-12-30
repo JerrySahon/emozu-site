@@ -1,8 +1,6 @@
 {
-  "families": 6,
-  "days": 14,
+  "families": 10,
   "headline": "A 10-minute heads-up before a meltdown?",
   "intro": "Our home pilot with 10 families starts in the first days of January 2027. More notice could give kids time to use what helps them feel calmer.",
-  "goal_usd": 30000,
-  "analysis_hours": 120
+  "goal_usd": 30000
 }
