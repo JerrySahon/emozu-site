@@ -152,3 +152,6 @@ html.mo .in .op-path::before{transform:none}
 html.mo .op-left,html.mo .op-sign{opacity:0;transform:translateY(8px);transition:opacity .6s ease .85s,transform .6s ease .85s}
 html.mo .in .op-left,html.mo .in .op-sign{opacity:1;transform:none}
 @media print{html.mo .op-path li,html.mo .op-left,html.mo .op-sign{opacity:1!important;transform:none!important}html.mo .op-path::before{transform:none!important}}
+/* 30 Dec 2026: how we sell; the PDF for applications carries no hardware logo and skips "The opening" to stay on one page */
+.op-prt-h{display:none}
+@media print{.op-now,.op-adv>.op-flip,.op-adv>.op-flip+p,.op-scr-h{display:none!important}.op-prt-h{display:inline}.op-adv{grid-template-columns:minmax(0,1fr)!important}.op-sell .op-pay{display:grid}}
