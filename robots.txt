@@ -6,3 +6,4 @@ Disallow: /intro/admin/
 Disallow: /intro/manage/
 
 Sitemap: https://emozu.kids/sitemap.xml
+Sitemap: https://emozu.kids/a/access/sitemap.xml

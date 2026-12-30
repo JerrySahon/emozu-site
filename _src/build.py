@@ -284,7 +284,7 @@ def render_blog_index(lang):
     lst = '\n'.join(post_card(p, lang) for p in POSTS)
     url = SITE + '/' + ('' if lang == 'en' else 'ru/') + 'blog/'
     ldo = ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'For parents', 'url': url, 'inLanguage': lang,
-              'hasPart': [{'@type': 'Article', 'headline': p[lang + '_title'], 'url': url + p['slug'] + '/'} for p in POSTS]})
+              'hasPart': [{'@type': 'CollectionPage', 'name':'30 sensory-friendly places and services', 'url':SITE + '/a/access/index.html'}] + [{'@type': 'Article', 'headline': p[lang + '_title'], 'url': url + p['slug'] + '/'} for p in POSTS]})
     t = tpl_blog.replace('@BLOG_LIST@', lst).replace('@BLOG_JSONLD@', ldo)
     return render(lang, t, 1, 'blog/')
 
@@ -544,14 +544,16 @@ Key facts:
 - [Privacy]({SITE}/privacy/)
 
 ## Articles for parents
+- [Sensory-friendly visits]({SITE}/a/access/index.html): 30 guides with official links, access conditions, checklists and messages for staff
 """ + ''.join(f"- [{p['en_title']}]({SITE}/blog/{p['slug']}/): {p['en_desc']}\n" for p in POSTS) + f"""
 
 """
 write('llms.txt', LLMS)
-write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /invest/\nDisallow: /v/\nDisallow: /intro/admin/\nDisallow: /intro/manage/\n\nSitemap: {SITE}/sitemap.xml\n')
-urls = ['/', '/research/', '/brief/', '/crowdfunding/', '/essay/', '/vision/', '/room/', '/blog/'] + [f'/blog/{p["slug"]}/' for p in POSTS] + ['/privacy/']
+write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /invest/\nDisallow: /v/\nDisallow: /intro/admin/\nDisallow: /intro/manage/\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/a/access/sitemap.xml\n')
+urls = ['/', '/he/', '/a/access/index.html', '/research/', '/brief/', '/crowdfunding/', '/essay/', '/vision/', '/room/', '/blog/'] + [f'/blog/{p["slug"]}/' for p in POSTS] + ['/privacy/']
 updated_pages = dict.fromkeys(('/', '/blog/', '/crowdfunding/', '/essay/'), ESSAY_DATE)
 updated_pages.update({path: '2026-12-04' for path in ('/', '/brief/', '/research/')})
+updated_pages.update({'/he/':'2026-12-27', '/blog/':'2026-12-31', '/a/access/index.html':'2026-12-31'})
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{updated_pages.get(u, UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('404.html', f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
