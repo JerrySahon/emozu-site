@@ -4,7 +4,7 @@
 
 Key facts:
 - Published studies (Goodwin 2019, Imbiriba 2023, Kartha 2026 preprint) predict episodes 1 to 10 minutes ahead from a wearable sensor, AUROC 0.71 to 0.87. Together they cover 99 autistic children. None were followed at home.
-- A 2025 Mayo Clinic trial (JAMA Network Open) showed that alerts from a regular watch at home cut severe tantrums in young children by about 11 minutes.
+- In a 2025 Mayo Clinic trial (JAMA Network Open) of 50 young children with behavior problems, tantrums lasted about 10 minutes with watch alerts and 22 without. It was not an autism study.
 - About 30% of autistic children stay nonspeaking or minimally verbal (Tager-Flusberg & Kasari, 2013). They can't tell us in words that stress is building.
 - In the one study that reports alert precision (Kartha 2026), about 2 of 3 alerts were false. Emozu starts silent: record, label, look back. Live alerts come only if the numbers hold.
 - Signals: motion, heart rate and HRV, and skin conductance (EDA) where the device allows. A quiet message on a parent’s phone is a product concept for later testing.
