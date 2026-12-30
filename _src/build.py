@@ -113,13 +113,13 @@ COMMON['@QR_LI@'] = qr_svg('https://www.linkedin.com/company/emozu/')
 
 # FAQ: one source for the page and for FAQPage JSON-LD.
 FAQ = [
-    ('What is Emozu?', 'Emozu is a soft band and a parent app that could give a heads-up before an autistic child’s meltdown. Our home pilot has started with 10 families, on our app Emozu Notes. More notice could give children time to use what helps them feel calmer.'),
-    ('Is it a medical device? Can I buy one?', 'Emozu is a wellbeing project, not a medical device. You can’t buy it yet. After the first two weeks of the pilot, we plan to open Early Bird for the app and pre-orders for the band.'),
+    ('What is Emozu?', 'Emozu is a soft band and a parent app that could give a heads-up before an autistic child’s meltdown. Our home pilot with 10 families starts in the first days of January 2027. More notice could give children time to use what helps them feel calmer.'),
+    ('Is it a medical device? Can I buy one?', 'Emozu is a wellbeing project, not a medical device. You can’t buy it yet. We plan to open wristband preorders in Q1 2027.'),
     ('How can a band see stress building?', 'Our band records movement, heart activity, skin conductance and temperature. We will compare those signals with what families log at home to see whether meaningful changes appear before meltdowns.'),
     ('What do you measure?', 'The pilot looks at movement, heart activity, skin conductance (EDA) and temperature. We’ll compare the recordings with what parents log.'),
     ('How accurate is it?', 'Published models reach AUROC 0.71 to 0.87, where 0.5 is a coin flip. The one study that reports alerts found about 2 of 3 were false. So we start silent: record, label, look back. Live alerts come only if the numbers hold.'),
     ('Why a little friend on top?', 'Many young children pull a watch or a sensor off. Our band has a removable, swappable animal friend on top, so it feels like a toy kids want to keep on.'),
-    ('Will you make your own device?', 'Yes. We’re making a first small batch of 10 bands for the home pilot by the end of January. What children tell us about fit and comfort shapes the next version. Target: 80% of kids wear it 6+ hours a day.'),
+    ('Will you make your own device?', 'Yes. The band works and is ready for small-batch production. We plan to make the first 10 bands by the end of January. What children tell us about fit and comfort shapes the next version. Target: 80% of kids wear it 6+ hours a day.'),
     ('Do you compete with other autism tools?', 'No. The need is too big for one product. We build the early warning and work with teams that assess, practice, calm and track.'),
     ('How can my family join?', 'Join the family waitlist. The first home pilot is for 10 families. The form is for adults. Please leave medical details out.'),
     ('I am a clinician, researcher, engineer or investor.', 'Write to us. We are looking for a clinical lead for the home study, clinics that guide families, signal and hardware engineers, and investors for our pre-seed round.'),
@@ -527,7 +527,7 @@ build_invest()
 write('CNAME', DOMAIN + '\n')
 LLMS = f"""# Emozu
 
-> Emozu (Emotional Zoo) is a wellbeing project for families of autistic children: its own soft band with a swappable animal friend, and a parent app. A home pilot with 10 families starts in the first week of January 2027 on the app, Emozu Notes; a first batch of 10 bands is planned by the end of January 2027.
+> Emozu (Emotional Zoo) is a wellbeing project for families of autistic children: its own soft band with a swappable animal friend, and a parent app. Our home pilot with 10 families starts in the first days of January 2027. The band works and is ready for small-batch production. The first 10 bands are planned by the end of January.
 
 Key facts:
 - Published studies (Goodwin 2019, Imbiriba 2023, Kartha 2026 preprint) predict episodes 1 to 10 minutes ahead from a wearable sensor, AUROC 0.71 to 0.87. Together they cover 99 autistic children. None were followed at home.
@@ -536,7 +536,7 @@ Key facts:
 - In the one study that reports alert precision (Kartha 2026), about 2 of 3 alerts were false. Emozu starts silent: record, label, look back. Live alerts come only if the numbers hold.
 - Signals: motion, heart rate and HRV, and skin conductance (EDA) where the device allows. A quiet message on a parent’s phone is a product concept for later testing.
 - Partners, not rivals: Emozu builds the early warning and works with teams that assess, practice, calm and track.
-- Status: the home pilot starts in the first week of January 2027 with 10 families, on the Emozu Notes app; a first batch of 10 bands is planned by the end of January 2027; Early Bird for the app and band pre-orders are planned after the first two weeks of the pilot; goal for Q1 2027: 1,000 pre-orders. Next: a larger home study with a clinical lead and five clinic pilot agreements.
+- Status: our home pilot with 10 families starts in the first days of January 2027, on the Emozu Notes app. The band works and is ready for small-batch production. The first 10 bands are planned by the end of January, 1,000 pre-orders are the goal for Q1 2027. Next: a larger home study with a clinical lead and five clinic pilot agreements.
 - Business model under test: family crowdfunding and preorders first, then a proposed subscription, with clinic and partner pilots alongside the larger study.
 - Founder: Yury S.. Contact: {MAIL}. LinkedIn: https://www.linkedin.com/company/emozu/
 
