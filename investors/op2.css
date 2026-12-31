@@ -203,3 +203,4 @@ html.mo .in .op-left,html.mo .in .op-sign{opacity:1;transform:none}
 @media print{.op .op-ask.op-next>.op-h.op-h0,.op .op-rows2 .op-h.op-h0{display:block}.op-h0 h2{margin-top:1px}}
 .nb{white-space:nowrap}
 @media print{.op-steps.op-pay[style*="--n:3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.op-steps.op-pay[style*="--n:2"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
